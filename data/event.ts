@@ -14,11 +14,16 @@ export const event = {
   site: "https://scetathon-demo.vercel.app",
   form: "",
   round1: "",
+  registrationStart: "2026-12-01",
+  registrationStartFormatted: "1 December 2026",
   registrationClose: "2026-12-26",
   registrationCloseFormatted: "26 December 2026",
-  round1Format: "5-minute video recorded presentation as per template",
+  templateReleaseDate: "1 December 2026",
+  round1Format: "5-minute video recorded presentation as per official template",
+  round1Window: "15-day submission window",
   round2Date: "2027-01-16",
   round2DateFormatted: "16 January 2027",
+  round2Eligibility: "Exclusively for shortlisted squads qualified from Round 1",
   start: "2027-01-29",
   end: "2027-01-30",
   kickoff: "2027-01-29T11:00:00+05:30",
@@ -112,21 +117,27 @@ export const event = {
   ] as [string, string][],
   milestones: [
     {
+      name: "Registration Opens & Template Release",
+      dateLabel: "1 Dec 2026",
+      description: "Online registration opens. The official Round 1 presentation template will be released directly on this website.",
+      tba: false,
+    },
+    {
       name: "Registration Closes",
       dateLabel: "26 Dec 2026",
       description: "Final deadline to form a squad of 3–5 members and submit team registration.",
       tba: false,
     },
     {
-      name: "Round 1: 5-Min Video Pitch",
-      dateLabel: "As per template",
-      description: "Teams submit a 5-minute video recorded presentation adhering to the official evaluation template.",
+      name: "Round 1: 5-Min Video Pitch Submission",
+      dateLabel: "15-Day Window (Template on Site)",
+      description: "Registered squads have 15 days to submit a 5-minute video recorded presentation adhering to the official template published on the site.",
       tba: false,
     },
     {
-      name: "Round 2: Hybrid Presentation",
+      name: "Round 2: Hybrid Presentation (Shortlisted Squads)",
       dateLabel: "16 Jan 2027",
-      description: "Shortlisted teams present their architecture, solution feasibility, and progress in a hybrid session before the jury.",
+      description: "Exclusively for squads shortlisted from Round 1. Hybrid presentation and defense before expert faculty and industry jury.",
       tba: false,
     },
     {
@@ -171,8 +182,8 @@ export const event = {
     ["Pitch Clarity & Demonstration", 10],
   ] as [string, number][],
   judging: [
-    "Round 1: 5-minute video recorded presentation screening adhering to the prescribed template",
-    "Round 2: Hybrid presentation review before the expert panel on 16 January 2027",
+    "Round 1: 5-minute video recorded presentation screening (15-day submission window as per template released on 1 Dec)",
+    "Round 2: Hybrid presentation review on 16 January 2027 (strictly for shortlisted squads qualified from Round 1)",
     "Grand Finale: 24-hour continuous on-campus prototype sprint and live podium evaluation (29–30 January 2027)",
   ],
   crew: [
@@ -333,8 +344,8 @@ export const copy = {
   textCategory: "Domain",
   textDifficulty: "Complexity Level",
   textRegistration: "REGISTRATION // SCETATHON 2.0",
-  textRegistrationOpensSoon: "Registration Closes 26 Dec 2026",
+  textRegistrationOpensSoon: "Registration Opens 1 Dec · Closes 26 Dec",
   textTheOfficialFormAndDeadlineWillAppear:
-    "SCETATHON 2.0 registration closes on 26 December 2026. Round 1 requires submitting a 5-minute video recorded presentation as per the official template, followed by Round 2 hybrid presentations on 16 January 2027 and the Grand Finale on 29–30 January 2027. The official registration form will open shortly.",
+    "SCETATHON 2.0 registration opens on 1 December 2026 and closes on 26 December 2026. The official presentation template will be released directly on this website on 1 December. Registered teams will have 15 days to submit their 5-minute video recorded presentation. Round 2 hybrid presentations (strictly for shortlisted squads from Round 1) will take place on 16 January 2027.",
   textGotIt: "Understood",
 };

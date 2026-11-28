@@ -5,21 +5,26 @@ import { ArrowUpRight } from "@/components/ui/Icons";
 const scheduleItems = [
   {
     id: "01",
-    title: "Registration Closes",
-    meta: ["26 December 2026", "Squad formation deadline"],
+    title: "Registration & Template",
+    meta: ["01 December 2026", "Template released on site"],
   },
   {
     id: "02",
-    title: "Round 1: Video Pitch",
-    meta: ["As per template", "5-min recorded presentation"],
+    title: "Registration Closes",
+    meta: ["26 December 2026", "Squad formation cutoff"],
   },
   {
     id: "03",
-    title: "Round 2: Hybrid Review",
-    meta: ["16 January 2027", "Jury panel presentation"],
+    title: "Round 1: Video Pitch",
+    meta: ["15-Day Window", "5-min recorded presentation"],
   },
   {
     id: "04",
+    title: "Round 2: Hybrid Review",
+    meta: ["16 January 2027", "Shortlisted squads only"],
+  },
+  {
+    id: "05",
     title: "Grand Finale: 24h Build",
     meta: ["29–30 January 2027", "On-campus sprint at SCET"],
   },

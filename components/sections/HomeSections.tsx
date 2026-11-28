@@ -79,13 +79,13 @@ export function Timeline() {
             </div>
             <div className="p-4 sm:p-5 bg-[#F5EFE2] border border-[#182239]/15 rounded-[2px] hover:border-[#172C67] transition-all">
               <span className="font-mono text-xs font-bold text-[#172C67] bg-[#ECE5D6] px-2 py-0.5 rounded-[2px]">
-                Registration Closes 26 Dec · Rounds 1 &amp; 2 in Jan
+                Registration: 1 Dec – 26 Dec · Rounds 1 &amp; 2 in Jan
               </span>
               <h4 className="font-display text-xl font-bold text-[#182239] mt-2 mb-1">
                 Multi-Round Screening &amp; Hybrid Review
               </h4>
               <p className="text-sm sm:text-base text-[#182239]/85">
-                Round 1 5-minute video recorded presentation as per template, followed by Round 2 hybrid presentations on 16 January 2027.
+                Round 1 template released on site on 1 Dec with 15 days to submit 5-minute video pitch. Round 2 hybrid presentations for shortlisted squads on 16 January 2027.
               </p>
             </div>
           </motion.div>

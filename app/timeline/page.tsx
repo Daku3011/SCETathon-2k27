@@ -11,6 +11,15 @@ export const metadata: Metadata = {
 const stages = [
   {
     phase: "MILESTONE 01",
+    date: "01 DEC 2026",
+    title: "Registration Opens & Template Live",
+    description:
+      "Team registration portal opens. The official Round 1 presentation template will be published directly on this website for all participants to access.",
+    badge: "PORTAL OPENS",
+    badgeColor: "text-lime border-lime bg-lime/10",
+  },
+  {
+    phase: "MILESTONE 02",
     date: "26 DEC 2026",
     title: "Registration Closes",
     description:
@@ -20,11 +29,11 @@ const stages = [
   },
   {
     phase: "ROUND 01",
-    date: "AS PER TEMPLATE",
+    date: "15-DAY WINDOW",
     title: "5-Minute Video Recorded Presentation",
     description:
-      "Registered teams submit a 5-minute video recorded presentation adhering to the official presentation template. Screening evaluates problem clarity, system architecture, and feasibility.",
-    badge: "SUBMISSION",
+      "Registered teams have 15 days to record and submit a 5-minute video presentation adhering strictly to the official presentation template published on the site. Screening evaluates problem comprehension, system architecture, and feasibility.",
+    badge: "VIDEO SUBMISSION",
     badgeColor: "text-lime border-lime bg-lime/10",
   },
   {
@@ -32,8 +41,8 @@ const stages = [
     date: "16 JAN 2027",
     title: "Hybrid Presentation & Jury Review",
     description:
-      "Shortlisted squads deliver live presentations in a hybrid format (online/offline) to present technical blueprints and early prototype progress to the evaluation committee.",
-    badge: "HYBRID DEFENSE",
+      "Exclusively for shortlisted squads qualified from Round 1. Teams deliver live presentations in a hybrid format (online/offline) to defend their technical architecture and early prototype progress.",
+    badge: "SHORTLISTED SQUADS",
     badgeColor: "text-lime border-lime bg-lime/10",
   },
   {

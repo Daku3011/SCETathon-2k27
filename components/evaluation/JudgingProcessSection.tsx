@@ -86,14 +86,14 @@ export function JudgingProcessSection() {
                   Round 01
                 </span>
                 <span className="font-mono text-[10px] text-muted uppercase">
-                  // As per template
+                  // 15-Day Submission Window
                 </span>
               </div>
               <h3 className="font-display text-lg sm:text-xl text-paper uppercase">
                 5-Minute Video Recorded Presentation
               </h3>
               <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
-                Registered squads submit a 5-minute video recorded presentation adhering to the official presentation template. The evaluation panel reviews problem comprehension, proposed architecture, and technical feasibility.
+                Registered squads receive a 15-day window to submit a 5-minute video recorded presentation adhering strictly to the official presentation template (released on this website on 1 December 2026). The evaluation panel screens problem comprehension, system architecture, and technical feasibility.
               </p>
             </div>
             <span className="font-mono text-[10px] text-lime border border-lime/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-lime/5">
@@ -109,14 +109,14 @@ export function JudgingProcessSection() {
                   Round 02
                 </span>
                 <span className="font-mono text-[10px] text-muted uppercase">
-                  // 16 January 2027
+                  // 16 January 2027 · Shortlisted Squads Only
                 </span>
               </div>
               <h3 className="font-display text-lg sm:text-xl text-paper uppercase">
-                Hybrid Presentation &amp; Jury Review
+                Hybrid Presentation &amp; Jury Defense
               </h3>
               <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
-                Shortlisted teams pitch their solutions before an expert jury panel in a hybrid format (online/offline). Review covers engineering depth, system design, technical execution plan, and prototype progress.
+                Exclusively for shortlisted squads qualified from Round 1. Teams pitch their solutions before an expert jury panel in a hybrid format (online/offline) to defend engineering depth, architectural diagrams, execution plans, and prototype progress.
               </p>
             </div>
             <span className="font-mono text-[10px] text-lime border border-lime/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-lime/5">

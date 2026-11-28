@@ -99,19 +99,27 @@ export function RegistrationStatus({
           </div>
 
           <Dialog.Title className="font-display text-[32px] md:text-[44px] leading-[0.95] tracking-tight uppercase text-paper mb-4">
-            REGISTRATION<br />CLOSES 26 DEC.
+            REGISTRATION<br />1 DEC – 26 DEC.
           </Dialog.Title>
 
           <div id="status-dialog-description" className="space-y-3 text-sm md:text-base text-muted leading-relaxed">
             <p>
-              Team registrations for SCETATHON 2.0 close on <strong className="text-paper">26 December 2026</strong>. Squads must consist of 3 to 5 students.
+              Team registrations for SCETATHON 2.0 open on <strong className="text-paper">1 December 2026</strong> and close on <strong className="text-paper">26 December 2026</strong>. Squads must consist of 3 to 5 students.
             </p>
-            <p>
-              <strong className="text-lime font-mono text-xs uppercase block mb-0.5">Round 1 Evaluation:</strong>
-              Registered squads will be required to submit a 5-minute video recorded presentation as per the official template, followed by Round 2 hybrid presentations on 16 January 2027 and the on-campus finale on 29–30 January 2027.
+            <div className="p-3.5 bg-ink/60 border border-line space-y-1.5 text-xs">
+              <div className="font-mono text-lime font-bold uppercase tracking-wider">
+                Round 1 Presentation Template:
+              </div>
+              <p className="text-paper/90">
+                The official Round 1 presentation template will be published directly on this website on <strong className="text-paper">1 December 2026</strong>. Registered squads will have <strong className="text-lime">15 days</strong> to record and submit their 5-minute video presentation.
+              </p>
+            </div>
+            <p className="text-xs text-paper/80">
+              <strong className="text-lime font-mono uppercase text-[11px] block mb-0.5">Round 2 &amp; Grand Finale:</strong>
+              Round 2 (Hybrid Presentation on 16 January 2027) is held exclusively for squads shortlisted from Round 1, leading to the 24-hour on-campus finale on 29–30 January 2027.
             </p>
-            <p className="text-xs text-muted/75">
-              The direct registration link will be activated here once authorized by the organizing committee.
+            <p className="text-[11px] text-muted/75">
+              The direct registration link and presentation template will be activated right here on 1 December 2026.
             </p>
           </div>
 
