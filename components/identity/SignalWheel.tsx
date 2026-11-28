@@ -104,7 +104,7 @@ export function SignalWheel({ className = "" }: { className?: string }) {
             style={{ textShadow: "0 0 10px rgba(216,255,80,0.5)" }}
           >
             <textPath href="#orbit-path-outer" startOffset="0%">
-              ✦ SCETATHON 2.0 ✦ 24-HOUR NATIONAL HACKATHON ✦ SCET SURAT ✦ 28–29 JAN 2027 ✦ IDEAS · INNOVATION · IMPACT ✦
+              ✦ SCETATHON 2.0 ✦ 24-HOUR NATIONAL HACKATHON ✦ SCET SURAT ✦ 29–30 JAN 2027 ✦ IDEAS · INNOVATION · IMPACT ✦
             </textPath>
           </text>
         </g>

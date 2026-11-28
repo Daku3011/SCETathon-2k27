@@ -5,13 +5,13 @@ import { PageHeader } from "@/components/shell/PageHeader";
 export const metadata: Metadata = {
   title: "The 24-Hour Run-Sheet",
   description:
-    "Official schedule and timeline for SCETATHON 2.0 at SCET, Surat. Kickoff 11:00 AM IST on 28 January 2027.",
+    "Official schedule and timeline for SCETATHON 2.0 at SCET, Surat. Kickoff 11:00 AM IST on 29 January 2027.",
 };
 
 const runSheet = [
   {
     phase: "PHASE 01",
-    time: "28 JAN · 09:30 – 10:45 AM",
+    time: "29 JAN · 09:30 – 10:45 AM",
     title: "Squad Check-in & Hardware Setup",
     description: "Team badges issued, workspace allocation in SCET labs, power/network verification.",
     status: "CONFIRMED",
@@ -19,7 +19,7 @@ const runSheet = [
   },
   {
     phase: "PHASE 02",
-    time: "28 JAN · 11:00 AM",
+    time: "29 JAN · 11:00 AM",
     title: "Official Kickoff & 24h Clock Starts",
     description: "Problem statement lock-in, mentor desk activation, and commencement of the 24-hour build.",
     status: "CONFIRMED",
@@ -27,7 +27,7 @@ const runSheet = [
   },
   {
     phase: "PHASE 03",
-    time: "28 JAN · 04:00 PM",
+    time: "29 JAN · 04:00 PM",
     title: "Checkpoint 1: Architecture Review",
     description: "Faculty and industry mentors review squad system diagrams, circuit designs, and tech choices.",
     status: "PROVISIONAL",
@@ -35,7 +35,7 @@ const runSheet = [
   },
   {
     phase: "PHASE 04",
-    time: "28–29 JAN · 12:00 AM MIDNIGHT",
+    time: "29–30 JAN · 12:00 AM MIDNIGHT",
     title: "Checkpoint 2: Midnight Core Progress",
     description: "Squads demonstrate working core data pipelines, sensor integrations, or baseline functional code.",
     status: "PROVISIONAL",
@@ -43,7 +43,7 @@ const runSheet = [
   },
   {
     phase: "PHASE 05",
-    time: "29 JAN · 08:00 AM",
+    time: "30 JAN · 08:00 AM",
     title: "Morning Sprint & Code Freeze Prep",
     description: "Breakfast served, final bug fixes, testing, deployment to preview environments.",
     status: "PROVISIONAL",
@@ -51,7 +51,7 @@ const runSheet = [
   },
   {
     phase: "PHASE 06",
-    time: "29 JAN · 11:00 AM",
+    time: "30 JAN · 11:00 AM",
     title: "Code Freeze & Submission Lock",
     description: "The 24-hour continuous build concludes. Git repositories locked and demonstration signups.",
     status: "CONFIRMED",
@@ -59,7 +59,7 @@ const runSheet = [
   },
   {
     phase: "PHASE 07",
-    time: "29 JAN · 12:00 PM – 03:00 PM",
+    time: "30 JAN · 12:00 PM – 03:00 PM",
     title: "Jury Demonstrations & Project Showcase",
     description: "Live prototype presentations before interdisciplinary panels of academic faculty and senior practitioners.",
     status: "PROVISIONAL",
@@ -67,7 +67,7 @@ const runSheet = [
   },
   {
     phase: "PHASE 08",
-    time: "29 JAN · 04:30 PM",
+    time: "30 JAN · 04:30 PM",
     title: "Valedictory & Awards Ceremony",
     description: "Announcement of category winners, champion squads, certificates, and closing address.",
     status: "PROVISIONAL",
@@ -85,7 +85,7 @@ export default function TimelinePage() {
             THE 24-HOUR <span className="text-lime">RUN-SHEET.</span>
           </>
         }
-        subtitle="28–29 January 2027 · SCET Campus, Surat. All timestamps formatted in Indian Standard Time (IST, UTC+5:30)."
+        subtitle="29–30 January 2027 · SCET Campus, Surat. All timestamps formatted in Indian Standard Time (IST, UTC+5:30)."
       />
 
       <div className="border border-line bg-surface p-6 sm:p-10 mb-12">
@@ -95,7 +95,7 @@ export default function TimelinePage() {
               CAMPUS SPRINT TIMELINE
             </span>
             <div className="font-display text-2xl sm:text-3xl text-paper uppercase">
-              28–29 January 2027
+              29–30 January 2027
             </div>
           </div>
           <div className="font-mono text-xs px-3 py-1 bg-lime text-[#171915] font-bold uppercase tracking-wider">

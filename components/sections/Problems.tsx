@@ -70,7 +70,7 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
     return problems.filter((problem) => {
       const matchesDomain = domain === "All" || problem.category === domain;
       const haystack =
-        `${problem.title} ${problem.category} ${problem.description} ${problem.tech}`.toLowerCase();
+        `${problem.code} ${problem.title} ${problem.category} ${problem.description} ${problem.expectedSolution} ${problem.outcome} ${problem.tech}`.toLowerCase();
       return matchesDomain && haystack.includes(query.trim().toLowerCase());
     });
   }, [domain, query]);
@@ -139,7 +139,7 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
                 <span className={isActive ? tagColor : "text-muted"}>
                   {isActive ? "● FILTER ACTIVE" : "CLICK TO FILTER"}
                 </span>
-                <span className="text-muted">3 PROBLEMS</span>
+                <span className="text-muted">{problems.filter((p) => p.category === t.name).length} PROBLEMS</span>
               </div>
             </button>
           );
@@ -252,7 +252,7 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
                           isCurrent ? "bg-ink text-lime" : "bg-ink/50 text-lime"
                         }`}
                       >
-                        PS-{problem.id}
+                        {problem.code}
                       </span>
                       <span className="font-bold text-sm sm:text-base truncate">
                         {problem.title}
@@ -323,7 +323,7 @@ function ProblemDetailBody({ problem }: { problem: Problem }) {
               {trackName}
             </span>
             <span className="font-mono text-[10px] text-lime uppercase tracking-wider font-bold">
-              PS-{problem.id}
+              {problem.code}
             </span>
           </div>
           <h3 className="font-display text-2xl sm:text-3xl font-bold text-paper uppercase tracking-tight">
@@ -334,7 +334,7 @@ function ProblemDetailBody({ problem }: { problem: Problem }) {
           </p>
         </div>
         <span className="font-mono text-[10px] uppercase border border-coral text-coral px-2.5 py-1">
-          Level: {problem.difficulty}
+          {problem.difficulty}
         </span>
       </div>
 
@@ -347,17 +347,17 @@ function ProblemDetailBody({ problem }: { problem: Problem }) {
           <h4 className="font-mono text-[11px] uppercase tracking-wider text-lime font-bold mb-1">
             Expected Deliverable &amp; Outcome
           </h4>
-          <p className="text-sm sm:text-base text-paper">
+          <p className="text-sm sm:text-base text-paper whitespace-pre-line">
             {problem.outcome}
           </p>
         </div>
 
         <div className="bg-ink/40 p-4 border-l-2 border-coral">
           <h4 className="font-mono text-[11px] uppercase tracking-wider text-coral font-bold mb-1">
-            Engineering Constraints &amp; Guardrails
+            Expected Solution Scope
           </h4>
-          <p className="text-sm sm:text-base text-paper">
-            {problem.constraint}
+          <p className="text-sm sm:text-base text-paper whitespace-pre-line">
+            {problem.expectedSolution || problem.constraint}
           </p>
         </div>
 

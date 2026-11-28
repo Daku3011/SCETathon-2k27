@@ -111,7 +111,7 @@ export default function SplashOverlay() {
       >
         <Image
           src="/scetathon-promo.png"
-          alt="SCETATHON 2.0 — 24 Hour National Hackathon, 28–29 January 2027 at SCET Surat"
+          alt="SCETATHON 2.0 — 24 Hour National Hackathon, 29–30 January 2027 at SCET Surat"
           width={1254}
           height={1254}
           quality={90}

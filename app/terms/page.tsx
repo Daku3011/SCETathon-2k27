@@ -27,7 +27,7 @@ export default function TermsPage() {
             Event Information Only
           </h2>
           <p>
-            This public platform provides event information, problem tracks, and schedule details for SCETATHON 2.0 (28–29 January 2027 at Sarvajanik College of Engineering &amp; Technology, Surat). Exploring a challenge or checking status does not constitute official squad enrollment until verified registration occurs.
+            This public platform provides event information, problem tracks, and schedule details for SCETATHON 2.0 (29–30 January 2027 at Sarvajanik College of Engineering &amp; Technology, Surat). Exploring a challenge or checking status does not constitute official squad enrollment until verified registration occurs.
           </p>
         </div>
 

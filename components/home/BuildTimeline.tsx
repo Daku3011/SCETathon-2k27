@@ -6,17 +6,17 @@ const scheduleItems = [
   {
     id: "01",
     title: "Arrive & begin",
-    meta: ["28 January 2027", "11:00 AM IST / SCET"],
+    meta: ["29 January 2027", "11:00 AM IST / SCET"],
   },
   {
     id: "02",
     title: "The 24h build",
-    meta: ["28–29 January", "Create / test / iterate"],
+    meta: ["29–30 January", "Create / test / iterate"],
   },
   {
     id: "03",
     title: "Present what you made",
-    meta: ["29 January", "Detailed programme TBA"],
+    meta: ["30 January", "Detailed programme TBA"],
   },
 ];
 

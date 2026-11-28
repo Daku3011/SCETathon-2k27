@@ -11,7 +11,7 @@ const typewriterPhrases = [
   "WHERE CODE MEETS REAL-WORLD ATOMS",
   "24 HOURS OF CONTINUOUS PROTOTYPING",
   "NO SLIDES. NO HYPE. BUILD SOMETHING REAL.",
-  "28–29 JANUARY 2027 · SCET, SURAT",
+  "29–30 JANUARY 2027 · SCET, SURAT",
   "FROM IDEA TO WORKING PROTOTYPE",
   "ONE TEAM. ONE PROBLEM. ONE NIGHT.",
   "TEAMS OF 3 TO 5. BRING YOUR BEST MIX.",
@@ -81,7 +81,7 @@ export function Hero() {
           {/* Live Date & Location Kicker */}
           <div className="text-lime flex items-center gap-4 font-mono text-[11px] leading-relaxed uppercase tracking-[0.14em] font-bold mb-5 md:mb-6">
             <span className="w-8 h-[1px] bg-current inline-block" aria-hidden="true" />
-            <span>28–29 January 2027 / SCET, Surat</span>
+            <span>29–30 January 2027 / SCET, Surat</span>
           </div>
 
           {/* Interactive Live Typewriter Signal Ticker */}

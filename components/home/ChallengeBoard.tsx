@@ -33,7 +33,7 @@ export function ChallengeBoard() {
 
           <div className="max-w-[420px] space-y-4">
             <p className="text-muted text-base md:text-[17px] leading-relaxed">
-              Spearheaded jointly by all departments at SCET Surat. Explore 3 foundational tracks spanning 9 real-world challenge statements.
+              Spearheaded jointly by all departments at SCET Surat. Explore 3 foundational tracks spanning 23 real-world challenge statements.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
@@ -107,7 +107,7 @@ export function ChallengeBoard() {
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/tracklink:translate-x-1" strokeWidth={2.4} />
                   </Link>
                   <span className="font-mono text-[10px] text-muted">
-                    3 STATEMENTS
+                    {problems.filter((p) => p.category === track.name).length} STATEMENTS
                   </span>
                 </div>
               </div>
@@ -115,10 +115,10 @@ export function ChallengeBoard() {
           })}
         </div>
 
-        {/* 9-Slot Problem Briefs Rail */}
+        {/* 23-Slot Problem Briefs Rail */}
         <div className="mb-4 flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-muted">
-            EXPLORE ALL 9 CHALLENGE STATEMENTS // PS-01 TO PS-09
+            EXPLORE ALL 23 CHALLENGE STATEMENTS // SC-01 TO IN-08
           </span>
           <Link
             href="/problems"
@@ -153,7 +153,7 @@ export function ChallengeBoard() {
                 {/* Top metadata */}
                 <div>
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] mb-3">
-                    <span className="font-bold text-paper/80">PS-{problem.id}</span>
+                    <span className="font-bold text-paper/80">{problem.code}</span>
                     <span className={`border px-2 py-0.5 text-[9px] font-mono font-bold ${badgeColor}`}>
                       {isTrackA ? "TRACK 01" : isTrackB ? "TRACK 02" : "TRACK 03"}
                     </span>
@@ -171,8 +171,8 @@ export function ChallengeBoard() {
 
                 {/* Footer info */}
                 <div className="pt-3 border-t border-line flex items-center justify-between font-mono text-[10px]">
-                  <span className="text-muted uppercase">
-                    Level: {problem.difficulty}
+                  <span className="text-muted uppercase truncate max-w-[170px]">
+                    {problem.difficulty}
                   </span>
                   <span className="text-lime inline-flex items-center gap-1 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">
                     <span>Inspect</span>

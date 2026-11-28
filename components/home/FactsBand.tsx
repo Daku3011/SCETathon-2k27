@@ -25,10 +25,10 @@ export function FactsBand() {
           </div>
         </div>
 
-        {/* Fact 3: 28 JAN */}
+        {/* Fact 3: 29 JAN */}
         <div className="border-r border-[#111210]/25 py-6 px-4 md:py-6 md:px-7 flex flex-col justify-between">
           <div className="font-display text-[clamp(42px,4.5vw,68px)] leading-[0.9] tracking-[-0.075em]">
-            28<sup className="font-mono text-sm md:text-base font-bold align-top tracking-normal ml-1">JAN</sup>
+            29<sup className="font-mono text-sm md:text-base font-bold align-top tracking-normal ml-1">JAN</sup>
           </div>
           <div className="font-mono text-[10px] uppercase font-bold tracking-[0.12em] mt-3">
             Start date / 2027

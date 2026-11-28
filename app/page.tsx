@@ -13,7 +13,7 @@ import { FAQs } from "@/components/home/FAQs";
 import { ClosingCampaign } from "@/components/home/ClosingCampaign";
 
 export const metadata: Metadata = {
-  title: "SCETATHON 2.0 · Make What's Next · 28–29 January 2027",
+  title: "SCETATHON 2.0 · Make What's Next · 29–30 January 2027",
   description:
     "An unapologetically hands-on 24-hour engineering hackathon at SCET, Surat. Where code meets chemistry, ambitious ideas become real prototypes, and the next generation gets to build.",
 };
@@ -61,7 +61,7 @@ export default function Home() {
       {/* 1. Hero: MAKE WHAT'S NEXT + Signal Wheel */}
       <Hero />
 
-      {/* 2. Facts Band: 24h, 3–5 team, 28 Jan, Surat */}
+      {/* 2. Facts Band: 24h, 3–5 team, 29 Jan, Surat */}
       <FactsBand />
 
       {/* 3. Section 01 / The Idea: LESS TALK. MORE MAKING. */}

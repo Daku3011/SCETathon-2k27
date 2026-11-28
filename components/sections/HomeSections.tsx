@@ -29,7 +29,7 @@ export function Timeline() {
               CONFIRMED TIMELINE // SCET SURAT
             </span>
             <h3 className="font-display text-3xl sm:text-4xl text-[#182239] font-bold">
-              28–29 January 2027
+              29–30 January 2027
             </h3>
             <p className="text-sm sm:text-base text-[#182239]/80 mt-1">
               24 Hours Non-Stop On-Campus Engineering Sprint
@@ -55,7 +55,7 @@ export function Timeline() {
             </div>
             <div className="p-4 sm:p-5 bg-[#F5EFE2] border border-[#182239]/15 rounded-[2px] hover:border-[#172C67] transition-all">
               <span className="font-mono text-xs font-bold text-[#172C67] bg-[#ECE5D6] px-2 py-0.5 rounded-[2px]">
-                28 Jan 2027 · 11:00 AM IST
+                29 Jan 2027 · 11:00 AM IST
               </span>
               <h4 className="font-display text-xl font-bold text-[#182239] mt-2 mb-1">
                 Campus Check-in &amp; Kickoff
@@ -101,7 +101,7 @@ export function Timeline() {
             </div>
             <div className="p-4 sm:p-5 bg-[#F5EFE2] border border-[#182239]/15 rounded-[2px] hover:border-[#172C67] transition-all">
               <span className="font-mono text-xs font-bold text-[#172C67] bg-[#ECE5D6] px-2 py-0.5 rounded-[2px]">
-                28–29 Jan 2027 · Continuous
+                29–30 Jan 2027 · Continuous
               </span>
               <h4 className="font-display text-xl font-bold text-[#182239] mt-2 mb-1">
                 24-Hour Prototype Build &amp; Live Jury Demos
@@ -456,7 +456,7 @@ export default function HomeSections() {
             Problem statements
           </h2>
           <p className="text-base sm:text-lg text-[#182239]/80 max-w-[62ch]">
-            Eight curated challenge briefs across urban operations, climate resilience, and student community tooling. Select any row to inspect expected outcomes, constraints, and suggested technology.
+            Twenty-three curated challenge briefs across urban operations, healthcare, safety, accessibility, and industrial innovation. Select any row to inspect expected outcomes, constraints, and suggested technology.
           </p>
         </div>
         <Problems />

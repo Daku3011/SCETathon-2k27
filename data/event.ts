@@ -14,15 +14,15 @@ export const event = {
   site: "https://scetathon-demo.vercel.app",
   form: "",
   round1: "",
-  start: "2027-01-28",
-  end: "2027-01-29",
-  kickoff: "2027-01-28T11:00:00+05:30",
-  displayDate: "28–29 January 2027",
-  datesFormatted: "28–29 JAN 2027",
+  start: "2027-01-29",
+  end: "2027-01-30",
+  kickoff: "2027-01-29T11:00:00+05:30",
+  displayDate: "29–30 January 2027",
+  datesFormatted: "29–30 JAN 2027",
   team: [3, 5],
   hours: 24,
   rounds: 2,
-  problemCount: 9,
+  problemCount: 23,
   themeCount: 3,
   themesList: [
     "SMART & SUSTAINABLE CAMPUS AND CITIES",
@@ -54,7 +54,7 @@ export const event = {
   hero: "A 24-hour national student hackathon at SCET, Surat, bridging interdisciplinary engineering & innovations into functional prototypes across 3 impact tracks.",
   intro:
     "SCETATHON 2.0 brings student squads from across the country to Sarvajanik College of Engineering & Technology, Surat. Spearheaded jointly by all the Departments of Engineering, teams collaborate across code and physical systems to turn pressing campus, climate, and industrial challenges into working hardware and software solutions over 24 continuous hours.",
-  factsLine: "24 hours · teams of 3–5 · 3 core themes · 9 challenge statements",
+  factsLine: "24 hours · teams of 3–5 · 3 core themes · 23 challenge statements",
   prizesNotice: "Awards and category bounties will be announced upon jury confirmation.",
   sponsorsNotice: "Official community and industry partners for the 2027 edition will be published here upon confirmation.",
   colophon: {
@@ -114,13 +114,13 @@ export const event = {
     },
     {
       name: "Campus Check-in & Kickoff",
-      dateLabel: "28 Jan 2027 · 11:00 AM IST",
+      dateLabel: "29 Jan 2027 · 11:00 AM IST",
       description: "Shortlisted squads report to the SCET Surat campus, receive credentials, and initiate the 24-hour build.",
       tba: false,
     },
     {
       name: "24-Hour Prototype Build & Evaluation",
-      dateLabel: "28–29 Jan 2027",
+      dateLabel: "29–30 Jan 2027",
       description: "Continuous on-campus engineering sprint, technical mentor checkpoints, and final live prototype demonstration.",
       tba: false,
     },
@@ -324,6 +324,6 @@ export const copy = {
   textRegistration: "REGISTRATION // SCETATHON 2.0",
   textRegistrationOpensSoon: "Registration Opens Soon",
   textTheOfficialFormAndDeadlineWillAppear:
-    "SCETATHON 2.0 takes place on 28–29 January 2027. The official registration portal will open shortly.",
+    "SCETATHON 2.0 takes place on 29–30 January 2027. The official registration portal will open shortly.",
   textGotIt: "Understood",
 };

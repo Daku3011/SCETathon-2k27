@@ -6,7 +6,7 @@ import "@/styles/globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(event.site),
   title: {
-    default: `${event.name} · Make What's Next · 28–29 January 2027`,
+    default: `${event.name} · Make What's Next · 29–30 January 2027`,
     template: `%s | ${event.name}`,
   },
   description: `${event.name} (${event.displayDate}) is a 24-hour engineering hackathon at ${event.college}, Surat. Student squads build working prototypes for real-world challenge tracks.`,

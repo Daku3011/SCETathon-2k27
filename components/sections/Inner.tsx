@@ -261,7 +261,7 @@ export function Results() {
  */
 export function Winners() {
   if (!event.showWinners && !event.winnersOpen) {
-    return <Pending text="Final podium standings and winning squad projects will be officially announced after final presentations on 29 January 2027." />;
+    return <Pending text="Final podium standings and winning squad projects will be officially announced after final presentations on 30 January 2027." />;
   }
 
   return (

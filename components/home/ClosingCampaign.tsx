@@ -15,7 +15,7 @@ export function ClosingCampaign() {
           </div>
 
           <div className="hidden sm:block border-2 border-[#171915] py-3 px-4 font-mono text-[11px] leading-[1.7] font-bold uppercase rotate-6 max-w-[210px] text-[#171915] shadow-[3px_3px_0px_#171915]">
-            28 — 29 JAN
+            29 — 30 JAN
             <br />
             SURAT, INDIA
             <br />

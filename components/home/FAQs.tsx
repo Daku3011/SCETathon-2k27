@@ -5,7 +5,7 @@ import React, { useState } from "react";
 const faqData = [
   {
     q: "When is SCETATHON 2.0?",
-    a: "The hackathon is scheduled for 28–29 January 2027 at SCET, Surat. The current event configuration lists kickoff at 11:00 AM IST on 28 January.",
+    a: "The hackathon is scheduled for 29–30 January 2027 at SCET, Surat. The current event configuration lists kickoff at 11:00 AM IST on 29 January.",
   },
   {
     q: "How many people can be on a team?",
@@ -17,7 +17,7 @@ const faqData = [
   },
   {
     q: "Where can I find the problem statements?",
-    a: "Official 2027 problem statements have not yet been published in this prototype. The challenge board above is deliberately a placeholder awaiting verified organizer release.",
+    a: "The official 2027 problem statements are now live! Explore all 23 challenge statements across 3 core themes on the Challenge Terminal or the challenge board above.",
   },
   {
     q: "Is registration open?",
