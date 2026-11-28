@@ -99,15 +99,19 @@ export function RegistrationStatus({
           </div>
 
           <Dialog.Title className="font-display text-[32px] md:text-[44px] leading-[0.95] tracking-tight uppercase text-paper mb-4">
-            REGISTRATION<br />IS NOT LIVE.
+            REGISTRATION<br />CLOSES 26 DEC.
           </Dialog.Title>
 
           <div id="status-dialog-description" className="space-y-3 text-sm md:text-base text-muted leading-relaxed">
             <p>
-              The official 2027 registration portal has not been enabled in this prototype. No participant details are collected here.
+              Team registrations for SCETATHON 2.0 close on <strong className="text-paper">26 December 2026</strong>. Squads must consist of 3 to 5 students.
             </p>
             <p>
-              Check back for the organizers' published registration link and verified participation guidelines.
+              <strong className="text-lime font-mono text-xs uppercase block mb-0.5">Round 1 Evaluation:</strong>
+              Registered squads will be required to submit a 5-minute video recorded presentation as per the official template, followed by Round 2 hybrid presentations on 16 January 2027 and the on-campus finale on 29–30 January 2027.
+            </p>
+            <p className="text-xs text-muted/75">
+              The direct registration link will be activated here once authorized by the organizing committee.
             </p>
           </div>
 

@@ -20,12 +20,16 @@ const faqData = [
     a: "The official 2027 problem statements are now live! Explore all 23 challenge statements across 3 core themes on the Challenge Terminal or the challenge board above.",
   },
   {
-    q: "Is registration open?",
-    a: "Not yet in this prototype. Registration will be linked when the official form and backend are ready and enabled by the organizing team.",
+    q: "When does registration close?",
+    a: "Registration closes on 26 December 2026. Squads must consist of 3 to 5 students. The official registration form link will be activated here once authorized by the organizing committee.",
+  },
+  {
+    q: "What is the round-wise selection process?",
+    a: "SCETATHON 2.0 features three progression rounds: Round 1 requires submitting a 5-minute video recorded presentation as per the official template; Round 2 is a hybrid presentation on 16 January 2027 before the jury; and the Grand Finale is the 24-hour on-campus build sprint on 29–30 January 2027 at SCET, Surat.",
   },
   {
     q: "Who is organizing the event?",
-    a: "Sarvajanik College of Engineering & Technology (SCET), Surat. The current event materials identify collaboration between ALl the Departments of  Engineering.",
+    a: "Sarvajanik College of Engineering & Technology (SCET), Surat. The current event materials identify collaboration between all the Departments of Engineering.",
   },
 ];
 

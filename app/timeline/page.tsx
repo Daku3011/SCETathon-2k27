@@ -3,10 +3,49 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/shell/PageHeader";
 
 export const metadata: Metadata = {
-  title: "The 24-Hour Run-Sheet",
+  title: "Schedule & Timeline",
   description:
-    "Official schedule and timeline for SCETATHON 2.0 at SCET, Surat. Kickoff 11:00 AM IST on 29 January 2027.",
+    "Official schedule, selection rounds, and 24-hour sprint run-sheet for SCETATHON 2.0 at SCET, Surat. Kickoff 11:00 AM IST on 29 January 2027.",
 };
+
+const stages = [
+  {
+    phase: "MILESTONE 01",
+    date: "26 DEC 2026",
+    title: "Registration Closes",
+    description:
+      "Final deadline to form squads of 3–5 members and submit team registration across all 3 engineering tracks.",
+    badge: "REGISTRATION CUTOFF",
+    badgeColor: "text-coral border-coral bg-coral/10",
+  },
+  {
+    phase: "ROUND 01",
+    date: "AS PER TEMPLATE",
+    title: "5-Minute Video Recorded Presentation",
+    description:
+      "Registered teams submit a 5-minute video recorded presentation adhering to the official presentation template. Screening evaluates problem clarity, system architecture, and feasibility.",
+    badge: "SUBMISSION",
+    badgeColor: "text-lime border-lime bg-lime/10",
+  },
+  {
+    phase: "ROUND 02",
+    date: "16 JAN 2027",
+    title: "Hybrid Presentation & Jury Review",
+    description:
+      "Shortlisted squads deliver live presentations in a hybrid format (online/offline) to present technical blueprints and early prototype progress to the evaluation committee.",
+    badge: "HYBRID DEFENSE",
+    badgeColor: "text-lime border-lime bg-lime/10",
+  },
+  {
+    phase: "GRAND FINALE",
+    date: "29–30 JAN 2027",
+    title: "24-Hour Continuous On-Campus Hackathon",
+    description:
+      "Finalist squads assemble on the SCET Surat campus for 24 continuous hours of physical and software engineering, mentor reviews, and live podium demonstrations.",
+    badge: "ON-CAMPUS SPRINT",
+    badgeColor: "text-coral border-coral bg-coral/10",
+  },
+];
 
 const runSheet = [
   {
@@ -82,29 +121,79 @@ export default function TimelinePage() {
         tag="05 / The Schedule"
         title={
           <>
-            THE 24-HOUR <span className="text-lime">RUN-SHEET.</span>
+            THE TIMELINE &amp; <span className="text-lime">RUN-SHEET.</span>
           </>
         }
-        subtitle="29–30 January 2027 · SCET Campus, Surat. All timestamps formatted in Indian Standard Time (IST, UTC+5:30)."
+        subtitle="The journey to SCETATHON 2.0 — from registration and multi-round screening to the 24-hour on-campus build at SCET Surat."
       />
 
-      <div className="border border-line bg-surface p-6 sm:p-10 mb-12">
+      {/* Section 1: The Road to SCETATHON (Stages & Selection Rounds) */}
+      <section aria-labelledby="milestones-heading" className="border border-line bg-surface p-6 sm:p-10 mb-12">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 mb-8 border-b border-line">
           <div>
             <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider block mb-1">
-              CAMPUS SPRINT TIMELINE
+              THE ROAD TO SCETATHON 2.0
             </span>
-            <div className="font-display text-2xl sm:text-3xl text-paper uppercase">
-              29–30 January 2027
-            </div>
+            <h2 id="milestones-heading" className="font-display text-2xl sm:text-3xl text-paper uppercase">
+              SELECTION ROUNDS &amp; MILESTONES
+            </h2>
           </div>
           <div className="font-mono text-xs px-3 py-1 bg-lime text-[#171915] font-bold uppercase tracking-wider">
+            OFFICIAL STAGES
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {stages.map((stage) => (
+            <div
+              key={stage.phase}
+              className="p-6 bg-ink/40 border border-line flex flex-col justify-between gap-4 group hover:border-line-strong transition-colors"
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs text-lime font-bold">
+                    {stage.phase}
+                  </span>
+                  <span
+                    className={`font-mono text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 border ${stage.badgeColor}`}
+                  >
+                    {stage.badge}
+                  </span>
+                </div>
+                <div className="font-display text-xl sm:text-2xl text-paper uppercase tracking-tight">
+                  {stage.title}
+                </div>
+                <p className="text-sm text-muted leading-relaxed">
+                  {stage.description}
+                </p>
+              </div>
+              <div className="pt-4 border-t border-line/60 flex items-center justify-between">
+                <span className="font-mono text-[11px] text-muted uppercase">DATE / TIMING</span>
+                <span className="font-mono text-xs text-paper font-bold tracking-wider">{stage.date}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Section 2: 24-Hour Campus Sprint Run-Sheet */}
+      <section aria-labelledby="runsheet-heading" className="border border-line bg-surface p-6 sm:p-10 mb-12">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 mb-8 border-b border-line">
+          <div>
+            <span className="font-mono text-[10px] text-coral font-bold uppercase tracking-wider block mb-1">
+              CAMPUS SPRINT TIMELINE
+            </span>
+            <h2 id="runsheet-heading" className="font-display text-2xl sm:text-3xl text-paper uppercase">
+              24-HOUR FINALE RUN-SHEET · 29–30 JAN 2027
+            </h2>
+          </div>
+          <div className="font-mono text-xs px-3 py-1 bg-coral/20 border border-coral text-coral font-bold uppercase tracking-wider">
             ALL TIMES IST (UTC+5:30)
           </div>
         </div>
 
         <div className="space-y-6">
-          {runSheet.map((item, idx) => (
+          {runSheet.map((item) => (
             <div
               key={item.title}
               className="p-6 bg-ink/40 border border-line flex flex-col md:flex-row justify-between items-start md:items-center gap-6 group hover:border-line-strong transition-colors"
@@ -139,7 +228,7 @@ export default function TimelinePage() {
             </div>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

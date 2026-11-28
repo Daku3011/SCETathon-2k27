@@ -78,19 +78,71 @@ export function JudgingProcessSection() {
       ) : (
         /* Published State: Editorial list separated by thin horizontal rules */
         <div className="divide-y divide-line border-y border-line">
-          <div className="py-5 sm:py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
-            <div className="space-y-1">
-              <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-widest">
-                Round 01
-              </span>
+          {/* Round 1 */}
+          <div className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="space-y-1.5 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-widest">
+                  Round 01
+                </span>
+                <span className="font-mono text-[10px] text-muted uppercase">
+                  // As per template
+                </span>
+              </div>
               <h3 className="font-display text-lg sm:text-xl text-paper uppercase">
-                Abstract &amp; Feasibility Screening
+                5-Minute Video Recorded Presentation
               </h3>
-              <p className="text-xs sm:text-sm text-paper/80 max-w-2xl">
-                Initial evaluation of problem formulation, architectural design, and implementation viability.
+              <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
+                Registered squads submit a 5-minute video recorded presentation adhering to the official presentation template. The evaluation panel reviews problem comprehension, proposed architecture, and technical feasibility.
               </p>
             </div>
-            <span className="font-mono text-[10px] text-muted uppercase tracking-wider px-2 py-1 border border-line shrink-0 self-start sm:self-auto">
+            <span className="font-mono text-[10px] text-lime border border-lime/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-lime/5">
+              Confirmed
+            </span>
+          </div>
+
+          {/* Round 2 */}
+          <div className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="space-y-1.5 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-widest">
+                  Round 02
+                </span>
+                <span className="font-mono text-[10px] text-muted uppercase">
+                  // 16 January 2027
+                </span>
+              </div>
+              <h3 className="font-display text-lg sm:text-xl text-paper uppercase">
+                Hybrid Presentation &amp; Jury Review
+              </h3>
+              <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
+                Shortlisted teams pitch their solutions before an expert jury panel in a hybrid format (online/offline). Review covers engineering depth, system design, technical execution plan, and prototype progress.
+              </p>
+            </div>
+            <span className="font-mono text-[10px] text-lime border border-lime/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-lime/5">
+              Confirmed
+            </span>
+          </div>
+
+          {/* Grand Finale */}
+          <div className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="space-y-1.5 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[10px] text-coral font-bold uppercase tracking-widest">
+                  Grand Finale
+                </span>
+                <span className="font-mono text-[10px] text-muted uppercase">
+                  // 29–30 January 2027
+                </span>
+              </div>
+              <h3 className="font-display text-lg sm:text-xl text-paper uppercase">
+                24-Hour Continuous On-Campus Prototype Sprint
+              </h3>
+              <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
+                Finalist squads assemble at SCET Surat campus for 24 continuous hours of hardware and software prototyping. Features mentor checkpoints across labs, project freeze, and final live podium demonstration before an industry jury.
+              </p>
+            </div>
+            <span className="font-mono text-[10px] text-coral border border-coral/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-coral/5">
               Confirmed
             </span>
           </div>
