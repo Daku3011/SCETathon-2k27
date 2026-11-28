@@ -1,6 +1,6 @@
 # SCETATHON 2.0 (2027)
 
-A premier, high-performance event platform for **SCETATHON 2.0** at Sarvajanik College of Engineering & Technology (SCET), Surat, taking place on **28–29 January 2027**.
+A premier, high-performance event platform for **SCETATHON 2.0** at Sarvajanik College of Engineering & Technology (SCET), Surat, taking place on **29–30 January 2027**.
 
 Built with Next.js App Router, React 19, TypeScript, Tailwind CSS, Framer Motion, and Radix UI. Features an ivory/navy/blue poster-derived palette, light/dark theme with circular clip-path transition, 3D interactive wireframe knot, and reusable `TbaReveal` gates.
 
@@ -31,7 +31,7 @@ Local dev server runs at `http://localhost:3000`.
 
 ## Supabase Configuration & Registration Gating
 
-Participant registration remains **strictly disabled** until Supabase environment variables are configured. If either variable is missing, the registration UI safely displays the live countdown to **28 Jan 2027, 11:00 AM IST** along with a preview form.
+Participant registration remains **strictly disabled** until Supabase environment variables are configured. If either variable is missing, the registration UI safely displays the live countdown to **29 Jan 2027, 11:00 AM IST** along with a preview form.
 
 ### 1. Environment Variables
 

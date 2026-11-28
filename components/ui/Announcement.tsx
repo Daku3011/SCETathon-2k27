@@ -14,7 +14,7 @@ export function Announcement({
       ? "The registration link and eligibility details will appear here once confirmed."
       : label.includes("partner")
         ? "The organizer has not confirmed this partnership yet."
-        : "The round format and schedule will be published here once confirmed. The hackathon is on 28–29 January 2027.");
+        : "The round format and schedule will be published here once confirmed. The hackathon is on 29–30 January 2027.");
   return (
     <div className="announcement">
       <button

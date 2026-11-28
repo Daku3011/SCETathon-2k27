@@ -12,7 +12,7 @@ export function useCountdown() {
     return () => clearInterval(timer);
   }, []);
 
-  if (!now) return "Kickoff: 28 Jan 2027 · 11:00 AM IST";
+  if (!now) return "Kickoff: 29 Jan 2027 · 11:00 AM IST";
 
   const kickoffTime = new Date(event.kickoff).getTime();
   const diff = kickoffTime - now;
@@ -34,5 +34,5 @@ export function useCountdown() {
     return "LIVE NOW · SCET CAMPUS SURAT";
   }
 
-  return "Edition Complete · 28–29 Jan 2027";
+  return "Edition Complete · 29–30 Jan 2027";
 }

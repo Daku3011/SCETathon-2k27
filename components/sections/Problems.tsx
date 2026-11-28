@@ -1,8 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { problems } from "@/data/problems";
-import { Register } from "../ui/Register";
+import { problems, themes } from "@/data/problems";
+import { RegistrationStatus } from "@/components/registration/RegistrationStatus";
+import {
+  ArrowRight,
+  SmartCampusIcon,
+  HumanityIcon,
+  IndustryIcon,
+} from "@/components/ui/Icons";
 
 type Problem = (typeof problems)[number];
 type SavedFilters = { query: string; domain: string; selected: string };
@@ -14,19 +20,35 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
   const [domain, setDomain] = useState("All");
   const [selectedSlug, setSelectedSlug] = useState(problems[0]?.slug ?? "");
   const restored = useRef(false);
-  const domains = useMemo(() => ["All", ...new Set(problems.map((p) => p.category))], []);
+
+  const domains = useMemo(() => ["All", ...themes.map((t) => t.name)], []);
 
   useEffect(() => {
     if (preview) return;
     try {
-      const saved = JSON.parse(window.sessionStorage.getItem(filterStorageKey) ?? "null") as SavedFilters | null;
-      if (saved && typeof saved.query === "string" && domains.includes(saved.domain)) {
-        setQuery(saved.query);
-        setDomain(saved.domain);
-        if (problems.some((p) => p.slug === saved.selected)) setSelectedSlug(saved.selected);
+      // Check query parameter ?domain= first
+      const searchParams =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search)
+          : null;
+      const urlDomain = searchParams?.get("domain");
+
+      if (urlDomain && domains.includes(urlDomain)) {
+        setDomain(urlDomain);
+        const firstInDomain = problems.find((p) => p.category === urlDomain);
+        if (firstInDomain) setSelectedSlug(firstInDomain.slug);
+      } else {
+        const saved = JSON.parse(
+          window.sessionStorage.getItem(filterStorageKey) ?? "null"
+        ) as SavedFilters | null;
+        if (saved && typeof saved.query === "string" && domains.includes(saved.domain)) {
+          setQuery(saved.query);
+          setDomain(saved.domain);
+          if (problems.some((p) => p.slug === saved.selected)) setSelectedSlug(saved.selected);
+        }
       }
     } catch {
-      // Graceful fallback if sessionStorage is blocked
+      // Graceful fallback
     } finally {
       restored.current = true;
     }
@@ -47,7 +69,8 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
   const matchingProblems = useMemo(() => {
     return problems.filter((problem) => {
       const matchesDomain = domain === "All" || problem.category === domain;
-      const haystack = `${problem.title} ${problem.category} ${problem.description} ${problem.tech}`.toLowerCase();
+      const haystack =
+        `${problem.code} ${problem.title} ${problem.category} ${problem.description} ${problem.expectedSolution} ${problem.outcome} ${problem.tech}`.toLowerCase();
       return matchesDomain && haystack.includes(query.trim().toLowerCase());
     });
   }, [domain, query]);
@@ -59,42 +82,120 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
     setDomain("All");
   };
 
+  const getThemeInfo = (category: string) => {
+    return themes.find((t) => t.name === category);
+  };
+
   return (
-    <div className="w-full">
-      {/* Search & Domain Filter Toolbar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8 pb-6 border-b border-[#182239]/15">
+    <div className="w-full space-y-8">
+      {/* 3 Tracks Overview Header Banner */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {themes.map((t) => {
+          const isActive = domain === t.name;
+          const isLime = t.color === "lime";
+          const isCoral = t.color === "coral";
+          const borderClass = isActive
+            ? isLime
+              ? "border-lime bg-lime/10"
+              : isCoral
+              ? "border-coral bg-coral/10"
+              : "border-lilac bg-lilac/10"
+            : "border-line bg-surface hover:border-line-strong";
+
+          const tagColor = isLime ? "text-lime" : isCoral ? "text-coral" : "text-lilac";
+
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => {
+                setDomain(isActive ? "All" : t.name);
+                const first = problems.find((p) => p.category === t.name);
+                if (first) setSelectedSlug(first.slug);
+              }}
+              className={`p-4 sm:p-5 text-left border transition-all cursor-pointer flex flex-col justify-between ${borderClass}`}
+            >
+              <div>
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider mb-2">
+                  <span className={`font-bold ${tagColor}`}>TRACK // {t.id}</span>
+                  <div className={tagColor} aria-hidden="true">
+                    {t.id === "01" ? (
+                      <SmartCampusIcon className="w-5 h-5" />
+                    ) : t.id === "02" ? (
+                      <HumanityIcon className="w-5 h-5" />
+                    ) : (
+                      <IndustryIcon className="w-5 h-5" />
+                    )}
+                  </div>
+                </div>
+                <h4 className="font-display text-sm sm:text-base text-paper uppercase tracking-tight leading-snug mb-1">
+                  {t.name}
+                </h4>
+                <p className="text-xs text-muted line-clamp-2 leading-relaxed">
+                  {t.tagline}
+                </p>
+              </div>
+              <div className="mt-3 pt-3 border-t border-line flex items-center justify-between font-mono text-[10px]">
+                <span className={isActive ? tagColor : "text-muted"}>
+                  {isActive ? "● FILTER ACTIVE" : "CLICK TO FILTER"}
+                </span>
+                <span className="text-muted">{problems.filter((p) => p.category === t.name).length} PROBLEMS</span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Search & Track Filter Toolbar */}
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pb-6 border-b border-line">
         {/* Search input */}
         <div className="relative flex-1 max-w-md">
           <label htmlFor="problem-search" className="sr-only">
-            Search problem statements
+            Search challenge statements
           </label>
           <input
             id="problem-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by title, domain, or keyword…"
-            className="w-full min-h-[44px] px-4 py-2.5 text-base bg-[#ECE5D6] text-[#182239] placeholder-[#182239]/50 border border-[#182239]/20 rounded-[2px] focus:outline focus:outline-[3px] focus:outline-[#172C67] focus:outline-offset-[3px]"
+            placeholder="Search by title, technology, or keywords…"
+            className="w-full min-h-[44px] px-4 py-2.5 text-base bg-surface text-paper placeholder:text-muted border border-line focus:outline-none focus:border-lime"
           />
         </div>
 
-        {/* Domain Chips */}
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by domain">
-          {domains.map((cat) => {
-            const isSelected = domain === cat;
+        {/* Domain Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by theme">
+          <button
+            type="button"
+            aria-pressed={domain === "All"}
+            onClick={() => setDomain("All")}
+            className={`min-h-[40px] px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+              domain === "All"
+                ? "bg-lime text-[#171915]"
+                : "bg-surface text-muted border border-line hover:border-lime hover:text-paper"
+            }`}
+          >
+            All Tracks ({problems.length})
+          </button>
+
+          {themes.map((t) => {
+            const isSelected = domain === t.name;
             return (
               <button
-                key={cat}
+                key={t.id}
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => setDomain(cat)}
-                className={`min-h-[40px] px-4 py-1.5 text-sm font-semibold rounded-[2px] border transition-colors focus:outline focus:outline-[3px] focus:outline-[#172C67] focus:outline-offset-[3px] ${
+                onClick={() => setDomain(t.name)}
+                className={`min-h-[40px] px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 ${
                   isSelected
-                    ? "bg-[#172C67] text-[#F5EFE2] border-[#172C67]"
-                    : "bg-transparent text-[#182239] border-[#182239]/25 hover:border-[#182239]"
+                    ? "bg-lime text-[#171915]"
+                    : "bg-surface text-muted border border-line hover:border-lime hover:text-paper"
                 }`}
               >
-                {cat}
+                <span>{t.short}</span>
+                <span className="opacity-70 font-mono text-[10px]">
+                  ({problems.filter((p) => p.category === t.name).length})
+                </span>
               </button>
             );
           })}
@@ -103,69 +204,80 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
 
       {/* Empty State */}
       {!matchingProblems.length ? (
-        <div className="p-12 text-center border border-[#182239]/20 bg-[#ECE5D6] rounded-[2px]" role="status">
-          <p className="text-lg font-medium text-[#182239] mb-4">
-            No problem statements match those filters.
+        <div className="p-12 text-center border border-line bg-surface" role="status">
+          <p className="text-lg font-medium text-paper mb-4">
+            No challenge statements match those filters.
           </p>
           <button
             type="button"
             onClick={clearFilters}
-            className="min-h-[44px] px-6 py-2 bg-[#172C67] text-[#F5EFE2] font-semibold text-sm rounded-[2px] hover:bg-[#172C67]/90 focus:outline focus:outline-[3px] focus:outline-[#172C67] focus:outline-offset-[3px]"
+            className="px-6 py-2 bg-lime text-[#171915] font-mono text-xs font-bold uppercase tracking-wider hover:brightness-105 transition-[filter] cursor-pointer"
           >
             Clear filters
           </button>
         </div>
       ) : (
-        /* Split Accordion Layout (Master-Detail on wide screens, Inline on narrow screens) */
+        /* Split Master-Detail Layout */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Index Column (5 cols on wide screens) */}
+          {/* Index Column */}
           <div
             className="lg:col-span-5 space-y-2"
             role="list"
-            aria-label="Problem statements index"
+            aria-label="Challenge statements index"
           >
             {matchingProblems.map((problem) => {
               const isCurrent = selected?.slug === problem.slug;
+              const theme = getThemeInfo(problem.category);
+              const isTrackA = problem.category.includes("CAMPUS");
+              const isTrackB = problem.category.includes("HUMANITY");
+              const trackTag = isTrackA ? "TRK-01" : isTrackB ? "TRK-02" : "TRK-03";
+
               return (
-                <div key={problem.slug} className="border border-[#182239]/20 rounded-[2px] bg-[#ECE5D6] overflow-hidden">
+                <div key={problem.slug} className="border border-line bg-surface overflow-hidden">
                   <button
                     type="button"
                     role="listitem"
                     aria-expanded={isCurrent}
                     aria-controls={`detail-${problem.slug}`}
                     onClick={() => setSelectedSlug(problem.slug)}
-                    className={`w-full min-h-[52px] p-4 flex items-center justify-between text-left transition-colors focus:outline focus:outline-[3px] focus:outline-[#172C67] focus:outline-offset-[3px] ${
+                    className={`w-full min-h-[56px] p-4 flex items-center justify-between text-left transition-colors cursor-pointer ${
                       isCurrent
-                        ? "bg-[#172C67] text-[#F5EFE2]"
-                        : "text-[#182239] hover:bg-[#182239]/5"
+                        ? "bg-lime text-[#171915]"
+                        : "text-paper hover:bg-ink/5"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded-[2px] ${
-                        isCurrent ? "bg-[#F5EFE2] text-[#172C67]" : "bg-[#182239]/10 text-[#182239]"
-                      }`}>
-                        PS-{problem.id}
+                    <div className="flex items-center gap-3 min-w-0 pr-2">
+                      <span
+                        className={`font-mono text-xs font-bold px-2 py-0.5 shrink-0 ${
+                          isCurrent ? "bg-ink text-lime" : "bg-ink/50 text-lime"
+                        }`}
+                      >
+                        {problem.code}
                       </span>
-                      <span className="font-semibold text-base sm:text-lg">
+                      <span className="font-bold text-sm sm:text-base truncate">
                         {problem.title}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <span className={`text-xs font-mono px-2 py-0.5 rounded-[2px] ${
-                        isCurrent ? "text-[#F5EFE2]/80 border border-[#F5EFE2]/30" : "text-[#182239]/70 border border-[#182239]/20"
-                      }`}>
-                        {problem.category}
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span
+                        className={`text-[9px] font-mono px-2 py-0.5 uppercase ${
+                          isCurrent
+                            ? "text-ink font-bold border border-ink/40"
+                            : "text-muted border border-line"
+                        }`}
+                      >
+                        {trackTag}
                       </span>
-                      <span className="font-mono text-xs opacity-60" aria-hidden="true">
-                        {isCurrent ? "●" : "→"}
+                      <span className="font-mono text-xs flex items-center" aria-hidden="true">
+                        {isCurrent ? "●" : <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.4} />}
                       </span>
                     </div>
                   </button>
 
                   {/* Narrow-screen inline accordion detail */}
                   {isCurrent && (
-                    <div className="block lg:hidden p-5 bg-[#F5EFE2] border-t border-[#182239]/15">
+                    <div className="block lg:hidden p-5 bg-surface2 border-t border-line">
                       <ProblemDetailBody problem={problem} />
                     </div>
                   )}
@@ -174,12 +286,12 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
             })}
           </div>
 
-          {/* Desktop Detail Column (7 cols on wide screens) */}
+          {/* Desktop Detail Column */}
           <div className="hidden lg:block lg:col-span-7 sticky top-28">
             {selected && (
               <div
                 id={`detail-${selected.slug}`}
-                className="p-8 bg-[#ECE5D6] border border-[#182239]/20 rounded-[2px] shadow-sm"
+                className="p-8 bg-surface border border-line"
                 aria-live="polite"
               >
                 <ProblemDetailBody problem={selected} />
@@ -193,58 +305,75 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
 }
 
 function ProblemDetailBody({ problem }: { problem: Problem }) {
+  const isTrackA = problem.category.includes("CAMPUS");
+  const isTrackB = problem.category.includes("HUMANITY");
+  const trackName = isTrackA ? "TRACK 01" : isTrackB ? "TRACK 02" : "TRACK 03";
+  const badgeColor = isTrackA
+    ? "text-lime border-lime/40"
+    : isTrackB
+    ? "text-coral border-coral/40"
+    : "text-lilac border-lilac/40";
+
   return (
     <article className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#182239]/15 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div>
-          <span className="font-mono text-xs text-[#963E29] uppercase tracking-wider font-semibold block mb-1">
-            PROBLEM PS-{problem.id} // {problem.category}
-          </span>
-          <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#182239]">
+          <div className="flex items-center gap-2 mb-1">
+            <span className={`font-mono text-[10px] uppercase font-bold border px-2 py-0.5 ${badgeColor}`}>
+              {trackName}
+            </span>
+            <span className="font-mono text-[10px] text-lime uppercase tracking-wider font-bold">
+              {problem.code}
+            </span>
+          </div>
+          <h3 className="font-display text-2xl sm:text-3xl font-bold text-paper uppercase tracking-tight">
             {problem.title}
           </h3>
+          <p className="font-mono text-[11px] text-muted mt-1">
+            THEME: {problem.category}
+          </p>
         </div>
-        <span className="font-mono text-xs border border-[#182239]/30 text-[#182239] px-2.5 py-1 rounded-[2px]">
-          Level: {problem.difficulty}
+        <span className="font-mono text-[10px] uppercase border border-coral text-coral px-2.5 py-1">
+          {problem.difficulty}
         </span>
       </div>
 
-      <p className="text-base sm:text-lg text-[#182239]/90 leading-relaxed">
+      <p className="text-base sm:text-lg text-muted leading-relaxed">
         {problem.description}
       </p>
 
       <div className="space-y-4 pt-2">
-        <div className="bg-[#F5EFE2] p-4 border-l-2 border-[#172C67] rounded-[2px]">
-          <h4 className="font-mono text-xs uppercase tracking-wider text-[#172C67] font-bold mb-1">
-            Expected Outcome
+        <div className="bg-ink/40 p-4 border-l-2 border-lime">
+          <h4 className="font-mono text-[11px] uppercase tracking-wider text-lime font-bold mb-1">
+            Expected Deliverable &amp; Outcome
           </h4>
-          <p className="text-sm sm:text-base text-[#182239]">
+          <p className="text-sm sm:text-base text-paper whitespace-pre-line">
             {problem.outcome}
           </p>
         </div>
 
-        <div className="bg-[#F5EFE2] p-4 border-l-2 border-[#963E29] rounded-[2px]">
-          <h4 className="font-mono text-xs uppercase tracking-wider text-[#963E29] font-bold mb-1">
-            Constraints &amp; Boundaries
+        <div className="bg-ink/40 p-4 border-l-2 border-coral">
+          <h4 className="font-mono text-[11px] uppercase tracking-wider text-coral font-bold mb-1">
+            Expected Solution Scope
           </h4>
-          <p className="text-sm sm:text-base text-[#182239]">
-            {problem.constraint}
+          <p className="text-sm sm:text-base text-paper whitespace-pre-line">
+            {problem.expectedSolution || problem.constraint}
           </p>
         </div>
 
-        <div className="bg-[#F5EFE2] p-4 border-l-2 border-[#182239]/40 rounded-[2px]">
-          <h4 className="font-mono text-xs uppercase tracking-wider text-[#182239]/70 font-bold mb-1">
-            Suggested Technology Stack
+        <div className="bg-ink/40 p-4 border-l-2 border-lilac">
+          <h4 className="font-mono text-[11px] uppercase tracking-wider text-lilac font-bold mb-1">
+            Suggested Technology &amp; Tooling Stack
           </h4>
-          <p className="font-mono text-xs sm:text-sm text-[#182239]">
+          <p className="font-mono text-xs sm:text-sm text-paper">
             {problem.tech}
           </p>
         </div>
       </div>
 
-      <div className="pt-4 flex items-center justify-between border-t border-[#182239]/15">
-        <Register text="Choose this problem" />
-        <span className="font-mono text-xs text-[#182239]/60">
+      <div className="pt-4 flex items-center justify-between border-t border-line">
+        <RegistrationStatus label="PROTOTYPE FOR THIS TRACK" variant="primary" />
+        <span className="font-mono text-xs text-muted uppercase">
           Teams: 3–5 innovators
         </span>
       </div>

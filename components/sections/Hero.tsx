@@ -95,7 +95,7 @@ export default function Hero() {
             {/* Confirmed Dates Block */}
             <div className="flex flex-wrap items-baseline gap-3 mb-8">
               <span className="font-display font-black text-3xl sm:text-4xl text-[#963E29]">
-                28–29 January 2027
+                29–30 January 2027
               </span>
               {/* <span className="font-mono text-xs font-semibold text-[#182239]/70 px-2 py-0.5 border border-[#182239]/30 rounded-[2px]">
                 Kickoff: 11:00 AM IST · 24 Continuous Hours
@@ -109,7 +109,7 @@ export default function Hero() {
                 href="#problems"
                 className="text-base sm:text-lg font-semibold text-[#182239] underline underline-offset-8 decoration-[#963E29] hover:text-[#963E29] transition-colors focus:outline focus:outline-[3px] focus:outline-[#172C67] focus:outline-offset-[3px] rounded-[2px]"
               >
-                Explore problem statements →
+                Explore problem statements
               </Link>
             </div>
           </motion.div>

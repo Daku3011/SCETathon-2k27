@@ -320,7 +320,7 @@ export function BreadboardIllustration({ className = "" }: { className?: string 
       style={{ perspective: 1400, touchAction: "pan-y" }}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      aria-label="Interdisciplinary Computer and Chemical Engineering illustration with Mandana chalk linework, shown as a tilting 3D circuit board"
+      aria-label="Interdisciplinary illustration with Mandana chalk linework, shown as a tilting 3D circuit board"
       role="img"
     >
       <style>{CSS}</style>
@@ -407,7 +407,7 @@ export function BreadboardIllustration({ className = "" }: { className?: string 
 
           {/* silkscreen */}
           <g fontFamily={MONO} fill={C.ivory} fillOpacity="0.5" fontSize="6.5" letterSpacing="1">
-            <text x="96" y="74">CE × CHE · 28–29 JAN 2027</text>
+            <text x="96" y="74">CE × CHE · 29–30 JAN 2027</text>
             <text x="96" y="475">SCETATHON 2.0 · REV 2.7 · SCET SURAT</text>
             <text x="130" y="134" fontSize="6">Y1</text>
             <text x="200" y="113" fontSize="5.5">STATUS</text>
@@ -622,7 +622,7 @@ export function BreadboardIllustration({ className = "" }: { className?: string 
           <circle cx="310" cy="270" r="7" stroke={C.rust} strokeWidth="1" className="bb-fill bb-ping" style={cssVars({ "--d": "2s" })} />
           <circle cx="310" cy="270" r="3.5" fill={C.rust} className="bb-fill bb-pulse" />
           <text x="310" y="250" textAnchor="middle" fontSize="6.5" fontWeight="700" fontFamily={MONO} fill={C.ivory} fillOpacity="0.9" letterSpacing="0.8">SCET-27</text>
-          <text x="310" y="296" textAnchor="middle" fontSize="5" fontFamily={MONO} fill={C.ivory} fillOpacity="0.6" letterSpacing="0.6">28–29 JAN</text>
+          <text x="310" y="296" textAnchor="middle" fontSize="5" fontFamily={MONO} fill={C.ivory} fillOpacity="0.6" letterSpacing="0.6">29–30 JAN</text>
         </Layer>
 
         {/* ── JUMPER WIRE: floats above everything, with a live signal running through it ── */}
