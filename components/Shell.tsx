@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/shell/SiteFooter";
 import SplashOverlay from "@/components/ui/SplashOverlay";
 import { PageTransitionProvider } from "@/components/transitions/PageTransitionContext";
 import { NetflixNavTransition } from "@/components/transitions/NetflixNavTransition";
+import { EventChatbot } from "@/components/chat/EventChatbot";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -34,6 +35,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
         {/* Site Footer */}
         <SiteFooter />
+
+        {/* Event-Only Site Helper Chatbot */}
+        <EventChatbot />
       </div>
     </PageTransitionProvider>
   );
