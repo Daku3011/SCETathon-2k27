@@ -29,10 +29,10 @@ const stages = [
   },
   {
     phase: "ROUND 01",
-    date: "15-DAY WINDOW",
-    title: "5-Minute Video Recorded Presentation",
+    date: "5-DAY WINDOW · DUE 01 JAN 2027",
+    title: "5-Minute Recorded Video Presentation",
     description:
-      "Registered teams have 15 days to record and submit a 5-minute video presentation adhering strictly to the official presentation template published on the site. Screening evaluates problem comprehension, system architecture, and feasibility.",
+      "Registered teams have a 5-day window to record and submit a 5-minute recorded video presentation adhering strictly to the official presentation template published on the site, with a submission deadline of 1 January 2027. Screening evaluates problem comprehension, system architecture, and feasibility.",
     badge: "VIDEO SUBMISSION",
     badgeColor: "text-lime border-lime bg-lime/10",
   },

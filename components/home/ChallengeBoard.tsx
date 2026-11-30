@@ -16,7 +16,7 @@ export function ChallengeBoard() {
         {/* Section Tag */}
         <div className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.13em] text-lime mb-6">
           <span className="w-2.5 h-2.5 bg-current rotate-45 inline-block" aria-hidden="true" />
-          <span>02 / Challenge board · 3 National Themes</span>
+          <span>02 / Challenge board · Three Themes</span>
         </div>
 
         {/* Heading & Intro */}
@@ -33,7 +33,7 @@ export function ChallengeBoard() {
 
           <div className="max-w-[420px] space-y-4">
             <p className="text-muted text-base md:text-[17px] leading-relaxed">
-              Spearheaded jointly by all departments at SCET Surat. Explore 3 foundational tracks spanning 23 real-world challenge statements.
+              Spearheaded jointly by all departments at SCET Surat. Explore Three Themes spanning real-world challenge statements.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
@@ -118,7 +118,7 @@ export function ChallengeBoard() {
         {/* 23-Slot Problem Briefs Rail */}
         <div className="mb-4 flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-muted">
-            EXPLORE ALL 23 CHALLENGE STATEMENTS // SC-01 TO IN-08
+            EXPLORE CHALLENGE STATEMENTS ACROSS THREE THEMES
           </span>
           <Link
             href="/problems"
@@ -132,11 +132,11 @@ export function ChallengeBoard() {
         <div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line"
           role="list"
-          aria-label="Nine challenge statements across 3 official tracks"
+          aria-label="Challenge statements across three official themes"
         >
           {problems.map((problem) => {
-            const isTrackA = problem.category.includes("CAMPUS");
-            const isTrackB = problem.category.includes("HUMANITY");
+            const isTrackA = problem.category.toUpperCase().includes("CAMPUS");
+            const isTrackB = problem.category.toUpperCase().includes("HUMANITY");
             const badgeColor = isTrackA
               ? "text-lime border-lime/40"
               : isTrackB
@@ -172,7 +172,7 @@ export function ChallengeBoard() {
                 {/* Footer info */}
                 <div className="pt-3 border-t border-line flex items-center justify-between font-mono text-[10px]">
                   <span className="text-muted uppercase truncate max-w-[170px]">
-                    {problem.difficulty}
+                    {isTrackA ? "Smart Campus & Cities" : isTrackB ? "AI for Humanity" : "Industry 5.0"}
                   </span>
                   <span className="text-lime inline-flex items-center gap-1 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">
                     <span>Inspect</span>

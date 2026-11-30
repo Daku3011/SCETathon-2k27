@@ -111,7 +111,7 @@ export function RegistrationStatus({
                 Round 1 Presentation Template:
               </div>
               <p className="text-paper/90">
-                The official Round 1 presentation template will be published directly on this website on <strong className="text-paper">1 December 2026</strong>. Registered squads will have <strong className="text-lime">15 days</strong> to record and submit their 5-minute video presentation.
+                The official Round 1 presentation template will be published directly on this website on <strong className="text-paper">1 December 2026</strong>. Registered squads will have a <strong className="text-lime">5-day window</strong> to record and submit their 5-minute recorded video presentation by <strong className="text-paper">1 January 2027</strong>.
               </p>
             </div>
             <p className="text-xs text-paper/80">

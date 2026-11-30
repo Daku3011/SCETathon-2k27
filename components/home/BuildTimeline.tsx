@@ -15,8 +15,8 @@ const scheduleItems = [
   },
   {
     id: "03",
-    title: "Round 1: Video Pitch",
-    meta: ["15-Day Window", "5-min recorded presentation"],
+    title: "Round 1: Video Presentation",
+    meta: ["5-Day Window · Due 01 Jan 2027", "5-min recorded video presentation"],
   },
   {
     id: "04",

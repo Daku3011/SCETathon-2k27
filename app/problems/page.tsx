@@ -19,7 +19,7 @@ export default function ProblemsPage() {
             CHALLENGE <span className="text-lime">TRACKS.</span>
           </>
         }
-        subtitle="Search, filter, and review approved problem briefs across computational intelligence and sustainable process engineering."
+        subtitle="Students from all engineering disciplines and MCA come together to build innovative, practical, technology-driven solutions to real-world challenges."
       />
       <Problems />
     </div>

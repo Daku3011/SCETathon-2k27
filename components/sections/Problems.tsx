@@ -70,7 +70,7 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
     return problems.filter((problem) => {
       const matchesDomain = domain === "All" || problem.category === domain;
       const haystack =
-        `${problem.code} ${problem.title} ${problem.category} ${problem.description} ${problem.expectedSolution} ${problem.outcome} ${problem.tech}`.toLowerCase();
+        `${problem.code} ${problem.title} ${problem.category} ${problem.description} ${problem.expectedSolution} ${problem.outcome}`.toLowerCase();
       return matchesDomain && haystack.includes(query.trim().toLowerCase());
     });
   }, [domain, query]);
@@ -132,7 +132,7 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
                   {t.name}
                 </h4>
                 <p className="text-xs text-muted line-clamp-2 leading-relaxed">
-                  {t.tagline}
+                  {t.description}
                 </p>
               </div>
               <div className="mt-3 pt-3 border-t border-line flex items-center justify-between font-mono text-[10px]">
@@ -158,7 +158,7 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by title, technology, or keywords…"
+            placeholder="Search by title, theme, or keywords…"
             className="w-full min-h-[44px] px-4 py-2.5 text-base bg-surface text-paper placeholder:text-muted border border-line focus:outline-none focus:border-lime"
           />
         </div>
@@ -175,7 +175,7 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
                 : "bg-surface text-muted border border-line hover:border-lime hover:text-paper"
             }`}
           >
-            All Tracks ({problems.length})
+            All Themes ({problems.length})
           </button>
 
           {themes.map((t) => {
@@ -228,8 +228,8 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
             {matchingProblems.map((problem) => {
               const isCurrent = selected?.slug === problem.slug;
               const theme = getThemeInfo(problem.category);
-              const isTrackA = problem.category.includes("CAMPUS");
-              const isTrackB = problem.category.includes("HUMANITY");
+              const isTrackA = problem.category.toUpperCase().includes("CAMPUS");
+              const isTrackB = problem.category.toUpperCase().includes("HUMANITY");
               const trackTag = isTrackA ? "TRK-01" : isTrackB ? "TRK-02" : "TRK-03";
 
               return (
@@ -305,14 +305,15 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
 }
 
 function ProblemDetailBody({ problem }: { problem: Problem }) {
-  const isTrackA = problem.category.includes("CAMPUS");
-  const isTrackB = problem.category.includes("HUMANITY");
+  const isTrackA = problem.category.toUpperCase().includes("CAMPUS");
+  const isTrackB = problem.category.toUpperCase().includes("HUMANITY");
   const trackName = isTrackA ? "TRACK 01" : isTrackB ? "TRACK 02" : "TRACK 03";
   const badgeColor = isTrackA
     ? "text-lime border-lime/40"
     : isTrackB
     ? "text-coral border-coral/40"
     : "text-lilac border-lilac/40";
+  const outcomeLines = problem.outcome.split("\n").filter(Boolean);
 
   return (
     <article className="space-y-6">
@@ -330,44 +331,39 @@ function ProblemDetailBody({ problem }: { problem: Problem }) {
             {problem.title}
           </h3>
           <p className="font-mono text-[11px] text-muted mt-1">
-            THEME: {problem.category}
+            Theme: {problem.category}
           </p>
         </div>
-        <span className="font-mono text-[10px] uppercase border border-coral text-coral px-2.5 py-1">
-          {problem.difficulty}
-        </span>
       </div>
 
-      <p className="text-base sm:text-lg text-muted leading-relaxed">
-        {problem.description}
-      </p>
-
       <div className="space-y-4 pt-2">
-        <div className="bg-ink/40 p-4 border-l-2 border-lime">
-          <h4 className="font-mono text-[11px] uppercase tracking-wider text-lime font-bold mb-1">
-            Expected Deliverable &amp; Outcome
+        <div className="bg-ink/40 p-4 border-l-2 border-lilac">
+          <h4 className="font-mono text-[11px] uppercase tracking-wider text-lilac font-bold mb-1.5">
+            Brief Description
           </h4>
-          <p className="text-sm sm:text-base text-paper whitespace-pre-line">
-            {problem.outcome}
+          <p className="text-sm sm:text-base text-paper leading-relaxed whitespace-pre-line">
+            {problem.description}
           </p>
         </div>
 
         <div className="bg-ink/40 p-4 border-l-2 border-coral">
-          <h4 className="font-mono text-[11px] uppercase tracking-wider text-coral font-bold mb-1">
-            Expected Solution Scope
+          <h4 className="font-mono text-[11px] uppercase tracking-wider text-coral font-bold mb-1.5">
+            Expected Solution
           </h4>
-          <p className="text-sm sm:text-base text-paper whitespace-pre-line">
-            {problem.expectedSolution || problem.constraint}
+          <p className="text-sm sm:text-base text-paper leading-relaxed whitespace-pre-line">
+            {problem.expectedSolution}
           </p>
         </div>
 
-        <div className="bg-ink/40 p-4 border-l-2 border-lilac">
-          <h4 className="font-mono text-[11px] uppercase tracking-wider text-lilac font-bold mb-1">
-            Suggested Technology &amp; Tooling Stack
+        <div className="bg-ink/40 p-4 border-l-2 border-lime">
+          <h4 className="font-mono text-[11px] uppercase tracking-wider text-lime font-bold mb-1.5">
+            Expected Outcome
           </h4>
-          <p className="font-mono text-xs sm:text-sm text-paper">
-            {problem.tech}
-          </p>
+          <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-paper leading-relaxed">
+            {outcomeLines.map((line, i) => (
+              <li key={i}>{line}</li>
+            ))}
+          </ul>
         </div>
       </div>
 

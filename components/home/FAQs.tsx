@@ -17,7 +17,7 @@ const faqData = [
   },
   {
     q: "Where can I find the problem statements?",
-    a: "The official 2027 problem statements are now live! Explore all 23 challenge statements across 3 core themes on the Challenge Terminal or the challenge board above.",
+    a: "The official 2027 problem statements are now live! Explore challenge statements across Three Themes on the Challenge Terminal or the challenge board above.",
   },
   {
     q: "When does registration open and close?",
@@ -25,11 +25,11 @@ const faqData = [
   },
   {
     q: "Where do we get the Round 1 presentation template?",
-    a: "The official Round 1 presentation template will be published directly on this website on 1 December 2026 when registrations open. Registered squads will have a 15-day window to record and submit their 5-minute video pitch adhering strictly to the template.",
+    a: "The official Round 1 presentation template will be published directly on this website on 1 December 2026 when registrations open. Registered squads will have a 5-day window to record and submit their 5-minute recorded video presentation adhering strictly to the template, with a submission deadline of 1 January 2027.",
   },
   {
     q: "What is the round-wise selection process?",
-    a: "SCETATHON 2.0 features three progression rounds: Round 1 requires submitting a 5-minute video recorded presentation as per the official template; Round 2 is a hybrid presentation on 16 January 2027 held exclusively for shortlisted squads selected from Round 1; and the Grand Finale is the continuous 24-hour on-campus hackathon on 29–30 January 2027 at SCET, Surat.",
+    a: "SCETATHON 2.0 features three progression rounds: Round 1 requires submitting a 5-minute recorded video presentation within a 5-day window by 1 January 2027 as per the official template; Round 2 is a hybrid presentation on 16 January 2027 held exclusively for shortlisted squads selected from Round 1; and the Grand Finale is the continuous 24-hour on-campus hackathon on 29–30 January 2027 at SCET, Surat.",
   },
   {
     q: "Who is organizing the event?",

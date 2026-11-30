@@ -10,7 +10,7 @@ import { ArrowDown } from "@/components/ui/Icons";
 const typewriterPhrases = [
   "WHERE CODE MEETS REAL-WORLD ATOMS",
   "24 HOURS OF CONTINUOUS PROTOTYPING",
-  "NO SLIDES. NO HYPE. BUILD SOMETHING REAL.",
+  "BUILD SOMETHING REAL.",
   "29–30 JANUARY 2027 · SCET, SURAT",
   "FROM IDEA TO WORKING PROTOTYPE",
   "ONE TEAM. ONE PROBLEM. ONE NIGHT.",
@@ -176,8 +176,6 @@ export function Hero() {
         </div>
 
         <div className="hidden lg:block absolute right-2 bottom-12 font-mono text-[11px] font-bold tracking-[0.12em] text-right text-paper/65 uppercase leading-snug">
-          NO SLIDES. NO HYPE.
-          <br />
           BUILD SOMETHING REAL.
         </div>
       </div>

@@ -154,7 +154,7 @@ export default function Image() {
               letterSpacing: 1.5,
             }}
           >
-            24 HOURS · TEAMS OF 3–5 · EIGHT CHALLENGE SLOTS
+            24 HOURS · TEAMS OF 3–5 · THREE THEMES
           </div>
         </div>
       </div>

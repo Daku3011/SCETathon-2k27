@@ -19,8 +19,10 @@ export const event = {
   registrationClose: "2026-12-26",
   registrationCloseFormatted: "26 December 2026",
   templateReleaseDate: "1 December 2026",
-  round1Format: "5-minute video recorded presentation as per official template",
-  round1Window: "15-day submission window",
+  round1Format: "5-minute recorded video presentation as per official template",
+  round1Window: "5-day submission window",
+  round1Deadline: "2027-01-01",
+  round1DeadlineFormatted: "1 January 2027",
   round2Date: "2027-01-16",
   round2DateFormatted: "16 January 2027",
   round2Eligibility: "Exclusively for shortlisted squads qualified from Round 1",
@@ -35,9 +37,9 @@ export const event = {
   problemCount: 23,
   themeCount: 3,
   themesList: [
-    "SMART & SUSTAINABLE CAMPUS AND CITIES",
-    "AI FOR HUMANITY: HEALTH, SAFETY & ACCESSIBILITY",
-    "INDUSTRY 5.0: INTELLIGENT MANUFACTURING & RESOURCE INNOVATION",
+    "Smart and Sustainable Campus and Cities",
+    "AI for Humanity: Health, Safety & Accessibility",
+    "Industry 5.0: Intelligent Manufacturing & Resource Innovation",
   ],
   showResults: false,
   showWinners: false,
@@ -64,7 +66,7 @@ export const event = {
   hero: "A 24-hour national student hackathon at SCET, Surat, bridging interdisciplinary engineering & innovations into functional prototypes across 3 impact tracks.",
   intro:
     "SCETATHON 2.0 brings student squads from across the country to Sarvajanik College of Engineering & Technology, Surat. Spearheaded jointly by all the Departments of Engineering, teams collaborate across code and physical systems to turn pressing campus, climate, and industrial challenges into working hardware and software solutions over 24 continuous hours.",
-  factsLine: "24 hours · teams of 3–5 · 3 core themes · 23 challenge statements",
+  factsLine: "24 hours · teams of 3–5 · Three Themes",
   prizesNotice: "Awards and category bounties will be announced upon jury confirmation.",
   sponsorsNotice: "Official community and industry partners for the 2027 edition will be published here upon confirmation.",
   colophon: {
@@ -129,9 +131,9 @@ export const event = {
       tba: false,
     },
     {
-      name: "Round 1: 5-Min Video Pitch Submission",
-      dateLabel: "15-Day Window (Template on Site)",
-      description: "Registered squads have 15 days to submit a 5-minute video recorded presentation adhering to the official template published on the site.",
+      name: "Round 1: 5-Min Recorded Video Presentation",
+      dateLabel: "5-Day Window · Due 1 Jan 2027",
+      description: "Registered squads have a 5-day window to submit a 5-minute recorded video presentation adhering to the official template published on the site, due by 1 January 2027.",
       tba: false,
     },
     {
@@ -182,7 +184,7 @@ export const event = {
     ["Pitch Clarity & Demonstration", 10],
   ] as [string, number][],
   judging: [
-    "Round 1: 5-minute video recorded presentation screening (15-day submission window as per template released on 1 Dec)",
+    "Round 1: 5-minute recorded video presentation screening (5-day submission window closing 1 January 2027, as per template released on 1 Dec)",
     "Round 2: Hybrid presentation review on 16 January 2027 (strictly for shortlisted squads qualified from Round 1)",
     "Grand Finale: 24-hour continuous on-campus prototype sprint and live podium evaluation (29–30 January 2027)",
   ],
@@ -346,6 +348,6 @@ export const copy = {
   textRegistration: "REGISTRATION // SCETATHON 2.0",
   textRegistrationOpensSoon: "Registration Opens 1 Dec · Closes 26 Dec",
   textTheOfficialFormAndDeadlineWillAppear:
-    "SCETATHON 2.0 registration opens on 1 December 2026 and closes on 26 December 2026. The official presentation template will be released directly on this website on 1 December. Registered teams will have 15 days to submit their 5-minute video recorded presentation. Round 2 hybrid presentations (strictly for shortlisted squads from Round 1) will take place on 16 January 2027.",
+    "SCETATHON 2.0 registration opens on 1 December 2026 and closes on 26 December 2026. The official presentation template will be released directly on this website on 1 December. Registered teams will have a 5-day window to submit their 5-minute recorded video presentation by 1 January 2027. Round 2 hybrid presentations (strictly for shortlisted squads from Round 1) will take place on 16 January 2027.",
   textGotIt: "Understood",
 };

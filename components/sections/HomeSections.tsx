@@ -85,7 +85,7 @@ export function Timeline() {
                 Multi-Round Screening &amp; Hybrid Review
               </h4>
               <p className="text-sm sm:text-base text-[#182239]/85">
-                Round 1 template released on site on 1 Dec with 15 days to submit 5-minute video pitch. Round 2 hybrid presentations for shortlisted squads on 16 January 2027.
+                Round 1 template released on site on 1 Dec with a 5-day window to submit a 5-minute recorded video presentation by 1 January 2027. Round 2 hybrid presentations for shortlisted squads on 16 January 2027.
               </p>
             </div>
           </motion.div>

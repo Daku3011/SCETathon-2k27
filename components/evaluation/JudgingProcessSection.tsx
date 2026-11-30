@@ -86,14 +86,14 @@ export function JudgingProcessSection() {
                   Round 01
                 </span>
                 <span className="font-mono text-[10px] text-muted uppercase">
-                  // 15-Day Submission Window
+                  // 5-Day Submission Window · Due 1 January 2027
                 </span>
               </div>
               <h3 className="font-display text-lg sm:text-xl text-paper uppercase">
-                5-Minute Video Recorded Presentation
+                5-Minute Recorded Video Presentation
               </h3>
               <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
-                Registered squads receive a 15-day window to submit a 5-minute video recorded presentation adhering strictly to the official presentation template (released on this website on 1 December 2026). The evaluation panel screens problem comprehension, system architecture, and technical feasibility.
+                Registered squads receive a 5-day window to submit a 5-minute recorded video presentation adhering strictly to the official presentation template (released on this website on 1 December 2026), with a submission deadline of 1 January 2027. The evaluation panel screens problem comprehension, system architecture, and technical feasibility.
               </p>
             </div>
             <span className="font-mono text-[10px] text-lime border border-lime/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-lime/5">
