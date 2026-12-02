@@ -5,15 +5,15 @@ import React, { useState } from "react";
 const faqData = [
   {
     q: "When is SCETATHON 2.0?",
-    a: "The hackathon is scheduled for 29–30 January 2027 at SCET, Surat. The current event configuration lists kickoff at 11:00 AM IST on 29 January.",
+    a: "SCETATHON 2.0, our 24-hour hackathon, will be held on 29–30 January 2027 at SCET, Surat. Selected teams must report by 10:00 AM on 29 January with their team ID card and laptop.",
   },
   {
     q: "How many people can be on a team?",
-    a: "The current event configuration lists teams of three to five members. Cross-disciplinary teams bridging software and process/hardware engineering are encouraged.",
+    a: "Teams must have 3 to 5 members. Teams can include students from different colleges, branches, and specializations.",
   },
   {
     q: "Who can participate?",
-    a: "The current event guidelines describe eligibility for students enrolled in diploma, undergraduate or postgraduate engineering programmes across recognized universities. Check the published official guidelines for final eligibility.",
+    a: "Students from all engineering disciplines and MCA are invited to participate with valid institutional identification.",
   },
   {
     q: "Where can I find the problem statements?",
@@ -21,15 +21,15 @@ const faqData = [
   },
   {
     q: "When does registration open and close?",
-    a: "Registration officially opens on 1 December 2026 and closes on 26 December 2026. Squads must consist of 3 to 5 students. The official registration portal and form will go live directly on this website.",
+    a: "Registration is open on Unstop from 1 December 2026 to 26 December 2026. Registration is free; a fee of ₹750 per team is payable by finalist teams after Round 2. Form a team of 3–5 members, choose one problem statement, and register early so you have time to prepare your Round 1 video.",
   },
   {
-    q: "Where do we get the Round 1 presentation template?",
-    a: "The official Round 1 presentation template will be published directly on this website on 1 December 2026 when registrations open. Registered squads will have a 5-day window to record and submit their 5-minute recorded video presentation adhering strictly to the template, with a submission deadline of 1 January 2027.",
+    q: "How does Round 1 submission work?",
+    a: "Prepare your idea using the official template, record a video of up to 5 minutes covering every point, upload it to YouTube or Google Drive (Unlisted / Anyone with the link can view) and place the link on Slide 8. Delete the “Important Instructions” slide, save as a PDF, and upload only the PDF on the portal by 11:59 PM on 1 January 2027. Shortlisted teams will be informed by email.",
   },
   {
-    q: "What is the round-wise selection process?",
-    a: "SCETATHON 2.0 features three progression rounds: Round 1 requires submitting a 5-minute recorded video presentation within a 5-day window by 1 January 2027 as per the official template; Round 2 is a hybrid presentation on 16 January 2027 held exclusively for shortlisted squads selected from Round 1; and the Grand Finale is the continuous 24-hour on-campus hackathon on 29–30 January 2027 at SCET, Surat.",
+    q: "What is the round-wise selection process & prizes?",
+    a: "Round 1 is a PDF + video link submission by 11:59 PM on 1 January 2027. Round 2 is a jury presentation on 16 January 2027 online / at SCET (8 min present + 7 min Q&A), with final teams announced on 18 January 2027. At the 24-hour event (29–30 January 2027), each of the three themes awards ₹15,000 (1st), ₹10,000 (2nd), and ₹5,000 (3rd), plus participation certificates for teams completing the 24-hour event.",
   },
   {
     q: "Who is organizing the event?",

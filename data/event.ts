@@ -11,21 +11,22 @@ export const event = {
     { label: "Instagram", url: "https://www.instagram.com/scetsurat_official" },
     { label: "LinkedIn", url: "https://www.linkedin.com/school/sarvajanik-college-of-engineering-&-technology" },
   ] as { label: string; url: string }[],
-  site: "https://scetathon-demo.vercel.app",
-  form: "",
+  site: "https://scetathon.com",
+  form: "https://unstop.com/p/scetathon-20-hackathon-2027-sarvajanik-college-of-engineering-and-technology-scet-surat-1838870",
   round1: "",
   registrationStart: "2026-12-01",
   registrationStartFormatted: "1 December 2026",
   registrationClose: "2026-12-26",
   registrationCloseFormatted: "26 December 2026",
   templateReleaseDate: "1 December 2026",
-  round1Format: "5-minute recorded video presentation as per official template",
-  round1Window: "5-day submission window",
+  round1Format: "PDF exported from the official template containing an up-to-5-minute video link",
+  round1Window: "Upload PDF on portal by 11:59 PM on 1 January 2027",
   round1Deadline: "2027-01-01",
-  round1DeadlineFormatted: "1 January 2027",
+  round1DeadlineFormatted: "1 January 2027 (11:59 PM)",
   round2Date: "2027-01-16",
   round2DateFormatted: "16 January 2027",
-  round2Eligibility: "Exclusively for shortlisted squads qualified from Round 1",
+  round2ResultsDateFormatted: "18 January 2027",
+  round2Eligibility: "Shortlisted squads (8 min presentation + 7 min Q&A, online / at SCET)",
   start: "2027-01-29",
   end: "2027-01-30",
   kickoff: "2027-01-29T11:00:00+05:30",
@@ -45,7 +46,7 @@ export const event = {
   showWinners: false,
   resultsOpen: false,
   winnersOpen: false,
-  registrationOpen: false,
+  registrationOpen: true,
   nationalBadge: "24-HOUR NATIONAL-LEVEL HACKATHON",
   // departments: [
   //   {
@@ -67,7 +68,8 @@ export const event = {
   intro:
     "SCETATHON 2.0 brings student squads from across the country to Sarvajanik College of Engineering & Technology, Surat. Spearheaded jointly by all the Departments of Engineering, teams collaborate across code and physical systems to turn pressing campus, climate, and industrial challenges into working hardware and software solutions over 24 continuous hours.",
   factsLine: "24 hours · teams of 3–5 · Three Themes",
-  prizesNotice: "Awards and category bounties will be announced upon jury confirmation.",
+  prizesNotice:
+    "Three prizes in each of the three themes: First prize ₹15,000, Second prize ₹10,000, and Third prize ₹5,000. Participation certificates for all teams completing the 24-hour event.",
   sponsorsNotice: "Official community and industry partners for the 2027 edition will be published here upon confirmation.",
   colophon: {
     title: "Colophon & Artistic Influences",
@@ -81,9 +83,9 @@ export const event = {
     ["Hands-On Mentorship", "Receive round-the-clock guidance from seasoned industry practitioners and domain researchers."],
   ],
   prizes: [
-    { place: "1st Place", amount: null, title: "Champion Squad", tba: true },
-    { place: "2nd Place", amount: null, title: "First Runner-Up", tba: true },
-    { place: "3rd Place", amount: null, title: "Second Runner-Up", tba: true },
+    { place: "1st Place", amount: 15000, title: "First Prize (Per Theme)", tba: false },
+    { place: "2nd Place", amount: 10000, title: "Second Prize (Per Theme)", tba: false },
+    { place: "3rd Place", amount: 5000, title: "Third Prize (Per Theme)", tba: false },
   ] as { place: string; amount: number | null; title?: string; tba?: boolean }[],
   sponsors: [
     ["Title", "To be announced"],
@@ -94,19 +96,19 @@ export const event = {
   faq: [
     [
       "Who can join?",
-      "Students enrolled in undergraduate, postgraduate, or diploma engineering and polytechnic programmes across recognized colleges and universities.",
+      "Students from all engineering disciplines and MCA across colleges, branches, and specializations with valid institutional identification.",
     ],
     [
       "How are teams formed?",
-      "Squads must have 3 to 5 members. Cross-department and interdisciplinary teams (e.g. software + electronics + design) are encouraged.",
+      "Teams must have 3 to 5 members. Teams can include students from different colleges, branches, and specializations.",
     ],
     [
       "What should we bring?",
-      "Valid college ID cards, laptops, chargers, hardware components or sensors needed for your build, and basic personal essentials.",
+      "Report by 10:00 AM on 29 January with your team ID card and laptop, chargers, hardware components or sensors needed for your build, and personal essentials.",
     ],
     [
       "Is there an entry fee?",
-      "No. Participation in SCETATHON is free for all shortlisted teams. Meals, power, campus workspace, and high-speed network are provided.",
+      "Registration is free. A fee of ₹750 per team is payable by finalist teams after Round 2. During the 24-hour event, power, Wi-Fi, a workspace, and refreshments are provided.",
     ],
     [
       "How does evaluation work?",
@@ -119,33 +121,33 @@ export const event = {
   ] as [string, string][],
   milestones: [
     {
-      name: "Registration Opens & Template Release",
+      name: "Event Launch · SCETATHON 2.0 is open",
       dateLabel: "1 Dec 2026",
-      description: "Online registration opens. The official Round 1 presentation template will be released directly on this website.",
+      description: "SCETATHON 2.0 is open to students from all engineering disciplines and MCA across three themes. Read the problem statements and rules, form your team, and register by 26 December 2026.",
       tba: false,
     },
     {
-      name: "Registration Closes",
-      dateLabel: "26 Dec 2026",
-      description: "Final deadline to form a squad of 3–5 members and submit team registration.",
+      name: "Registration · Register your team",
+      dateLabel: "1–26 Dec 2026",
+      description: "Form a team of 3–5 members (students from different colleges, branches, and specializations are welcome), choose a problem statement, and register by 26 December 2026.",
       tba: false,
     },
     {
-      name: "Round 1: 5-Min Recorded Video Presentation",
-      dateLabel: "5-Day Window · Due 1 Jan 2027",
-      description: "Registered squads have a 5-day window to submit a 5-minute recorded video presentation adhering to the official template published on the site, due by 1 January 2027.",
+      name: "Round 1 · Idea video submission",
+      dateLabel: "By 1 Jan 2027 · 11:59 PM",
+      description: "Prepare your idea using the official template, record a video of up to 5 minutes, put the video link and save as a PDF, and upload only the PDF on the portal by 11:59 PM on 1 January 2027. Shortlisted teams will be informed by email.",
       tba: false,
     },
     {
-      name: "Round 2: Hybrid Presentation (Shortlisted Squads)",
-      dateLabel: "16 Jan 2027",
-      description: "Exclusively for squads shortlisted from Round 1. Hybrid presentation and defense before expert faculty and industry jury.",
+      name: "Round 2 · Presentation",
+      dateLabel: "16 Jan 2027 (Results 18 Jan)",
+      description: "Shortlisted teams present to the jury online / at SCET (8 minutes to present + 7 minutes for questions). Teams selected for the final event will be announced on 18 January 2027.",
       tba: false,
     },
     {
-      name: "Grand Finale: 24-Hour Prototype Build",
+      name: "Event · 24 hours of building",
       dateLabel: "29–30 Jan 2027",
-      description: "Final squads assemble at SCET Surat campus for the continuous 24-hour physical prototype sprint, mentor checkpoints, and podium evaluation.",
+      description: "Selected teams build and demonstrate their solutions over 24 hours at SCET. Report by 10:00 AM on 29 January with your team ID card and laptop.",
       tba: false,
     },
   ],
@@ -161,21 +163,144 @@ export const event = {
   rules: [
     [
       "Eligibility",
-      "Open to bonafide college and university students with valid institutional identification.",
+      "Open to students of all engineering disciplines and MCA from recognized colleges and institutions. Every participant must hold a valid college ID card and carry it during all rounds. Faculty members, mentors, and organizing committee members cannot take part as team members.",
     ],
     [
       "Team Composition",
-      "3 to 5 members per squad. Each squad must nominate one primary student contact.",
+      "A team must have 3–5 members (one participant per team only), with one designated team leader. Cross-college, cross-branch, and interdisciplinary teams are allowed and encouraged. Team members cannot be changed after Round 1 unless approved in writing.",
     ],
     [
       "Originality & Integrity",
-      "All code and prototypes developed during the 24 hours must be original work created on site. Open-source tools and public APIs are permitted with clear attribution.",
+      "Ideas and solutions must be original and the team’s own work; copied or plagiarized ideas will be disqualified. Code, circuits, or prototypes must be built during the 24 hours with a Git repository started at the beginning of the event.",
     ],
     [
       "Hardware Safety",
-      "Teams building IoT, robotics, or embedded systems must adhere strictly to SCET campus electrical and lab safety protocols.",
+      "Hardware projects must follow lab safety rules. Mains-voltage setups must be isolated and approved by the organizers before use; low-voltage setups are preferred.",
     ],
   ],
+  guidelineSections: [
+    {
+      title: "Eligibility",
+      items: [
+        "Open to students of all engineering disciplines and MCA from recognized colleges and institutions.",
+        "Every participant must hold a valid college ID card and carry it during all rounds.",
+        "Faculty members, mentors, and organizing committee members cannot take part as team members.",
+      ],
+    },
+    {
+      title: "Team Composition",
+      items: [
+        "A team must have 3–5 members. A participant can belong to only one team.",
+        "Each team names one team leader, who is the point of contact for all communication.",
+        "Students from different colleges are allowed to form a team.",
+        "Students from different branches and specializations can form a team. Interdisciplinary teams are encouraged.",
+        "Team members cannot be changed after Round 1 unless the organizers approve a written request.",
+      ],
+    },
+    {
+      title: "Registration",
+      items: [
+        "Registration is on the official Unstop portal, from 1 December to 26 December 2026. Registrations after the deadline will not be accepted.",
+        "Each team registers once, through its team leader, with the details of all members (name, college, branch, year, email, and phone).",
+        "Registration is free. A fee of ₹750 per team is payable by finalist teams after Round 2.",
+        "All information must be correct. False or incomplete information can lead to disqualification.",
+      ],
+    },
+    {
+      title: "Problem Statements",
+      items: [
+        "Each team chooses one problem statement from the published list and quotes its ID and title in the submission.",
+        "A team may submit for only one problem statement.",
+        "The expected solution type and expected outcomes in each statement are the basis for judging. Teams should address them.",
+      ],
+    },
+    {
+      title: "Round 1: Idea Video Submission (by 1 January 2027)",
+      items: [
+        "Prepare your idea using the official template. You may add slides, but every point in the template must be covered.",
+        "Explain the idea precisely, using points, diagrams, infographics, pictures, or flowcharts instead of long paragraphs.",
+        "Record a video presentation of up to 5 minutes that covers every point in the template.",
+        "Upload the video to YouTube or Google Drive as “Unlisted” or “Anyone with the link can view.” Check that the link opens without a login, and place it on Slide 8 of your PDF.",
+        "Delete the “Important Instructions” slide, save the presentation as a PDF, and upload only the PDF on the portal. PowerPoint, Word, and other formats will not be accepted.",
+        "Declare any AI tools, open-source code, or prior work you used to prepare the idea.",
+        "Submit before the deadline. Late submissions will not be considered, and a submission cannot be changed after the deadline.",
+      ],
+    },
+    {
+      title: "Round 2: Presentation (16 January 2027)",
+      items: [
+        "Only shortlisted teams take part. They will be informed by email, and teams must confirm participation by the date given in the email.",
+        "All team members should attend. Each team gets 8 minutes to present and 7 minutes for questions.",
+        "The presentation must match the idea submitted in Round 1. Improvements are welcome, but a completely different idea is not allowed.",
+        "The jury’s selection of finalist teams for the 24-hour event is final.",
+      ],
+    },
+    {
+      title: "The 24-Hour Event (29–30 January 2027)",
+      items: [
+        "Teams must report at the venue by 10:00 AM with their ID cards. Teams that do not report by the time announced may lose their place.",
+        "The solution must be built during the 24 hours. Research, designs, diagrams, and ideas prepared earlier are allowed, but code, circuits, or prototypes built before the event are not.",
+        "Open-source libraries, public datasets, APIs and AI tools may be used. Every external resource must be declared during the final demo.",
+        "Teams should keep their code in a Git repository started at the beginning of the event so that commit history shows work done during the hackathon.",
+        "Teams bring their own laptops, development boards, sensors, and components. The organizers provide power, Wi-Fi, a workspace, and refreshments. Requests for special equipment must be made in advance.",
+        "Hardware projects must follow lab safety rules. Mains-voltage setups must be isolated and approved by the organizers before use. Low-voltage setups are preferred.",
+        "Teams must stay on the premises during the event, and each team must have at least one member present at its workspace at all times.",
+        "A mid-point check and a final demo will take place. Each team will demonstrate a working version of its solution. Submit the final code, report or demo link before the cut-off time announced at the event.",
+      ],
+    },
+    {
+      title: "Judging Criterion",
+      intro: "Round 1 and Round 2 ideas are judged on:",
+      items: [
+        "Understanding of the problem",
+        "Innovation and uniqueness",
+        "Technical soundness",
+        "Feasibility within 24 hours",
+        "Expected impact and fit with the theme",
+        "Team readiness and mix of skills",
+      ],
+      note: "At the final event, judges will focus on the working demo, how well it meets the expected outcomes of the chosen problem statement, technical quality, innovation, impact, and clarity of presentation.",
+    },
+    {
+      title: "Prizes and Certificates",
+      intro: "There are three prizes in each of the three themes:",
+      items: [
+        "First prize: ₹15,000",
+        "Second prize: ₹10,000",
+        "Third prize: ₹5,000",
+        "Winners are chosen separately within each theme.",
+        "Participation certificates will be given to all teams that complete the 24-hour event.",
+      ],
+    },
+    {
+      title: "Originality",
+      items: [
+        "Ideas and solutions must be original and the team’s own work. Copied or plagiarized ideas will be disqualified.",
+      ],
+    },
+    {
+      title: "Code of Conduct",
+      items: [
+        "Treat participants, mentors, judges, volunteers and staff with respect. Harassment or discrimination of any kind will not be tolerated.",
+        "Follow campus rules and the instructions of the organizers. Take care of college property, equipment, and the venue.",
+        "Any attempt to cheat, copy another team’s work, damage another team’s work, or mislead the judges will lead to immediate disqualification.",
+      ],
+    },
+    {
+      title: "Disqualification",
+      items: [
+        "A team may be disqualified for plagiarism, false information, breaking the code of conduct, missing deadlines, or any other breach of these rules. Disqualified teams are not eligible for prizes or certificates.",
+      ],
+    },
+    {
+      title: "General",
+      items: [
+        "All communication will be by email and on the official website and portal. Teams should check them regularly.",
+        "The organizers may change the schedule, rules, or format if needed and will inform teams in time.",
+        "The decision of the organizing committee and the jury is final and binding.",
+      ],
+    },
+  ] as { title: string; intro?: string; items: string[]; note?: string }[],
   criteria: [
     ["Innovation & Originality", 25],
     ["Technical Depth & Feasibility", 25],
@@ -184,9 +309,9 @@ export const event = {
     ["Pitch Clarity & Demonstration", 10],
   ] as [string, number][],
   judging: [
-    "Round 1: 5-minute recorded video presentation screening (5-day submission window closing 1 January 2027, as per template released on 1 Dec)",
-    "Round 2: Hybrid presentation review on 16 January 2027 (strictly for shortlisted squads qualified from Round 1)",
-    "Grand Finale: 24-hour continuous on-campus prototype sprint and live podium evaluation (29–30 January 2027)",
+    "Round 1: Prepare your idea using the official template, record up to a 5-minute video, embed the video link in the file, and upload only the PDF on the portal by 11:59 PM on 1 January 2027 (shortlisted teams informed by email)",
+    "Round 2: Jury presentation on 16 January 2027 online / at SCET (8 minutes presentation + 7 minutes Q&A; assesses idea, technical approach, and 24-hour feasibility). Final teams announced on 18 January 2027",
+    "Grand Finale: 24 hours of building on 29–30 January 2027 at SCET (report by 10:00 AM on 29 January with team ID card and laptop)",
   ],
   crew: [
     ["Patron & Leadership", "Sarvajanik University & SCET Administration"],
@@ -348,6 +473,6 @@ export const copy = {
   textRegistration: "REGISTRATION // SCETATHON 2.0",
   textRegistrationOpensSoon: "Registration Opens 1 Dec · Closes 26 Dec",
   textTheOfficialFormAndDeadlineWillAppear:
-    "SCETATHON 2.0 registration opens on 1 December 2026 and closes on 26 December 2026. The official presentation template will be released directly on this website on 1 December. Registered teams will have a 5-day window to submit their 5-minute recorded video presentation by 1 January 2027. Round 2 hybrid presentations (strictly for shortlisted squads from Round 1) will take place on 16 January 2027.",
+    "SCETATHON 2.0 registration is open from 1 December 2026 to 26 December 2026 for teams of 3–5 members (all engineering disciplines and MCA). For Round 1, prepare your idea using the official template, record a video of up to 5 minutes, put the video link in the file, save as PDF, and upload only the PDF on the portal by 11:59 PM on 1 January 2027. Round 2 presentations take place on 16 January 2027 (8 min present + 7 min Q&A), with final teams announced on 18 January 2027.",
   textGotIt: "Understood",
 };

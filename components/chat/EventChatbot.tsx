@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   answerEventQuestion,
   STARTER_QUESTIONS,
@@ -110,19 +111,30 @@ export function EventChatbot() {
         >
           {/* Header */}
           <div className="px-4 py-3 bg-ink border-b border-line flex items-center justify-between gap-2 shrink-0">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span
-                  className="w-2 h-2 rounded-full bg-lime animate-pulse shrink-0"
-                  aria-hidden="true"
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-full overflow-hidden bg-white ring-1 ring-line-strong shrink-0">
+                <Image
+                  src="/scetathon_logo.jpeg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="w-full h-full object-cover"
                 />
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-lime truncate">
-                  SCETATHON 2.0 // HELPER
-                </span>
               </div>
-              <p className="font-mono text-[9px] uppercase tracking-wider text-muted mt-0.5">
-                Event-Only Q&amp;A Assistant
-              </p>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="w-2 h-2 rounded-full bg-lime animate-pulse shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-lime truncate">
+                    SCETATHON 2.0 // HELPER
+                  </span>
+                </div>
+                <p className="font-mono text-[9px] uppercase tracking-wider text-muted mt-0.5">
+                  Event-Only Q&amp;A Assistant
+                </p>
+              </div>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import { event } from "@/data/event";
-import { isSupabaseConfigured } from "@/lib/supabase";
 import { ArrowUpRight } from "@/components/ui/Icons";
 
 interface RegistrationStatusProps {
@@ -19,8 +19,8 @@ export function RegistrationStatus({
 }: RegistrationStatusProps) {
   const [open, setOpen] = useState(false);
 
-  // If Supabase is configured AND registration is open, direct to form
-  const isDirect = isSupabaseConfigured && event.registrationOpen && Boolean(event.form);
+  // If registration is open AND the portal URL (event.form) is set, link directly to the portal
+  const isDirect = event.registrationOpen && Boolean(event.form?.trim());
 
   if (isDirect) {
     return (
@@ -84,9 +84,20 @@ export function RegistrationStatus({
           aria-describedby="status-dialog-description"
         >
           <div className="flex items-center justify-between mb-4">
-            <span className="font-mono text-[11px] font-bold text-lime uppercase tracking-wider">
-              SCETATHON 2.0 / STATUS
-            </span>
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-full overflow-hidden bg-white ring-1 ring-line-strong shrink-0">
+                <Image
+                  src="/scetathon_logo.jpeg"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="font-mono text-[11px] font-bold text-lime uppercase tracking-wider">
+                SCETATHON 2.0 / STATUS
+              </span>
+            </div>
             <Dialog.Close asChild>
               <button
                 type="button"
@@ -104,22 +115,24 @@ export function RegistrationStatus({
 
           <div id="status-dialog-description" className="space-y-3 text-sm md:text-base text-muted leading-relaxed">
             <p>
-              Team registrations for SCETATHON 2.0 open on <strong className="text-paper">1 December 2026</strong> and close on <strong className="text-paper">26 December 2026</strong>. Squads must consist of 3 to 5 students.
+              Registration is open on Unstop from <strong className="text-paper">1 December 2026</strong> to <strong className="text-paper">26 December 2026</strong>. Form a team of <strong className="text-paper">3–5 members</strong> (all engineering disciplines and MCA; cross-college, branch, and specialization teams are welcome). Registration is free; a fee of <strong className="text-paper">₹750 per team</strong> is payable by finalist teams after Round 2.
             </p>
             <div className="p-3.5 bg-ink/60 border border-line space-y-1.5 text-xs">
               <div className="font-mono text-lime font-bold uppercase tracking-wider">
-                Round 1 Presentation Template:
+                Round 1 · Idea Video Submission:
               </div>
               <p className="text-paper/90">
-                The official Round 1 presentation template will be published directly on this website on <strong className="text-paper">1 December 2026</strong>. Registered squads will have a <strong className="text-lime">5-day window</strong> to record and submit their 5-minute recorded video presentation by <strong className="text-paper">1 January 2027</strong>.
+                Prepare your idea using the official template, record a video of up to 5 minutes, upload it to YouTube/Google Drive (Unlisted / Anyone with the link) on Slide 8, delete the “Important Instructions” slide, save as PDF, and <strong className="text-lime">upload only the PDF on the portal by 11:59 PM on 1 January 2027</strong>.
               </p>
             </div>
             <p className="text-xs text-paper/80">
               <strong className="text-lime font-mono uppercase text-[11px] block mb-0.5">Round 2 &amp; Grand Finale:</strong>
-              Round 2 (Hybrid Presentation on 16 January 2027) is held exclusively for squads shortlisted from Round 1, leading to the 24-hour on-campus finale on 29–30 January 2027.
+              Round 2 presentations take place on <strong className="text-paper">16 January 2027</strong> online / at SCET (8 min present + 7 min Q&amp;A); final selected teams will be announced on <strong className="text-paper">18 January 2027</strong>. Report by <strong className="text-paper">10:00 AM on 29 January 2027</strong> at SCET.
             </p>
             <p className="text-[11px] text-muted/75">
-              The direct registration link and presentation template will be activated right here on 1 December 2026.
+              {event.form?.trim()
+                ? "The official registration portal is live."
+                : "The registration portal link will be activated here shortly."}
             </p>
           </div>
 

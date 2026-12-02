@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { event } from "@/data/event";
 import { ArrowUpRight, ArrowUp } from "@/components/ui/Icons";
 import { usePageTransition } from "@/components/transitions/PageTransitionContext";
@@ -25,8 +26,19 @@ export function SiteFooter() {
         {/* Top footer row: Host identity + Quick Links */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-line">
           <div>
-            <div className="font-display text-xl text-paper tracking-tight uppercase mb-2">
-              SCETATHON<span className="text-lime">.</span>2027
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-white ring-1 ring-line-strong shrink-0">
+                <Image
+                  src="/scetathon_logo.jpeg"
+                  alt="SCETATHON 2.0 Official Logo"
+                  width={40}
+                  height={40}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="font-display text-xl text-paper tracking-tight uppercase">
+                SCETATHON<span className="text-lime">.</span>2027
+              </div>
             </div>
             <p className="font-mono text-[10px] leading-relaxed text-muted uppercase">
               {event.college}

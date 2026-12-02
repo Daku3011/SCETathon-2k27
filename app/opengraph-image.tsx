@@ -1,9 +1,16 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
+  const logoBase64 = readFileSync(
+    path.join(process.cwd(), "public/scetathon_logo.jpeg")
+  ).toString("base64");
+  const logoDataUri = `data:image/jpeg;base64,${logoBase64}`;
+
   return new ImageResponse(
     (
       <div
@@ -46,8 +53,21 @@ export default function Image() {
             style={{
               display: "flex",
               alignItems: "center",
+              gap: 16,
             }}
           >
+            <img
+              src={logoDataUri}
+              alt="SCETATHON 2.0 Logo"
+              width={64}
+              height={64}
+              style={{
+                borderRadius: 9999,
+                objectFit: "cover",
+                background: "#ffffff",
+                border: "2px solid rgba(255, 255, 255, 0.25)",
+              }}
+            />
             <div
               style={{
                 display: "flex",

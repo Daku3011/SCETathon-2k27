@@ -86,14 +86,14 @@ export function JudgingProcessSection() {
                   Round 01
                 </span>
                 <span className="font-mono text-[10px] text-muted uppercase">
-                  // 5-Day Submission Window · Due 1 January 2027
+                  // By 11:59 PM on 1 January 2027
                 </span>
               </div>
               <h3 className="font-display text-lg sm:text-xl text-paper uppercase">
-                5-Minute Recorded Video Presentation
+                Idea Video Submission (PDF Upload)
               </h3>
               <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
-                Registered squads receive a 5-day window to submit a 5-minute recorded video presentation adhering strictly to the official presentation template (released on this website on 1 December 2026), with a submission deadline of 1 January 2027. The evaluation panel screens problem comprehension, system architecture, and technical feasibility.
+                Prepare your idea using the official template, record a video of up to 5 minutes covering every point, place the accessible YouTube/Google Drive link on Slide 8, delete the “Important Instructions” slide, save as PDF, and upload only the PDF on the portal by 11:59 PM on 1 January 2027. Ideas are judged on problem understanding, innovation, technical soundness, 24-hour feasibility, expected impact/theme fit, and team mix of skills.
               </p>
             </div>
             <span className="font-mono text-[10px] text-lime border border-lime/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-lime/5">
@@ -109,14 +109,14 @@ export function JudgingProcessSection() {
                   Round 02
                 </span>
                 <span className="font-mono text-[10px] text-muted uppercase">
-                  // 16 January 2027 · Shortlisted Squads Only
+                  // 16 January 2027 · Results 18 January 2027
                 </span>
               </div>
               <h3 className="font-display text-lg sm:text-xl text-paper uppercase">
-                Hybrid Presentation &amp; Jury Defense
+                Jury Presentation (8 Min + 7 Min Q&amp;A)
               </h3>
               <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
-                Exclusively for shortlisted squads qualified from Round 1. Teams pitch their solutions before an expert jury panel in a hybrid format (online/offline) to defend engineering depth, architectural diagrams, execution plans, and prototype progress.
+                Shortlisted teams will present their idea to the jury on 16 January 2027 online / at SCET. Each team gets 8 minutes to present and 7 minutes for questions. The jury will assess the idea, its technical approach and its feasibility for 24 hours. Teams selected for the final event will be announced on 18 January 2027.
               </p>
             </div>
             <span className="font-mono text-[10px] text-lime border border-lime/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-lime/5">
@@ -132,14 +132,14 @@ export function JudgingProcessSection() {
                   Grand Finale
                 </span>
                 <span className="font-mono text-[10px] text-muted uppercase">
-                  // 29–30 January 2027
+                  // 29–30 January 2027 · Report by 10:00 AM
                 </span>
               </div>
               <h3 className="font-display text-lg sm:text-xl text-paper uppercase">
-                24-Hour Continuous On-Campus Prototype Sprint
+                24 Hours of Building at SCET
               </h3>
               <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
-                Finalist squads assemble at SCET Surat campus for 24 continuous hours of hardware and software prototyping. Features mentor checkpoints across labs, project freeze, and final live podium demonstration before an industry jury.
+                Selected teams will build and demonstrate their solutions over 24 hours on 29–30 January 2027 at SCET. Report by 10:00 AM on 29 January with your team ID card and laptop. Expect mentors, a mid-point check, and a final demo before the jury.
               </p>
             </div>
             <span className="font-mono text-[10px] text-coral border border-coral/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-coral/5">

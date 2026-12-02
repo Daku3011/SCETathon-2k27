@@ -1,67 +1,138 @@
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { event } from "@/data/event";
 import { PageHeader } from "@/components/shell/PageHeader";
+import { ArrowUpRight } from "@/components/ui/Icons";
+import { RegistrationStatus } from "@/components/registration/RegistrationStatus";
 
 export const metadata: Metadata = {
   title: "Schedule & Timeline",
   description:
-    "Official schedule, selection rounds, and 24-hour sprint run-sheet for SCETATHON 2.0 at SCET, Surat. Kickoff 11:00 AM IST on 29 January 2027.",
+    "Official schedule, selection rounds, and 24-hour sprint run-sheet for SCETATHON 2.0 at SCET, Surat. Report by 10:00 AM on 29 January 2027; 24-hour sprint on 29–30 January 2027.",
 };
 
-const stages = [
+interface StageItem {
+  phase: string;
+  date: string;
+  title: string;
+  description: React.ReactNode;
+  badge: string;
+  badgeColor: string;
+  fullWidth?: boolean;
+  actions?: React.ReactNode;
+}
+
+const portalUrl = event.form?.trim();
+
+const stages: StageItem[] = [
   {
-    phase: "MILESTONE 01",
-    date: "01 DEC 2026",
-    title: "Registration Opens & Template Live",
+    phase: "EVENT LAUNCH",
+    date: "1 DECEMBER 2026",
+    title: "SCETATHON 2.0 is open",
     description:
-      "Team registration portal opens. The official Round 1 presentation template will be published directly on this website for all participants to access.",
-    badge: "PORTAL OPENS",
+      "SCETATHON 2.0, our 24-hour hackathon, will be held on 29–30 January 2027. Students from all engineering disciplines and MCA are invited to build practical, technology-driven solutions to real-world challenges across three themes: Smart and Sustainable Campus and Cities, AI for Humanity, and Industry 5.0. Read the problem statements and rules, form your team, and register by 26 December 2026.",
+    badge: "OPEN NOW",
     badgeColor: "text-lime border-lime bg-lime/10",
+    actions: (
+      <div className="flex flex-wrap items-center gap-3 pt-1">
+        <Link
+          href="/problems"
+          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-lime underline underline-offset-4 hover:text-paper transition-colors"
+        >
+          <span>Problem Statements</span>
+          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+        </Link>
+        <span className="text-muted font-mono text-xs">/</span>
+        <Link
+          href="/guidelines"
+          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-lime underline underline-offset-4 hover:text-paper transition-colors"
+        >
+          <span>Rules &amp; Guidelines</span>
+          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+        </Link>
+      </div>
+    ),
   },
   {
-    phase: "MILESTONE 02",
-    date: "26 DEC 2026",
-    title: "Registration Closes",
-    description:
-      "Final deadline to form squads of 3–5 members and submit team registration across all 3 engineering tracks.",
-    badge: "REGISTRATION CUTOFF",
+    phase: "REGISTRATION",
+    date: "1–26 DECEMBER 2026",
+    title: "Register your team",
+    description: (
+      <>
+        Registration closes on 26 December 2026. Form a team of 3–5 members, choose a problem statement from the published list, and register on{" "}
+        {portalUrl ? (
+          <a
+            href={portalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline underline-offset-4 font-semibold hover:text-paper transition-colors"
+          >
+            Unstop (registration portal)
+          </a>
+        ) : (
+          <span className="text-paper font-semibold">the official registration portal</span>
+        )}
+        . Teams can include students from different colleges, branches, and specializations. Register early so you have time to prepare your Round 1 video.
+      </>
+    ),
+    badge: "REGISTRATION",
     badgeColor: "text-coral border-coral bg-coral/10",
+    actions: (
+      <div className="pt-1">
+        {portalUrl ? (
+          <a
+            href={portalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-lime text-[#171915] font-mono text-[11px] font-bold uppercase tracking-wider py-2.5 px-4 hover:brightness-105 transition-[filter]"
+          >
+            <span>Register on Unstop</span>
+            <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+          </a>
+        ) : (
+          <RegistrationStatus label="Registration Portal Details" variant="text" />
+        )}
+      </div>
+    ),
   },
   {
-    phase: "ROUND 01",
-    date: "5-DAY WINDOW · DUE 01 JAN 2027",
-    title: "5-Minute Recorded Video Presentation",
+    phase: "ROUND 1 · IDEA VIDEO SUBMISSION",
+    date: "BY 1 JANUARY 2027 · 11:59 PM",
+    title: "Show us your idea in five minutes.",
     description:
-      "Registered teams have a 5-day window to record and submit a 5-minute recorded video presentation adhering strictly to the official presentation template published on the site, with a submission deadline of 1 January 2027. Screening evaluates problem comprehension, system architecture, and feasibility.",
-    badge: "VIDEO SUBMISSION",
+      "Prepare your idea using the official template, and record a video of up to 5 minutes that covers every point in it. Put the video link and save the file as a PDF, and upload only the PDF on the portal by 11.59PM on 1 January 2027. Shortlisted teams will be informed by email.",
+    badge: "PDF UPLOAD ONLY",
     badgeColor: "text-lime border-lime bg-lime/10",
   },
   {
-    phase: "ROUND 02",
-    date: "16 JAN 2027",
-    title: "Hybrid Presentation & Jury Review",
+    phase: "ROUND 2 · PRESENTATION",
+    date: "16 JAN 2027 (RESULTS 18 JAN)",
+    title: "Present to the jury",
     description:
-      "Exclusively for shortlisted squads qualified from Round 1. Teams deliver live presentations in a hybrid format (online/offline) to defend their technical architecture and early prototype progress.",
-    badge: "SHORTLISTED SQUADS",
+      "Shortlisted teams will present their idea to the jury on 16 January 2027 online / at SCET. Each team gets 8 minutes to present and 7 minutes for questions. The jury will assess the idea, its technical approach and its feasibility for 24 hours. SCETATHON 2.0 teams selected for the final event will be announced on 18 January 2027.",
+    badge: "8 MIN + 7 MIN Q&A",
     badgeColor: "text-lime border-lime bg-lime/10",
   },
   {
-    phase: "GRAND FINALE",
-    date: "29–30 JAN 2027",
-    title: "24-Hour Continuous On-Campus Hackathon",
+    phase: "EVENT · GRAND FINALE",
+    date: "29–30 JANUARY 2027 · REPORT BY 10:00 AM",
+    title: "24 hours of building",
     description:
-      "Finalist squads assemble on the SCET Surat campus for 24 continuous hours of physical and software engineering, mentor reviews, and live podium demonstrations.",
-    badge: "ON-CAMPUS SPRINT",
+      "Selected teams will build and demonstrate their solutions over 24 hours on 29–30 January 2027 at SCET. Report by 10.00AM on 29 January with your team ID card and laptop. Expect mentors, a mid-point check, and a final demo before the jury.",
+    badge: "ON-CAMPUS AT SCET",
     badgeColor: "text-coral border-coral bg-coral/10",
+    fullWidth: true,
   },
 ];
 
 const runSheet = [
   {
     phase: "PHASE 01",
-    time: "29 JAN · 09:30 – 10:45 AM",
-    title: "Squad Check-in & Hardware Setup",
-    description: "Team badges issued, workspace allocation in SCET labs, power/network verification.",
+    time: "29 JAN · REPORT BY 10:00 AM",
+    title: "Squad Reporting, Check-in & Hardware Setup",
+    description:
+      "Report by 10:00 AM on 29 January with your team ID card and laptop. Team badges issued, workspace allocation in SCET labs, power/network verification.",
     status: "CONFIRMED",
     statusColor: "text-lime border-lime",
   },
@@ -156,7 +227,9 @@ export default function TimelinePage() {
           {stages.map((stage) => (
             <div
               key={stage.phase}
-              className="p-6 bg-ink/40 border border-line flex flex-col justify-between gap-4 group hover:border-line-strong transition-colors"
+              className={`p-6 bg-ink/40 border border-line flex flex-col justify-between gap-4 group hover:border-line-strong transition-colors ${
+                stage.fullWidth ? "md:col-span-2" : ""
+              }`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -175,6 +248,7 @@ export default function TimelinePage() {
                 <p className="text-sm text-muted leading-relaxed">
                   {stage.description}
                 </p>
+                {stage.actions}
               </div>
               <div className="pt-4 border-t border-line/60 flex items-center justify-between">
                 <span className="font-mono text-[11px] text-muted uppercase">DATE / TIMING</span>

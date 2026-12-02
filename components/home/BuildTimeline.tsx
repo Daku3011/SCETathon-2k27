@@ -5,28 +5,28 @@ import { ArrowUpRight } from "@/components/ui/Icons";
 const scheduleItems = [
   {
     id: "01",
-    title: "Registration & Template",
-    meta: ["01 December 2026", "Template released on site"],
+    title: "Event Launch",
+    meta: ["01 December 2026", "SCETATHON 2.0 is open"],
   },
   {
     id: "02",
-    title: "Registration Closes",
-    meta: ["26 December 2026", "Squad formation cutoff"],
+    title: "Team Registration",
+    meta: ["1–26 December 2026", "3–5 members · Engg & MCA"],
   },
   {
     id: "03",
-    title: "Round 1: Video Presentation",
-    meta: ["5-Day Window · Due 01 Jan 2027", "5-min recorded video presentation"],
+    title: "Round 1: Idea Video PDF",
+    meta: ["By 01 Jan 2027 · 11:59 PM", "PDF with up to 5-min video link"],
   },
   {
     id: "04",
-    title: "Round 2: Hybrid Review",
-    meta: ["16 January 2027", "Shortlisted squads only"],
+    title: "Round 2: Jury Presentation",
+    meta: ["16 Jan 2027 · Results 18 Jan", "8 min pitch + 7 min Q&A"],
   },
   {
     id: "05",
-    title: "Grand Finale: 24h Build",
-    meta: ["29–30 January 2027", "On-campus sprint at SCET"],
+    title: "24 Hours of Building",
+    meta: ["29–30 January 2027", "Report by 10:00 AM at SCET"],
   },
 ];
 

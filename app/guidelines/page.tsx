@@ -19,7 +19,7 @@ export default function GuidelinesPage() {
             THE FIELD <span className="text-lime">MANUAL.</span>
           </>
         }
-        subtitle="Clear rules, real constraints, and safety guidelines for the 2027 edition at SCET, Surat."
+        subtitle="Official eligibility, team composition, Unstop registration, Round 1 & Round 2 rules, 24-hour event protocols, judging criteria, prizes, and code of conduct for SCETATHON 2.0."
       />
       <Guidelines />
     </div>

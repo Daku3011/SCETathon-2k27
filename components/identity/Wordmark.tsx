@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface WordmarkProps {
   href?: string;
@@ -20,10 +21,10 @@ export function Wordmark({
     lg: "text-2xl md:text-3xl",
   }[size];
 
-  const ringSizes = {
-    sm: "w-[18px] h-[18px] border-[5px]",
-    md: "w-[22px] h-[22px] border-[6px] md:w-[23px] md:h-[23px] md:border-[7px]",
-    lg: "w-[28px] h-[28px] border-[8px]",
+  const logoSizes = {
+    sm: "w-7 h-7",
+    md: "w-8 h-8 md:w-9 md:h-9",
+    lg: "w-11 h-11",
   }[size];
 
   const content = (
@@ -31,9 +32,18 @@ export function Wordmark({
       className={`inline-flex items-center gap-2.5 font-display tracking-[-0.09em] leading-none whitespace-nowrap text-paper ${sizeClasses} ${className}`}
     >
       <span
-        className={`inline-block rounded-full border-lime border-r-transparent -rotate-[35deg] shrink-0 ${ringSizes}`}
+        className={`relative inline-block rounded-full overflow-hidden bg-white ring-1 ring-line-strong shrink-0 ${logoSizes}`}
         aria-hidden="true"
-      />
+      >
+        <Image
+          src="/scetathon_logo.jpeg"
+          alt=""
+          width={44}
+          height={44}
+          priority
+          className="w-full h-full object-cover"
+        />
+      </span>
       <span className="flex items-start">
         SCETATHON
         <sup className="font-mono text-lime text-[9px] font-bold tracking-normal ml-0.5 mt-0.5">

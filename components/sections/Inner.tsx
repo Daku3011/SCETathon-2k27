@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { event, copy } from "@/data/event";
 import { ArrowUpRight } from "@/components/ui/Icons";
@@ -16,7 +17,8 @@ const slugify = (s: string) =>
  * Guidelines & Field Manual Component
  */
 export function Guidelines() {
-  const [active, setActive] = useState(slugify(event.rules[0][0]));
+  const sections = event.guidelineSections;
+  const [active, setActive] = useState(slugify(sections[0].title));
   const [copied, setCopied] = useState("");
 
   useEffect(() => {
@@ -37,72 +39,130 @@ export function Guidelines() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Table of contents sidebar */}
         <nav
-          className="lg:col-span-4 sticky top-28 p-6 bg-surface border border-line"
+          className="lg:col-span-4 lg:sticky lg:top-28 p-6 bg-surface border border-line"
           aria-label={copy.textRuleSections}
         >
           <span className="font-mono text-[11px] uppercase tracking-wider text-lime font-bold block mb-4">
             FIELD MANUAL INDEX
           </span>
-          <div className="flex flex-col gap-2">
-            {event.rules.map(([n]) => (
-              <a
-                key={n}
-                href={"#" + slugify(n)}
-                className={`font-mono text-xs font-bold uppercase tracking-wider py-2 px-3 transition-colors ${
-                  active === slugify(n)
-                    ? "bg-lime text-[#171915]"
-                    : "text-muted hover:text-paper hover:bg-ink/5"
-                }`}
-              >
-                {n}
-              </a>
-            ))}
+          <div className="flex flex-col gap-1.5">
+            {sections.map((section, idx) => {
+              const id = slugify(section.title);
+              return (
+                <a
+                  key={section.title}
+                  href={"#" + id}
+                  className={`font-mono text-xs font-bold uppercase tracking-wider py-2 px-3 transition-colors flex items-center gap-2.5 ${
+                    active === id
+                      ? "bg-lime text-[#171915]"
+                      : "text-muted hover:text-paper hover:bg-ink/5"
+                  }`}
+                >
+                  <span className="opacity-65 shrink-0">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span className="truncate">{section.title}</span>
+                </a>
+              );
+            })}
           </div>
         </nav>
 
         {/* Rule descriptions */}
         <div className="lg:col-span-8 space-y-6">
-          {event.rules.map(([title, description]) => (
-            <section
-              key={title}
-              id={slugify(title)}
-              className="rule-item p-6 sm:p-8 bg-surface border border-line scroll-mt-28"
-            >
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-line">
-                <h3 className="font-display text-xl sm:text-2xl text-paper uppercase tracking-tight">
-                  {title}
-                </h3>
-                <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider border border-lime/40 px-2 py-0.5">
-                  ✓ VERIFIED
-                </span>
-              </div>
-              <p className="text-base sm:text-lg text-muted leading-relaxed mb-6">
-                {description}
-              </p>
-              <button
-                type="button"
-                className="px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-paper border border-line-strong hover:border-lime hover:text-lime transition-colors cursor-pointer"
-                onClick={async () => {
-                  location.hash = slugify(title);
-                  try {
-                    await navigator.clipboard.writeText(location.href);
-                    setCopied(title);
-                  } catch {
-                    setCopied("");
-                  }
-                }}
+          {sections.map((section, idx) => {
+            const id = slugify(section.title);
+            const isRegistration = section.title === "Registration";
+            const isProblems = section.title === "Problem Statements";
+            return (
+              <section
+                key={section.title}
+                id={id}
+                className="rule-item p-6 sm:p-8 bg-surface border border-line scroll-mt-28"
               >
-                {copied === title ? (
-                  "✓ Link copied to clipboard"
-                ) : (
-                  <span className="inline-flex items-center gap-1.5">
-                    <span>Copy section link</span>
-                    <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
+                <div className="flex items-center justify-between gap-3 pb-3 mb-5 border-b border-line">
+                  <h3 className="font-display text-xl sm:text-2xl text-paper uppercase tracking-tight">
+                    <span className="font-mono text-sm text-lime mr-2.5">
+                      {String(idx + 1).padStart(2, "0")} //
+                    </span>
+                    {section.title}
+                  </h3>
+                  <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider border border-lime/40 px-2 py-0.5 shrink-0">
+                    OFFICIAL
                   </span>
+                </div>
+
+                {section.intro && (
+                  <p className="text-sm sm:text-base text-paper/90 font-medium mb-3">
+                    {section.intro}
+                  </p>
                 )}
-              </button>
-            </section>
-          ))}
+
+                <ul className="space-y-2.5 text-sm sm:text-base text-muted leading-relaxed mb-6">
+                  {section.items.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span
+                        className="w-1.5 h-1.5 bg-lime rotate-45 mt-2 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {section.note && (
+                  <p className="text-sm sm:text-base text-paper/90 leading-relaxed p-4 bg-ink/40 border-l-2 border-lime mb-6">
+                    {section.note}
+                  </p>
+                )}
+
+                <div className="flex flex-wrap items-center gap-3">
+                  {isRegistration && event.form?.trim() && (
+                    <a
+                      href={event.form}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 bg-lime text-[#171915] font-mono text-[11px] font-bold uppercase tracking-wider hover:brightness-105 transition-[filter] inline-flex items-center gap-1.5"
+                    >
+                      <span>Register on Unstop</span>
+                      <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
+                    </a>
+                  )}
+                  {isProblems && (
+                    <Link
+                      href="/problems"
+                      className="px-4 py-2 bg-lime text-[#171915] font-mono text-[11px] font-bold uppercase tracking-wider hover:brightness-105 transition-[filter] inline-flex items-center gap-1.5"
+                    >
+                      <span>View Problem Statements</span>
+                      <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    className="px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-paper border border-line-strong hover:border-lime hover:text-lime transition-colors cursor-pointer"
+                    onClick={async () => {
+                      location.hash = id;
+                      try {
+                        await navigator.clipboard.writeText(location.href);
+                        setCopied(section.title);
+                      } catch {
+                        setCopied("");
+                      }
+                    }}
+                  >
+                    {copied === section.title ? (
+                      "✓ Link copied to clipboard"
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>Copy section link</span>
+                        <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
+                      </span>
+                    )}
+                  </button>
+                </div>
+              </section>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -304,18 +364,40 @@ function Pending({ text }: { text: string }) {
 export function About() {
   return (
     <div className="space-y-16">
-      {/* College & Department Interdisciplinary Context */}
-      <div className="max-w-3xl space-y-6">
-        <p className="text-lg sm:text-xl text-muted leading-relaxed">
-          Sarvajanik College of Engineering &amp; Technology (SCET), Surat is a constituent college of Sarvajanik University. Established in 1995, SCET stands at the heart of Gujarat's vibrant industrial and technological corridor.
-        </p>
-        <div className="p-5 sm:p-6 bg-surface border-l-2 border-lime border-y border-r border-line">
-          <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider block mb-2">
-            INTERDISCIPLINARY CO-HOST INITIATIVE
-          </span>
-          <p className="text-base sm:text-lg text-paper leading-relaxed">
-            {event.interdisciplinaryHighlight}
+      {/* College & Department Interdisciplinary Context + Official Emblem */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-8 space-y-6">
+          <p className="text-lg sm:text-xl text-muted leading-relaxed">
+            Sarvajanik College of Engineering &amp; Technology (SCET), Surat is a constituent college of Sarvajanik University. Established in 1995, SCET stands at the heart of Gujarat's vibrant industrial and technological corridor.
           </p>
+          <div className="p-5 sm:p-6 bg-surface border-l-2 border-lime border-y border-r border-line">
+            <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider block mb-2">
+              INTERDISCIPLINARY CO-HOST INITIATIVE
+            </span>
+            <p className="text-base sm:text-lg text-paper leading-relaxed">
+              {event.interdisciplinaryHighlight}
+            </p>
+          </div>
+        </div>
+
+        <div className="lg:col-span-4 p-6 bg-surface border border-line flex flex-col items-center text-center gap-4">
+          <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden bg-white ring-1 ring-line-strong shadow-lg">
+            <Image
+              src="/scetathon_logo.jpeg"
+              alt="SCETATHON 2.0 Official Logo — Ideas, Innovation, Impact"
+              width={176}
+              height={176}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-widest block">
+              OFFICIAL EMBLEM // 2027
+            </span>
+            <p className="font-mono text-xs text-muted uppercase tracking-wider mt-1">
+              IDEAS · INNOVATION · IMPACT
+            </p>
+          </div>
         </div>
       </div>
 

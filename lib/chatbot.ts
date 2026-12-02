@@ -29,7 +29,7 @@ const STOPWORDS = new Set([
 ]);
 
 const RUN_SHEET = [
-  "29 Jan · 09:30 – 10:45 AM — Squad Check-in & Hardware Setup (Confirmed)",
+  "29 Jan · Report by 10:00 AM — Squad Reporting, Check-in & Hardware Setup (Confirmed)",
   "29 Jan · 11:00 AM — Official Kickoff & 24h Clock Starts (Confirmed)",
   "29 Jan · 04:00 PM — Checkpoint 1: Architecture Review (Provisional)",
   "29–30 Jan · 12:00 AM Midnight — Checkpoint 2: Midnight Core Progress (Provisional)",
@@ -145,16 +145,22 @@ function matchEventIntent(q: string): IntentMatch | null {
       reply: () => ({
         title: "Registration & Entry Details",
         paragraphs: [
-          `Registrations for ${event.name} open on ${event.registrationStartFormatted} and close on ${event.registrationCloseFormatted}. The direct registration link and the official Round 1 presentation template will go live on this website on ${event.templateReleaseDate}.`,
-          "Participation is completely free for all shortlisted teams. Meals, power, campus workspace, and high-speed WiFi are provided during the on-campus finale.",
+          `SCETATHON 2.0 registration is open on Unstop from ${event.registrationStartFormatted} to ${event.registrationCloseFormatted}. Form a team of 3–5 members (all engineering disciplines and MCA; students from different colleges, branches, and specializations are allowed), choose one problem statement, and register through your team leader.`,
+          "Registration is free. A fee of ₹750 per team is payable by finalist teams after Round 2. During the 24-hour event, power, Wi-Fi, a workspace, and refreshments are provided.",
         ],
         bullets: [
-          `Opens & template released: ${event.registrationStartFormatted}`,
-          `Registration closes: ${event.registrationCloseFormatted}`,
-          `Squad size required: ${event.team[0]} to ${event.team[1]} students`,
-          "Entry fee: Free for shortlisted squads",
+          `Portal: Official Unstop listing (${event.registrationStartFormatted} – ${event.registrationCloseFormatted})`,
+          `Team size required: ${event.team[0]} to ${event.team[1]} students (one team per participant)`,
+          "Registration fee: Free · Finalist fee after Round 2: ₹750 per team",
+          "One problem statement per team; quote its ID and title in the submission",
         ],
-        links: [{ label: "View Full Schedule", href: "/timeline" }],
+        links: [
+          ...(event.form?.trim()
+            ? [{ label: "Register on Unstop", href: event.form.trim() }]
+            : []),
+          { label: "Read Full Guidelines", href: "/guidelines" },
+          { label: "View Full Schedule", href: "/timeline" },
+        ],
         followUps: [
           "Explain Round 1 & Round 2 format",
           "Team size & eligibility rules",
@@ -177,13 +183,12 @@ function matchEventIntent(q: string): IntentMatch | null {
       reply: () => ({
         title: "Selection Rounds & Deadlines",
         paragraphs: [
-          `${event.name} follows a three-stage progression: Round 1 (5-minute recorded video presentation), Round 2 (hybrid jury defense for shortlisted squads), and the 24-hour on-campus Grand Finale.`,
+          `${event.name} follows a three-stage progression: Round 1 (PDF with video link on Slide 8), Round 2 (jury presentation on 16 January 2027), and the 24-hour on-campus Grand Finale.`,
         ],
         bullets: [
-          `Template Release: ${event.templateReleaseDate} directly on the website.`,
-          `Round 1 (${event.round1Window}): Submit a ${event.round1Format}. Submission deadline: ${event.round1DeadlineFormatted}.`,
-          `Round 2 (${event.round2DateFormatted}): ${event.round2Eligibility} — live hybrid (online/offline) presentation and defense.`,
-          `Grand Finale (${event.displayDate}): 24-hour continuous on-campus prototype sprint at SCET, Surat.`,
+          "Round 1 (By 11:59 PM on 1 January 2027): Use the official template, record up to a 5-min video, upload to YouTube/Drive (Unlisted / Anyone with link) and place the link on Slide 8, delete the “Important Instructions” slide, save as PDF, and upload only the PDF on the portal. Declare AI tools/open-source code/prior work. Shortlisted teams informed by email.",
+          "Round 2 (16 January 2027, online / at SCET): Shortlisted teams only (all members attend). 8 minutes to present + 7 minutes Q&A; presentation must match Round 1 idea. Finalists announced on 18 January 2027 (₹750 finalist fee per team after Round 2).",
+          `Grand Finale (${event.displayDate} at SCET): Report by 10:00 AM on 29 January with team ID cards and laptops. Build during the 24 hours using a fresh Git repository; mid-point check and final demo before the jury.`,
         ],
         links: [
           { label: "View Schedule & Timeline", href: "/timeline" },
@@ -206,8 +211,7 @@ function matchEventIntent(q: string): IntentMatch | null {
       reply: () => ({
         title: `Event Dates & 24-Hour Run-Sheet (${event.displayDate})`,
         paragraphs: [
-          `${event.name} is scheduled for ${event.displayDate} at ${event.college} (SCET), Surat, with kickoff at 11:00 AM IST on 29 January 2027 (24 continuous hours).`,
-          "Note: Both the website and promotional poster currently list 29–30 January 2027 (earlier materials referenced 28–29 January 2027 — final date confirmation rests with the organizers).",
+          `${event.name} is scheduled for ${event.displayDate} at ${event.college} (SCET), Surat. Selected teams must report by 10:00 AM on 29 January 2027 with their team ID card and laptop.`,
         ],
         bullets: RUN_SHEET,
         links: [{ label: "Open Timeline & Run-Sheet", href: "/timeline" }],
@@ -229,14 +233,13 @@ function matchEventIntent(q: string): IntentMatch | null {
       reply: () => ({
         title: "Team Size, Eligibility & Field Manual",
         paragraphs: [
-          `Teams must have ${event.team[0]} to ${event.team[1]} members. Cross-department and interdisciplinary squads (e.g. software + electronics + chemical/design) are strongly encouraged.`,
-          "Students enrolled in undergraduate (B.Tech), postgraduate (M.Tech, MCA, Integrated MCA), or diploma engineering programmes across recognized colleges and universities are eligible with valid institutional ID.",
+          `Teams must have ${event.team[0]} to ${event.team[1]} members (1 team per participant; cross-college, cross-branch, and interdisciplinary teams allowed). Team members cannot change after Round 1 unless approved in writing.`,
+          "Open to students of all engineering disciplines and MCA from recognized colleges and institutions with valid college ID cards carried during all rounds. Faculty, mentors, and organizing committee members cannot participate as team members.",
         ],
         bullets: [
-          "What to bring: Valid college ID cards, laptops, chargers, hardware components/sensors needed for your build, and personal essentials.",
-          "Provided on campus: Meals, power, workspace in SCET labs, and high-speed campus WiFi.",
-          "Originality: All code and prototypes built during the 24 hours must be original work created on site (open-source tools and public APIs allowed with attribution).",
-          "Hardware Safety: IoT, robotics, and embedded builds must follow SCET electrical and lab safety protocols.",
+          "What to bring: Report by 10:00 AM on 29 January with college ID cards, laptops, development boards, sensors, and components. Organizers provide power, Wi-Fi, workspace, and refreshments.",
+          "24-Hour Build & Git: Research/diagrams may be prepared earlier, but code, circuits, or prototypes must be built during the 24 hours in a Git repository started at the beginning of the event (external libraries/APIs/AI tools must be declared).",
+          "Premises & Safety: Teams must stay on premises with at least one member at the workspace at all times. Mains-voltage hardware must be isolated and pre-approved; low-voltage setups are preferred.",
         ],
         links: [{ label: "Read Field Manual & Rules", href: "/guidelines" }],
         followUps: [
@@ -371,12 +374,13 @@ function matchEventIntent(q: string): IntentMatch | null {
       reply: () => ({
         title: "Prizes, Sponsors, Results & Past Edition",
         paragraphs: [
-          `Prizes: ${event.prizesNotice}`,
+          "Prizes (awarded separately in each of the 3 themes): First prize ₹15,000, Second prize ₹10,000, Third prize ₹5,000. Participation certificates are given to all teams that complete the 24-hour event.",
           `Sponsors: ${event.sponsorsNotice}`,
-          `Results & Winners: Qualified teams will be published after Round 1 evaluations conclude, and final 2027 winners will be announced after the closing ceremony on 30 January 2027.`,
+          `Results & Winners: Round 1 shortlisted teams will be informed by email, Round 2 final teams will be announced on 18 January 2027, and final winners will be announced after the 24-hour event on 30 January 2027.`,
           `Past Edition (SCETATHON 1.0): Team Novex won First Place in Computer Engineering with the Swach App.`,
         ],
         links: [
+          { label: "Guidelines & Prizes", href: "/guidelines#prizes-and-certificates" },
           { label: "Event Partners", href: "/sponsors" },
           { label: "SCETATHON 1.0 Gallery", href: "/gallery" },
         ],
