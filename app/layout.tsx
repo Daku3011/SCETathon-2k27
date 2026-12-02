@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import Shell from "@/components/Shell";
 import { event } from "@/data/event";
 import "@/styles/globals.css";
@@ -90,6 +91,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body className="bg-ink text-paper font-body antialiased selection:bg-lime selection:text-[#171915]">
         <Shell>{children}</Shell>
+        <Analytics />
       </body>
     </html>
   );
