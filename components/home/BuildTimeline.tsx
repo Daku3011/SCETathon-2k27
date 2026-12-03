@@ -74,14 +74,14 @@ export function BuildTimeline() {
                 <span>Full 24-Hour Run-Sheet</span>
                 <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
               </Link>
-              <a
+              {/* <a
                 href={event.round1Template}
                 download={event.round1TemplateFilename}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#171915] text-lime font-mono text-[10px] font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
               >
                 <span>Round 1 PPT Template (.pptx)</span>
                 <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
-              </a>
+              </a> */}
             </div>
           </div>
         </div>
