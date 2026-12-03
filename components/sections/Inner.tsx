@@ -160,7 +160,7 @@ export function Guidelines() {
                       <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
                     </a>
                   )}
-                  <button
+                  {/* <button
                     type="button"
                     className="px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-paper border border-line-strong hover:border-lime hover:text-lime transition-colors cursor-pointer"
                     onClick={async () => {
@@ -181,7 +181,7 @@ export function Guidelines() {
                         <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
                       </span>
                     )}
-                  </button>
+                  </button> */}
                 </div>
               </section>
             );
