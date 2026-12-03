@@ -1,8 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { event } from "@/data/event";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { SponsorshipSections } from "@/components/sponsors/SponsorshipSections";
+import { ArrowUpRight } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "Sponsorship Opportunities · Partners & Patrons",
@@ -213,6 +215,62 @@ export default function SponsorsPage() {
               <div className="pt-3 border-t border-line flex items-center justify-between font-mono text-[10px] text-muted uppercase">
                 <span>{status}</span>
                 <span className="text-coral font-bold">2027</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Past Edition Sponsors (SCETATHON 1.0 · March 2026) */}
+      <section aria-labelledby="past-sponsors-heading" className="space-y-6 pt-4 border-t border-line">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span className="font-mono text-[10px] text-lilac font-bold uppercase tracking-widest block mb-1">
+              INAUGURAL EDITION PATRONS // {event.pastEdition.dates.toUpperCase()}
+            </span>
+            <h2
+              id="past-sponsors-heading"
+              className="font-display text-2xl sm:text-3xl text-paper uppercase tracking-tight"
+            >
+              Past Edition Sponsors (SCETATHON 1.0)
+            </h2>
+          </div>
+          <p className="text-xs font-mono text-muted max-w-md">
+            Industry partners who supported student innovators during SCETATHON 2026 at SCET, Surat.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {event.pastEdition.sponsors.map((sp) => (
+            <div
+              key={sp.name}
+              className="p-6 sm:p-8 bg-surface border border-line flex flex-col sm:flex-row items-center gap-6 justify-between"
+            >
+              <div className="w-40 h-24 bg-white p-3 flex items-center justify-center shrink-0 border border-line">
+                <Image
+                  src={sp.logo}
+                  alt={sp.name}
+                  width={160}
+                  height={80}
+                  className="max-h-full w-auto object-contain"
+                />
+              </div>
+              <div className="flex-1 text-center sm:text-left space-y-1.5">
+                <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider block">
+                  {sp.tier}
+                </span>
+                <h3 className="font-display text-xl text-paper uppercase tracking-tight">
+                  {sp.name}
+                </h3>
+                <a
+                  href={sp.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-coral underline underline-offset-4 hover:text-paper transition-colors pt-1"
+                >
+                  <span>Visit Partner Website</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+                </a>
               </div>
             </div>
           ))}

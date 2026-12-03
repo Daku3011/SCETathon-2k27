@@ -19,7 +19,7 @@ export default function GalleryPage() {
             FIRST EDITION <span className="text-lime">ARCHIVES.</span>
           </>
         }
-        subtitle="Snapshots from SCETATHON 1.0 (March 2026) at SCET, Surat (constituent institute of Sarvajanik University). Additional event photography is currently staged with dummy placeholders ready for final uploads."
+        subtitle="Verified winner photography and highlights from the inaugural SCETATHON 1.0 (6–7 March 2026) at SCET, Surat (constituent institute of Sarvajanik University)."
       />
       <Gallery />
     </div>

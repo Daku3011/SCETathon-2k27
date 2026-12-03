@@ -240,14 +240,24 @@ export const event = {
     {
       title: "The 24-Hour Event (29–30 January 2027)",
       items: [
-        "Teams must report at the venue by 10:00 AM with their ID cards. Teams that do not report by the time announced may lose their place.",
-        "The solution must be built during the 24 hours. Research, designs, diagrams, and ideas prepared earlier are allowed, but code, circuits, or prototypes built before the event are not.",
+        "Teams must enter via Gate-4 and report at the registration desk by 10:00 AM with valid college ID cards for check-in and lab assignment. Teams that do not report by the announced time may lose their place.",
+        "The solution must be built during the 24 hours. Research, designs, diagrams, and ideas prepared earlier are allowed, but code, circuits, or prototypes built before the event are not. Organizers may conduct code validation to verify work was developed within the 24-hour window.",
         "Open-source libraries, public datasets, APIs and AI tools may be used. Every external resource must be declared during the final demo.",
         "Teams should keep their code in a Git repository started at the beginning of the event so that commit history shows work done during the hackathon.",
-        "Teams bring their own laptops, development boards, sensors, and components. The organizers provide power, Wi-Fi, a workspace, and refreshments. Requests for special equipment must be made in advance.",
+        "Teams are strongly encouraged to bring their own laptops (campus lab computers are available if needed) along with specialized sensors, components, adapters, and cables. The organizers provide power, Wi-Fi, workspace, mechanical tools, standard electrical kits (breadboards, microcontrollers, DSOs), and refreshments. Requests for special equipment must be made in advance.",
         "Hardware projects must follow lab safety rules. Mains-voltage setups must be isolated and approved by the organizers before use. Low-voltage setups are preferred.",
+        "Faculty and industry mentors are available during the sprint for guidance; cross-team collaboration during the competition is not permitted.",
         "Teams must stay on the premises during the event, and each team must have at least one member present at its workspace at all times.",
         "A mid-point check and a final demo will take place. Each team will demonstrate a working version of its solution. Submit the final code, report or demo link before the cut-off time announced at the event.",
+      ],
+    },
+    {
+      title: "Final Deliverables",
+      intro: "Every finalist team completing the 24-hour sprint should prepare:",
+      items: [
+        "Working Prototype (MVP): Functional hardware, software, or integrated system demonstrating the core user and technical workflow.",
+        "Final Pitch Deck (5–7 slides): Covering problem statement & context, proposed solution & technical approach, live demo / user flow, target users & practical impact, feasibility, and future scope.",
+        "Source Code & Project Files: Git repository started at kickoff (or project archive) with clear folder structure and a README containing setup instructions.",
       ],
     },
     {
@@ -275,9 +285,10 @@ export const event = {
       ],
     },
     {
-      title: "Originality",
+      title: "Originality & Intellectual Property",
       items: [
         "Ideas and solutions must be original and the team’s own work. Copied or plagiarized ideas will be disqualified.",
+        "Participants retain full ownership of intellectual property rights to their projects.",
       ],
     },
     {
@@ -298,6 +309,8 @@ export const event = {
       title: "General",
       items: [
         "All communication will be by email and on the official website and portal. Teams should check them regularly.",
+        "There is no TA/DA provided for participants attending the offline hackathon.",
+        "Participants consent to event photographs, videos, and project highlights being used for official SCETATHON documentation and promotional archives.",
         "The organizers may change the schedule, rules, or format if needed and will inform teams in time.",
         "The decision of the organizing committee and the jury is final and binding.",
       ],
@@ -378,82 +391,176 @@ export const event = {
     ],
   ] as [string, string, string][],
   /**
-   * SCETATHON 1.0 (First Edition) Archives Gallery
-   * To replace a dummy photo with a real SCETATHON 1.0 photo:
-   * 1. Drop your image inside `public/archive/` (e.g., overwrite `edition1-opening.jpg`)
-   * 2. Set `isDummy: false` and update the title/caption as needed.
+   * SCETATHON 1.0 (Inaugural Edition · 6–7 March 2026) Verified Archives & Patrons
    */
+  pastEdition: {
+    title: "SCETATHON 1.0 (2026)",
+    dates: "6–7 March 2026",
+    stats: [
+      { label: "Duration", value: "24 Hours" },
+      { label: "Problem Statements", value: "8 Briefs" },
+      { label: "Engineering Tracks", value: "3 Branches" },
+      { label: "Podium Teams", value: "7 Winners" },
+    ],
+    sponsors: [
+      {
+        name: "AM/NS India",
+        tier: "Platinum / Co-Sponsor (2026)",
+        logo: "/sponsors/amns.png",
+        website: "https://www.amns.in/",
+      },
+      {
+        name: "Luthra Group",
+        tier: "Title / Support Sponsor (2026)",
+        logo: "/sponsors/luthra.jpeg",
+        website: "https://www.luthraindia.com/",
+      },
+    ],
+  },
   archiveSnaps: [
     {
       id: "novex-winners",
       src: "/archive/novex.jpeg",
-      alt: "Team Novex receiving First Place at SCETATHON 1.0",
-      title: "Team Novex · First Place",
+      alt: "Team Novex — 1st Place Computer Engineering at SCETATHON 2026",
+      title: "Team Novex · 1st Place",
+      teamId: "SCET2026-121",
+      projectTitle: "Swach App",
+      problemStatement: "Swachh Campus 360",
+      members: [
+        "Patil Aditya Bhagwan",
+        "Shruti Gajjar",
+        "Fenil Shilodere",
+        "Utssavi Hiren Manjawala",
+      ],
       caption:
-        "Computer Engineering champions for Swach App at the inaugural SCETATHON 1.0 (March 2026).",
-      category: "Winners & Podium",
+        "1st Place in Computer Engineering for Swach App (Swachh Campus 360) at SCETATHON 1.0.",
+      category: "Computer Engineering",
       edition: "SCETATHON 1.0 · MARCH 2026",
       isDummy: false,
       objectPosition: "center",
     },
     {
-      id: "edition1-opening",
-      src: "/archive/edition1-opening.jpg",
-      alt: "SCETATHON 1.0 opening ceremony and team check-in placeholder",
-      title: "Opening Ceremony & Check-In",
+      id: "nullpointers-winners",
+      src: "/archive/nullpointers.jpeg",
+      alt: "Team Null Pointers — 2nd Place Computer Engineering at SCETATHON 2026",
+      title: "Team Null Pointers · 2nd Place",
+      teamId: "SCET2026-096",
+      projectTitle: "ParkMatrix",
+      problemStatement: "Smart Campus Parking System",
+      members: [
+        "Thevar Prem Vijayasamy",
+        "Shlok Praveen Shorewala",
+        "Patel Prince Gulabbhai",
+        "Kapadia Vedant Devangkumar",
+      ],
       caption:
-        "Squad registration, ID verification, and kickoff briefing on the SCET campus.",
-      category: "Build Hall",
+        "2nd Place in Computer Engineering for ParkMatrix (Smart Campus Parking System) at SCETATHON 1.0.",
+      category: "Computer Engineering",
       edition: "SCETATHON 1.0 · MARCH 2026",
-      isDummy: true,
+      isDummy: false,
       objectPosition: "center",
     },
     {
-      id: "edition1-build-hall",
-      src: "/archive/edition1-build-hall.jpg",
-      alt: "SCETATHON 1.0 24-hour build hall placeholder",
-      title: "24-Hour Build Hall",
+      id: "evolv-winners",
+      src: "/archive/evolv.jpeg",
+      alt: "Team Evolv — 3rd Place Computer Engineering at SCETATHON 2026",
+      title: "Team Evolv · 3rd Place",
+      teamId: "SCET2026-018",
+      projectTitle: "CampusVerse",
+      problemStatement: "Virtual Campus Explorer",
+      members: [
+        "Bhavya Ladumor",
+        "Smit Vyas",
+        "Dhwanil Doshi",
+        "Khushi Patel",
+        "Siya Bhalala",
+      ],
       caption:
-        "Student engineering squads collaborating overnight across campus computing and hardware labs.",
-      category: "Build Hall",
+        "3rd Place in Computer Engineering for CampusVerse (Virtual Campus Explorer) at SCETATHON 1.0.",
+      category: "Computer Engineering",
       edition: "SCETATHON 1.0 · MARCH 2026",
-      isDummy: true,
+      isDummy: false,
       objectPosition: "center",
     },
     {
-      id: "edition1-mentorship",
-      src: "/archive/edition1-mentorship.jpg",
-      alt: "SCETATHON 1.0 faculty and industry mentorship checkpoint placeholder",
-      title: "Faculty & Industry Mentorship",
+      id: "techtitans-winners",
+      src: "/archive/techtitans.jpeg",
+      alt: "Tech Titans — 3rd Place Computer Engineering at SCETATHON 2026",
+      title: "Tech Titans · 3rd Place",
+      teamId: "SCET2026-062",
+      projectTitle: "SmartAttend",
+      problemStatement: "Smart Attendance Tracking System",
+      members: [
+        "Poojan Jariwala",
+        "Kailash Sirvi",
+        "Rudra Mistry",
+        "Mayank Sonawane",
+      ],
       caption:
-        "Mid-sprint technical reviews helping squads refine system architecture and feasibility.",
-      category: "Mentorship",
+        "3rd Place in Computer Engineering for SmartAttend (Smart Attendance Tracking System) at SCETATHON 1.0.",
+      category: "Computer Engineering",
       edition: "SCETATHON 1.0 · MARCH 2026",
-      isDummy: true,
+      isDummy: false,
       objectPosition: "center",
     },
     {
-      id: "edition1-prototypes",
-      src: "/archive/edition1-prototypes.jpg",
-      alt: "SCETATHON 1.0 hardware and software prototype demos placeholder",
-      title: "Prototype Integration & Testing",
+      id: "powerrangers-winners",
+      src: "/archive/powerrangers.jpeg",
+      alt: "Power Rangers — 1st Place Electrical Engineering at SCETATHON 2026",
+      title: "Power Rangers · 1st Place",
+      teamId: "SCET2026-017",
+      projectTitle: "AutoLumia",
+      problemStatement: "Automatic Classroom Power Management",
+      members: [
+        "Yash Amit Jinwala",
+        "Bhavya Tharakan",
+        "Vansh Patel",
+        "Kalyaan Snehal Kapadia",
+        "Vishwa Patel",
+      ],
       caption:
-        "Teams validating working hardware rigs and software deployments ahead of the 24-hour freeze.",
-      category: "Demos & Jury",
+        "1st Place in Electrical Engineering for AutoLumia (Automatic Classroom Power Management) at SCETATHON 1.0.",
+      category: "Electrical Engineering",
       edition: "SCETATHON 1.0 · MARCH 2026",
-      isDummy: true,
+      isDummy: false,
       objectPosition: "center",
     },
     {
-      id: "edition1-awards",
-      src: "/archive/edition1-awards.jpg",
-      alt: "SCETATHON 1.0 jury evaluation and podium awards placeholder",
-      title: "Jury Demos & Podium Ceremony",
+      id: "pentavolt-winners",
+      src: "/archive/pentavolt.jpeg",
+      alt: "PentaVolt — 2nd Place Electrical Engineering at SCETATHON 2026",
+      title: "PentaVolt · 2nd Place",
+      teamId: "SCET2026-113",
+      projectTitle: "GreenGrid Home",
+      problemStatement: "Sustainable Resource Management",
+      members: [
+        "Harshita Mundhra",
+        "Pranjal Rathod",
+        "Zeel Vandra",
+        "Dharmi Hirani",
+        "Hasti Kevadiya",
+      ],
       caption:
-        "Final project presentations and felicitation of winning teams at SCET, Surat.",
-      category: "Winners & Podium",
+        "2nd Place in Electrical Engineering for GreenGrid Home (Sustainable Resource Management) at SCETATHON 1.0.",
+      category: "Electrical Engineering",
       edition: "SCETATHON 1.0 · MARCH 2026",
-      isDummy: true,
+      isDummy: false,
+      objectPosition: "center",
+    },
+    {
+      id: "apexactuators-winners",
+      src: "/archive/apexactuators.jpeg",
+      alt: "Apex Actuators — 1st Place Mechanical Engineering at SCETATHON 2026",
+      title: "Apex Actuators · 1st Place",
+      teamId: "SCET2026-003",
+      projectTitle: "ROTARY HIVE A.S.R.S",
+      problemStatement: "Automated Multi-Level Vertical Two-Wheeler Parking System",
+      members: ["Archan Sharma", "Md. Amaan Surati", "Devam Parekh"],
+      caption:
+        "1st Place in Mechanical Engineering for ROTARY HIVE A.S.R.S (Vertical Two-Wheeler Parking System) at SCETATHON 1.0.",
+      category: "Mechanical Engineering",
+      edition: "SCETATHON 1.0 · MARCH 2026",
+      isDummy: false,
       objectPosition: "center",
     },
   ] as {
@@ -461,8 +568,12 @@ export const event = {
     src: string;
     alt: string;
     title: string;
+    teamId: string;
+    projectTitle: string;
+    problemStatement: string;
+    members: string[];
     caption: string;
-    category: "Build Hall" | "Mentorship" | "Demos & Jury" | "Winners & Podium";
+    category: "Computer Engineering" | "Electrical Engineering" | "Mechanical Engineering";
     edition: string;
     isDummy: boolean;
     objectPosition?: "center" | "top" | "bottom";

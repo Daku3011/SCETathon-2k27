@@ -141,10 +141,10 @@ const stages: StageItem[] = [
 const runSheet = [
   {
     phase: "PHASE 01",
-    time: "29 JAN · REPORT BY 10:00 AM",
-    title: "Squad Reporting, Check-in & Hardware Setup",
+    time: "29 JAN · 10:00 AM – 11:00 AM",
+    title: "Gate-4 Entry, Registration & Lab Assignment",
     description:
-      "Report by 10:00 AM on 29 January with your team ID card and laptop. Team badges issued, workspace allocation in SCET labs, power/network verification.",
+      "Enter via Gate-4 and report by 10:00 AM on 29 January with your valid college ID card and laptop. Registration desk check-in, team badges issued, lab/workspace allocation, and power/network verification.",
     status: "CONFIRMED",
     statusColor: "text-lime border-lime",
   },
@@ -322,6 +322,71 @@ export default function TimelinePage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Section 3: On-Campus Logistics, Lab Provisions & Deliverables */}
+      <section aria-labelledby="logistics-heading" className="border border-line bg-surface p-6 sm:p-10">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 mb-8 border-b border-line">
+          <div>
+            <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider block mb-1">
+              FINALIST PREPARATION &amp; CAMPUS GUIDE
+            </span>
+            <h2 id="logistics-heading" className="font-display text-2xl sm:text-3xl text-paper uppercase">
+              ON-CAMPUS LOGISTICS &amp; PROVISIONS
+            </h2>
+          </div>
+          <Link
+            href="/guidelines"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-lime underline underline-offset-4 hover:text-paper transition-colors"
+          >
+            <span>Full Field Manual</span>
+            <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="p-6 bg-ink/40 border border-line space-y-3">
+            <span className="font-mono text-[10px] text-coral font-bold uppercase tracking-widest block">
+              01 // VENUE &amp; ENTRY
+            </span>
+            <h3 className="font-display text-lg text-paper uppercase tracking-tight">
+              Gate-4 &amp; ID Verification
+            </h3>
+            <ul className="space-y-2 text-xs sm:text-sm text-muted leading-relaxed">
+              <li>• Entry Point: <strong className="text-paper">Gate-4 only</strong> for all participating squads.</li>
+              <li>• Mandatory: Carry valid <strong className="text-paper">College ID cards</strong> during all rounds.</li>
+              <li>• Note: No TA/DA is provided for attending the offline event.</li>
+            </ul>
+          </div>
+
+          <div className="p-6 bg-ink/40 border border-line space-y-3">
+            <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-widest block">
+              02 // LABS &amp; HARDWARE
+            </span>
+            <h3 className="font-display text-lg text-paper uppercase tracking-tight">
+              Equipment &amp; Provisions
+            </h3>
+            <ul className="space-y-2 text-xs sm:text-sm text-muted leading-relaxed">
+              <li>• <strong className="text-paper">Laptops:</strong> Strongly recommended (campus lab computers available if needed).</li>
+              <li>• <strong className="text-paper">Provided:</strong> Campus Wi-Fi, power, refreshments, mechanical tools, and standard electrical kits (breadboards, microcontrollers, DSOs).</li>
+              <li>• <strong className="text-paper">Bring yourself:</strong> Specialized sensors, boards, components, adapters, and cables.</li>
+            </ul>
+          </div>
+
+          <div className="p-6 bg-ink/40 border border-line space-y-3">
+            <span className="font-mono text-[10px] text-lilac font-bold uppercase tracking-widest block">
+              03 // FINALE DELIVERABLES
+            </span>
+            <h3 className="font-display text-lg text-paper uppercase tracking-tight">
+              What Squads Submit
+            </h3>
+            <ul className="space-y-2 text-xs sm:text-sm text-muted leading-relaxed">
+              <li>• <strong className="text-paper">Working Prototype (MVP):</strong> Functional hardware/software demo built during the 24 hours.</li>
+              <li>• <strong className="text-paper">Pitch Deck (5–7 slides):</strong> Problem, solution, demo flow, impact, feasibility &amp; scope.</li>
+              <li>• <strong className="text-paper">Source Code:</strong> Git repository started at kickoff with clear structure &amp; README.</li>
+            </ul>
+          </div>
         </div>
       </section>
     </div>

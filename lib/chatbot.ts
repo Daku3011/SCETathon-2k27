@@ -383,7 +383,7 @@ function matchEventIntent(q: string): IntentMatch | null {
           "Prizes (awarded separately in each of the 3 themes): First prize ₹15,000, Second prize ₹10,000, Third prize ₹5,000. Participation certificates are given to all teams that complete the 24-hour event.",
           `Sponsors: ${event.sponsorsNotice}`,
           `Results & Winners: Round 1 shortlisted teams will be informed by email, Round 2 final teams will be announced on 18 January 2027, and final winners will be announced after the 24-hour event on 30 January 2027.`,
-          `Past Edition (SCETATHON 1.0): Team Novex won First Place in Computer Engineering with the Swach App.`,
+          `Past Edition (SCETATHON 1.0 · 6–7 March 2026): Backed by AM/NS India and Luthra Group, with 7 winning squads across Computer Engineering (Team Novex, Team Null Pointers, Team Evolv, Tech Titans), Electrical Engineering (Power Rangers, PentaVolt), and Mechanical Engineering (Apex Actuators).`,
         ],
         links: [
           { label: "Guidelines & Prizes", href: "/guidelines#prizes-and-certificates" },
