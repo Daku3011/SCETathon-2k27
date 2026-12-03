@@ -1,8 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
+import { event } from "@/data/event";
+import { ArrowUpRight } from "@/components/ui/Icons";
 
-const faqData = [
+interface FaqEntry {
+  q: string;
+  a: string;
+  action?: {
+    label: string;
+    href: string;
+    download: string;
+  };
+}
+
+const faqData: FaqEntry[] = [
   {
     q: "When is SCETATHON 2.0?",
     a: "SCETATHON 2.0, our 24-hour hackathon, will be held on 29–30 January 2027 at SCET, Surat. Selected teams must report by 10:00 AM on 29 January with their team ID card and laptop.",
@@ -26,6 +38,11 @@ const faqData = [
   {
     q: "How does Round 1 submission work?",
     a: "Prepare your idea using the official template, record a video of up to 5 minutes covering every point, upload it to YouTube or Google Drive (Unlisted / Anyone with the link can view) and place the link on Slide 8. Delete the “Important Instructions” slide, save as a PDF, and upload only the PDF on the portal by 11:59 PM on 1 January 2027. Shortlisted teams will be informed by email.",
+    action: {
+      label: "Download Official PPT Template (.pptx)",
+      href: event.round1Template,
+      download: event.round1TemplateFilename,
+    },
   },
   {
     q: "What is the round-wise selection process & prizes?",
@@ -33,7 +50,7 @@ const faqData = [
   },
   {
     q: "Who is organizing the event?",
-    a: "Sarvajanik College of Engineering & Technology (SCET), Surat. The current event materials identify collaboration between all the Departments of Engineering.",
+    a: "Sarvajanik College of Engineering & Technology (SCET), Surat (constituent institute of Sarvajanik University). The current event materials identify collaboration between all the Departments of Engineering.",
   },
 ];
 
@@ -88,9 +105,21 @@ export function FAQs() {
                   </span>
                 </button>
                 {isOpen && (
-                  <p className="text-base text-muted max-w-[590px] mt-3.5 mb-1 leading-relaxed animate-fade-in">
-                    {item.a}
-                  </p>
+                  <div className="mt-3.5 mb-1 space-y-3 animate-fade-in">
+                    <p className="text-base text-muted max-w-[590px] leading-relaxed">
+                      {item.a}
+                    </p>
+                    {item.action && (
+                      <a
+                        href={item.action.href}
+                        download={item.action.download}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-lime text-[#171915] font-mono text-[11px] font-bold uppercase tracking-wider hover:brightness-105 transition-[filter]"
+                      >
+                        <span>{item.action.label}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
             );

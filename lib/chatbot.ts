@@ -6,6 +6,7 @@ import { matchesSearch } from "@/lib/search";
 export interface ChatLink {
   label: string;
   href: string;
+  download?: string;
 }
 
 export interface ChatReply {
@@ -191,6 +192,11 @@ function matchEventIntent(q: string): IntentMatch | null {
           `Grand Finale (${event.displayDate} at SCET): Report by 10:00 AM on 29 January with team ID cards and laptops. Build during the 24 hours using a fresh Git repository; mid-point check and final demo before the jury.`,
         ],
         links: [
+          {
+            label: "Download Official PPT Template (.pptx)",
+            href: event.round1Template,
+            download: event.round1TemplateFilename,
+          },
           { label: "View Schedule & Timeline", href: "/timeline" },
           { label: "Judging Process", href: "/evaluation" },
         ],
@@ -381,8 +387,8 @@ function matchEventIntent(q: string): IntentMatch | null {
         ],
         links: [
           { label: "Guidelines & Prizes", href: "/guidelines#prizes-and-certificates" },
-          { label: "Event Partners", href: "/sponsors" },
-          { label: "SCETATHON 1.0 Gallery", href: "/gallery" },
+          { label: "Sponsorship & Partners", href: "/sponsors" },
+          { label: "SCETATHON 1.0 Archives", href: "/gallery" },
         ],
         followUps: [
           "Judging criteria & weights",

@@ -43,7 +43,7 @@ export function SiteFooter() {
             <p className="font-mono text-[10px] leading-relaxed text-muted uppercase">
               {event.college}
               <br />
-              {event.university}
+              Constituent Institute of {event.university}
               <br />
               Surat, Gujarat, India
             </p>
@@ -96,10 +96,26 @@ export function SiteFooter() {
               </Link>
               <Link
                 href="/gallery"
-                onClick={(e) => handleLinkClick("/gallery", "Gallery", e)}
+                onClick={(e) => handleLinkClick("/gallery", "Archives", e)}
                 className="inline-flex items-center gap-1 hover:text-lime transition-colors"
               >
-                <span>Archive</span>
+                <span>Archives</span>
+                <ArrowUpRight className="w-2.5 h-2.5" strokeWidth={2.4} />
+              </Link>
+              <Link
+                href="/sponsors"
+                onClick={(e) => handleLinkClick("/sponsors", "Sponsors", e)}
+                className="inline-flex items-center gap-1 hover:text-lime transition-colors"
+              >
+                <span>Sponsors</span>
+                <ArrowUpRight className="w-2.5 h-2.5" strokeWidth={2.4} />
+              </Link>
+              <Link
+                href="/about#contact"
+                onClick={(e) => handleLinkClick("/about#contact", "Contact", e)}
+                className="inline-flex items-center gap-1 hover:text-lime transition-colors"
+              >
+                <span>Contact</span>
                 <ArrowUpRight className="w-2.5 h-2.5" strokeWidth={2.4} />
               </Link>
             </div>
@@ -127,7 +143,7 @@ export function SiteFooter() {
 
         {/* Bottom row: Legal & back to top */}
         <div className="pt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-muted font-mono text-[10px] uppercase tracking-wide">
-          <p>© 2027 SCETATHON 2.0 · Organized at SCET, Surat.</p>
+          <p>© 2027 SCETATHON 2.0 · Organised by SCET, Surat (constituent institute of Sarvajanik University).</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="underline underline-offset-4 hover:text-paper">
               Privacy Notice

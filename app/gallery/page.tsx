@@ -4,22 +4,22 @@ import { Gallery } from "@/components/sections/Inner";
 import { PageHeader } from "@/components/shell/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Historical Archive · Gallery",
+  title: "Archives · SCETATHON 1.0",
   description:
-    "Verified photographic record and highlights from the inaugural SCETATHON held at Sarvajanik College of Engineering & Technology, Surat.",
+    "Photographic archive and highlights from the inaugural SCETATHON 1.0 held at SCET, Surat (constituent institute of Sarvajanik University).",
 };
 
 export default function GalleryPage() {
   return (
     <div className="w-[min(100%-34px,1400px)] md:w-[min(100%-80px,1400px)] mx-auto py-12 md:py-20">
       <PageHeader
-        tag="06 / The Archive"
+        tag="06 / Archives"
         title={
           <>
-            THE HISTORICAL <span className="text-lime">ARCHIVE.</span>
+            FIRST EDITION <span className="text-lime">ARCHIVES.</span>
           </>
         }
-        subtitle="Verified photography from SCETATHON 1.0 (March 2026). Retained as an authentic historical record of student innovation at SCET, Surat."
+        subtitle="Snapshots from SCETATHON 1.0 (March 2026) at SCET, Surat (constituent institute of Sarvajanik University). Additional event photography is currently staged with dummy placeholders ready for final uploads."
       />
       <Gallery />
     </div>

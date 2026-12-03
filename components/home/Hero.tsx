@@ -78,10 +78,16 @@ export function Hero() {
       <div className="w-[min(100%-34px,1400px)] md:w-[min(100%-80px,1400px)] mx-auto relative min-h-[min(790px,calc(100svh-106px))] grid grid-cols-1 lg:grid-cols-[55%_45%] items-center pt-10 md:pt-14 pb-20 md:pb-24">
         {/* Left: Huge Editorial Headline with Writing & Hover Effects */}
         <div className="relative z-10 pt-2 md:pt-10">
-          {/* Live Date & Location Kicker */}
-          <div className="text-lime flex items-center gap-4 font-mono text-[11px] leading-relaxed uppercase tracking-[0.14em] font-bold mb-5 md:mb-6">
-            <span className="w-8 h-[1px] bg-current inline-block" aria-hidden="true" />
-            <span>29–30 January 2027 / SCET, Surat</span>
+          {/* Live Date & Location Kicker + Free Registration Highlight */}
+          <div className="flex flex-wrap items-center gap-3 mb-5 md:mb-6">
+            <div className="text-lime flex items-center gap-4 font-mono text-[11px] leading-relaxed uppercase tracking-[0.14em] font-bold">
+              <span className="w-8 h-[1px] bg-current inline-block" aria-hidden="true" />
+              <span>29–30 January 2027 / SCET, Surat</span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-coral text-[#171915] font-mono text-[10px] font-bold uppercase tracking-wider">
+              <span className="w-1.5 h-1.5 bg-[#171915] rotate-45 inline-block" aria-hidden="true" />
+              <span>Registration is Free</span>
+            </span>
           </div>
 
           {/* Interactive Live Typewriter Signal Ticker */}
@@ -149,15 +155,25 @@ export function Hero() {
             An unapologetically hands-on 24-hour hackathon. Where code meets chemistry, ambitious ideas become real prototypes, and the next generation gets to build.
           </p>
 
-          <div className="flex items-center gap-6 flex-wrap">
-            <RegistrationStatus label="REGISTRATION UPDATES" variant="primary" />
-            <a
-              href="#about"
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider underline underline-offset-4 hover:text-lime transition-colors group/herolink"
-            >
-              <span>DISCOVER THE EVENT</span>
-              <ArrowDown className="w-3.5 h-3.5 transition-transform group-hover/herolink:translate-y-0.5" strokeWidth={2.4} />
-            </a>
+          <div className="space-y-3">
+            <div className="flex items-center gap-6 flex-wrap">
+              <RegistrationStatus label="REGISTER FREE ON UNSTOP" variant="primary" />
+              <a
+                href="#about"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider underline underline-offset-4 hover:text-lime transition-colors group/herolink"
+              >
+                <span>DISCOVER THE EVENT</span>
+                <ArrowDown className="w-3.5 h-3.5 transition-transform group-hover/herolink:translate-y-0.5" strokeWidth={2.4} />
+              </a>
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-paper/85 flex flex-wrap items-center gap-2">
+              <span className="inline-block px-2 py-0.5 bg-lime text-[#171915] font-bold">
+                REGISTRATION IS FREE
+              </span>
+              <span className="text-muted">
+                · Finalist fee of ₹750/team applies only after Round 2
+              </span>
+            </p>
           </div>
         </div>
 

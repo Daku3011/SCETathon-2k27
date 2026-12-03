@@ -30,10 +30,10 @@ export function ClosingCampaign() {
           CURIOUS.
           <br />
           <span
-            className="text-[#171915] inline-block"
+            className="text-[#171915] inline-block text-stroke-2 "
             style={{
               WebkitTextStroke: "2px #171915",
-              textShadow: "5px 6px 0px #171915",
+              textShadow: "5px 7px #b3ff00",
             }}
           >
             LEAVE
@@ -42,13 +42,16 @@ export function ClosingCampaign() {
           CHANGED.
         </h2>
 
-        {/* CTA Button */}
-        <div className="mb-14">
+        {/* CTA Button + Free Registration Highlight */}
+        <div className="mb-14 flex flex-wrap items-center gap-4">
           <RegistrationStatus
-            label="CHECK REGISTRATION"
+            label="REGISTER NOW — FREE ENTRY"
             variant="primary"
             className="!bg-ink !text-paper hover:!bg-[#2E3029]"
           />
+          <div className="px-4 py-3.5 border-2 border-[#171915] bg-[#171915]/10 font-mono text-[11px] font-bold uppercase tracking-wider text-[#171915]">
+            ★ REGISTRATION IS FREE · ₹750/TEAM ONLY FOR FINALISTS
+          </div>
         </div>
       </div>
 

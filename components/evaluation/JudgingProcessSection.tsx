@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { event } from "@/data/event";
+import { ArrowUpRight } from "@/components/ui/Icons";
 
 /**
  * Editorial Judging Process Section.
@@ -95,6 +96,16 @@ export function JudgingProcessSection() {
               <p className="text-xs sm:text-sm text-paper/80 max-w-2xl leading-relaxed">
                 Prepare your idea using the official template, record a video of up to 5 minutes covering every point, place the accessible YouTube/Google Drive link on Slide 8, delete the “Important Instructions” slide, save as PDF, and upload only the PDF on the portal by 11:59 PM on 1 January 2027. Ideas are judged on problem understanding, innovation, technical soundness, 24-hour feasibility, expected impact/theme fit, and team mix of skills.
               </p>
+              <div className="pt-2">
+                <a
+                  href={event.round1Template}
+                  download={event.round1TemplateFilename}
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-lime underline underline-offset-4 hover:text-paper transition-colors"
+                >
+                  <span>Download Official PPT Template (.pptx)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+                </a>
+              </div>
             </div>
             <span className="font-mono text-[10px] text-lime border border-lime/40 uppercase tracking-wider px-2 py-1 shrink-0 self-start sm:self-auto bg-lime/5">
               Confirmed

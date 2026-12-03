@@ -14,13 +14,13 @@ const navItems = [
   { label: "Challenges", href: "/problems" },
   { label: "Timeline", href: "/timeline" },
   { label: "Guidelines", href: "/guidelines" },
+  { label: "Sponsors", href: "/sponsors" },
+  { label: "Archives", href: "/gallery" },
   { label: "FAQ", href: "/#faq" },
 ];
 
 const secondaryNav = [
   { label: "Evaluation", href: "/evaluation" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Sponsors", href: "/sponsors" },
   { label: "Contact", href: "/about#contact" },
 ];
 
@@ -70,11 +70,13 @@ export function SiteHeader() {
 
           {/* Desktop Nav */}
           <nav
-            className="hidden lg:flex items-center gap-7"
+            className="hidden lg:flex items-center gap-5 xl:gap-7"
             aria-label="Primary navigation"
           >
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                pathname === item.href ||
+                (item.href === "/gallery" && pathname === "/archives");
               return (
                 <Link
                   key={item.label}
@@ -125,7 +127,9 @@ export function SiteHeader() {
                 Main Sections
               </span>
               {navItems.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive =
+                  pathname === item.href ||
+                  (item.href === "/gallery" && pathname === "/archives");
                 return (
                   <Link
                     key={item.label}

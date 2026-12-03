@@ -19,6 +19,8 @@ export const event = {
   registrationClose: "2026-12-26",
   registrationCloseFormatted: "26 December 2026",
   templateReleaseDate: "1 December 2026",
+  round1Template: "/SCETATHON%202.0%20Idea%20submission%20Template.pptx",
+  round1TemplateFilename: "SCETATHON 2.0 Idea submission Template.pptx",
   round1Format: "PDF exported from the official template containing an up-to-5-minute video link",
   round1Window: "Upload PDF on portal by 11:59 PM on 1 January 2027",
   round1Deadline: "2027-01-01",
@@ -375,6 +377,96 @@ export const event = {
       "SCETATHON 1.0 Winner · Computer Engineering · Swach App",
     ],
   ] as [string, string, string][],
+  /**
+   * SCETATHON 1.0 (First Edition) Archives Gallery
+   * To replace a dummy photo with a real SCETATHON 1.0 photo:
+   * 1. Drop your image inside `public/archive/` (e.g., overwrite `edition1-opening.jpg`)
+   * 2. Set `isDummy: false` and update the title/caption as needed.
+   */
+  archiveSnaps: [
+    {
+      id: "novex-winners",
+      src: "/archive/novex.jpeg",
+      alt: "Team Novex receiving First Place at SCETATHON 1.0",
+      title: "Team Novex · First Place",
+      caption:
+        "Computer Engineering champions for Swach App at the inaugural SCETATHON 1.0 (March 2026).",
+      category: "Winners & Podium",
+      edition: "SCETATHON 1.0 · MARCH 2026",
+      isDummy: false,
+      objectPosition: "center",
+    },
+    {
+      id: "edition1-opening",
+      src: "/archive/edition1-opening.jpg",
+      alt: "SCETATHON 1.0 opening ceremony and team check-in placeholder",
+      title: "Opening Ceremony & Check-In",
+      caption:
+        "Squad registration, ID verification, and kickoff briefing on the SCET campus.",
+      category: "Build Hall",
+      edition: "SCETATHON 1.0 · MARCH 2026",
+      isDummy: true,
+      objectPosition: "center",
+    },
+    {
+      id: "edition1-build-hall",
+      src: "/archive/edition1-build-hall.jpg",
+      alt: "SCETATHON 1.0 24-hour build hall placeholder",
+      title: "24-Hour Build Hall",
+      caption:
+        "Student engineering squads collaborating overnight across campus computing and hardware labs.",
+      category: "Build Hall",
+      edition: "SCETATHON 1.0 · MARCH 2026",
+      isDummy: true,
+      objectPosition: "center",
+    },
+    {
+      id: "edition1-mentorship",
+      src: "/archive/edition1-mentorship.jpg",
+      alt: "SCETATHON 1.0 faculty and industry mentorship checkpoint placeholder",
+      title: "Faculty & Industry Mentorship",
+      caption:
+        "Mid-sprint technical reviews helping squads refine system architecture and feasibility.",
+      category: "Mentorship",
+      edition: "SCETATHON 1.0 · MARCH 2026",
+      isDummy: true,
+      objectPosition: "center",
+    },
+    {
+      id: "edition1-prototypes",
+      src: "/archive/edition1-prototypes.jpg",
+      alt: "SCETATHON 1.0 hardware and software prototype demos placeholder",
+      title: "Prototype Integration & Testing",
+      caption:
+        "Teams validating working hardware rigs and software deployments ahead of the 24-hour freeze.",
+      category: "Demos & Jury",
+      edition: "SCETATHON 1.0 · MARCH 2026",
+      isDummy: true,
+      objectPosition: "center",
+    },
+    {
+      id: "edition1-awards",
+      src: "/archive/edition1-awards.jpg",
+      alt: "SCETATHON 1.0 jury evaluation and podium awards placeholder",
+      title: "Jury Demos & Podium Ceremony",
+      caption:
+        "Final project presentations and felicitation of winning teams at SCET, Surat.",
+      category: "Winners & Podium",
+      edition: "SCETATHON 1.0 · MARCH 2026",
+      isDummy: true,
+      objectPosition: "center",
+    },
+  ] as {
+    id: string;
+    src: string;
+    alt: string;
+    title: string;
+    caption: string;
+    category: "Build Hall" | "Mentorship" | "Demos & Jury" | "Winners & Podium";
+    edition: string;
+    isDummy: boolean;
+    objectPosition?: "center" | "top" | "bottom";
+  }[],
   map: "https://maps.google.com/maps?q=Sarvajanik+College+of+Engineering+and+Technology+Surat",
 };
 

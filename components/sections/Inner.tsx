@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
 import { event, copy } from "@/data/event";
 import { ArrowUpRight } from "@/components/ui/Icons";
@@ -74,6 +75,7 @@ export function Guidelines() {
             const id = slugify(section.title);
             const isRegistration = section.title === "Registration";
             const isProblems = section.title === "Problem Statements";
+            const isRound1 = section.title.startsWith("Round 1");
             return (
               <section
                 key={section.title}
@@ -91,6 +93,17 @@ export function Guidelines() {
                     OFFICIAL
                   </span>
                 </div>
+
+                {isRegistration && (
+                  <div className="mb-5 p-4 bg-lime text-[#171915] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider">
+                      ★ REGISTRATION IS FREE FOR ALL TEAMS
+                    </span>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wide opacity-85">
+                      Finalist fee of ₹750/team applies only after Round 2
+                    </span>
+                  </div>
+                )}
 
                 {section.intro && (
                   <p className="text-sm sm:text-base text-paper/90 font-medium mb-3">
@@ -137,6 +150,16 @@ export function Guidelines() {
                       <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
                     </Link>
                   )}
+                  {isRound1 && (
+                    <a
+                      href={event.round1Template}
+                      download={event.round1TemplateFilename}
+                      className="px-4 py-2 bg-lime text-[#171915] font-mono text-[11px] font-bold uppercase tracking-wider hover:brightness-105 transition-[filter] inline-flex items-center gap-1.5"
+                    >
+                      <span>Download Official PPT Template (.pptx)</span>
+                      <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
+                    </a>
+                  )}
                   <button
                     type="button"
                     className="px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-paper border border-line-strong hover:border-lime hover:text-lime transition-colors cursor-pointer"
@@ -178,59 +201,226 @@ export function Evaluation() {
   return <EvaluationView />;
 }
 
+const ARCHIVE_CATEGORIES = [
+  "All Snaps",
+  "Build Hall",
+  "Mentorship",
+  "Demos & Jury",
+  "Winners & Podium",
+] as const;
+
 /**
  * Archive Gallery Component
  */
 export function Gallery() {
+  const [selectedCategory, setSelectedCategory] = useState<string>("All Snaps");
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const snaps = event.archiveSnaps;
+  const filteredSnaps =
+    selectedCategory === "All Snaps"
+      ? snaps
+      : snaps.filter((snap) => snap.category === selectedCategory);
+
+  const activeSnap =
+    activeIndex !== null && filteredSnaps[activeIndex]
+      ? filteredSnaps[activeIndex]
+      : null;
+
+  const stepActive = (delta: number) => {
+    if (activeIndex === null || filteredSnaps.length === 0) return;
+    setActiveIndex(
+      (activeIndex + delta + filteredSnaps.length) % filteredSnaps.length
+    );
+  };
+
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <figure className="border border-line bg-surface overflow-hidden">
-          <div className="relative w-full h-[340px]">
-            <Image
-              src="/archive/novex.jpeg"
-              alt="SCETATHON 1.0 Team Novex"
-              fill
-              sizes="(max-width: 768px) 100vw, 600px"
-              className="object-cover object-center"
-            />
-          </div>
-          <figcaption className="p-6 bg-surface border-t border-line">
-            <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider block mb-1">
-              HISTORICAL ARCHIVE · MARCH 2026
-            </span>
-            <h3 className="font-display text-xl text-paper uppercase tracking-tight mb-2">
-              Team Novex · First Place
-            </h3>
-            <p className="text-sm text-muted">
-              Computer Engineering champions for Swach App at the inaugural SCETATHON 1.0.
-            </p>
-          </figcaption>
-        </figure>
-
-        <figure className="border border-line bg-surface overflow-hidden">
-          <div className="relative w-full h-[340px]">
-            <Image
-              src="/archive/novex.jpeg"
-              alt="SCETATHON 1.0 participant squads in the 24-hour build hall"
-              fill
-              sizes="(max-width: 768px) 100vw, 600px"
-              className="object-cover object-top"
-            />
-          </div>
-          <figcaption className="p-6 bg-surface border-t border-line">
-            <span className="font-mono text-[10px] text-coral font-bold uppercase tracking-wider block mb-1">
-              HISTORICAL ARCHIVE · MARCH 2026
-            </span>
-            <h3 className="font-display text-xl text-paper uppercase tracking-tight mb-2">
-              24-Hour Build Hall
-            </h3>
-            <p className="text-sm text-muted">
-              Student engineering squads collaborating through the night in the SCET campus labs.
-            </p>
-          </figcaption>
-        </figure>
+      {/* Status / Upload Notice */}
+      <div className="p-5 sm:p-6 bg-surface border border-line flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-widest block">
+            SCETATHON 1.0 // FIRST EDITION ARCHIVE
+          </span>
+          <p className="text-sm text-muted leading-relaxed max-w-2xl">
+            Verified winning moment from <strong className="text-paper">Team Novex</strong> alongside dummy placeholder snaps ready to be swapped with archival photos in{" "}
+            <code className="font-mono text-xs text-lime">public/archive/</code>.
+          </p>
+        </div>
+        <span className="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 bg-ink border border-line text-paper shrink-0">
+          {filteredSnaps.length} {filteredSnaps.length === 1 ? "Snap" : "Snaps"} Shown
+        </span>
       </div>
+
+      {/* Category Filter Tabs */}
+      <div
+        className="flex flex-wrap items-center gap-2"
+        role="tablist"
+        aria-label="Filter archive snapshots by moment"
+      >
+        {ARCHIVE_CATEGORIES.map((category) => {
+          const isActive = selectedCategory === category;
+          return (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => {
+                setSelectedCategory(category);
+                setActiveIndex(null);
+              }}
+              className={`px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                isActive
+                  ? "bg-lime text-[#171915] border-lime"
+                  : "bg-surface text-muted border-line hover:text-paper hover:border-line-strong"
+              }`}
+            >
+              {category}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Snapshots Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredSnaps.map((snap, idx) => (
+          <figure
+            key={snap.id}
+            className="border border-line bg-surface overflow-hidden flex flex-col justify-between group hover:border-lime/70 transition-colors"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveIndex(idx)}
+              className="text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-coral cursor-pointer"
+              aria-label={`Inspect ${snap.title}`}
+            >
+              <div className="relative w-full h-[260px] overflow-hidden bg-ink">
+                <Image
+                  src={snap.src}
+                  alt={snap.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 440px"
+                  className={`object-cover ${
+                    snap.objectPosition === "top"
+                      ? "object-top"
+                      : snap.objectPosition === "bottom"
+                      ? "object-bottom"
+                      : "object-center"
+                  } group-hover:scale-[1.03] transition-transform duration-500 ease-out`}
+                />
+                <div className="absolute top-3 left-3 flex items-center gap-2">
+                  <span
+                    className={`px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${
+                      snap.isDummy
+                        ? "bg-ink/90 text-coral border border-coral/60"
+                        : "bg-lime text-[#171915]"
+                    }`}
+                  >
+                    {snap.isDummy ? "Dummy Snap" : "Verified 1.0"}
+                  </span>
+                </div>
+                <div className="absolute bottom-3 right-3 px-2 py-1 bg-ink/85 border border-line font-mono text-[9px] font-bold uppercase tracking-wider text-paper opacity-0 group-hover:opacity-100 transition-opacity">
+                  Expand ↗
+                </div>
+              </div>
+            </button>
+
+            <figcaption className="p-6 bg-surface border-t border-line flex-1 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider">
+                    {snap.edition}
+                  </span>
+                  <span className="font-mono text-[10px] text-muted uppercase">
+                    {snap.category}
+                  </span>
+                </div>
+                <h3 className="font-display text-xl text-paper uppercase tracking-tight mb-2">
+                  {snap.title}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">
+                  {snap.caption}
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      {/* Lightbox Modal */}
+      <Dialog.Root
+        open={activeSnap !== null}
+        onOpenChange={(open) => {
+          if (!open) setActiveIndex(null);
+        }}
+      >
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/90 backdrop-blur-md animate-fade-in" />
+          <Dialog.Content className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-24px)] max-w-[920px] bg-surface border border-line-strong text-paper shadow-2xl focus:outline-none">
+            {activeSnap && (
+              <div>
+                <div className="flex items-center justify-between px-5 py-3.5 border-b border-line">
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider">
+                      {activeSnap.edition}
+                    </span>
+                    <span className="font-mono text-[10px] text-muted uppercase">
+                      // {activeSnap.category}
+                    </span>
+                  </div>
+                  <Dialog.Close asChild>
+                    <button
+                      type="button"
+                      className="w-8 h-8 flex items-center justify-center text-muted hover:text-paper font-mono text-xl cursor-pointer"
+                      aria-label="Close lightbox"
+                    >
+                      ×
+                    </button>
+                  </Dialog.Close>
+                </div>
+
+                <div className="relative w-full h-[55vh] max-h-[540px] bg-ink">
+                  <Image
+                    src={activeSnap.src}
+                    alt={activeSnap.alt}
+                    fill
+                    sizes="(max-width: 960px) 100vw, 920px"
+                    className="object-contain"
+                  />
+                </div>
+
+                <div className="p-5 sm:p-6 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <Dialog.Title className="font-display text-xl text-paper uppercase tracking-tight">
+                      {activeSnap.title}
+                    </Dialog.Title>
+                    <p className="text-sm text-muted mt-1">
+                      {activeSnap.caption}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => stepActive(-1)}
+                      className="px-3.5 py-2 border border-line bg-ink/50 font-mono text-[11px] font-bold uppercase text-paper hover:border-lime hover:text-lime transition-colors cursor-pointer"
+                    >
+                      ← Prev
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stepActive(1)}
+                      className="px-3.5 py-2 border border-line bg-ink/50 font-mono text-[11px] font-bold uppercase text-paper hover:border-lime hover:text-lime transition-colors cursor-pointer"
+                    >
+                      Next →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </div>
   );
 }

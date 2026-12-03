@@ -206,6 +206,19 @@ export function EventChatbot() {
                       <div className="pt-1 flex flex-wrap gap-2">
                         {r.links.map((lnk) => {
                           const isExternal = lnk.href.startsWith("http");
+                          if (lnk.download) {
+                            return (
+                              <a
+                                key={lnk.href}
+                                href={lnk.href}
+                                download={lnk.download}
+                                className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-lime text-[#171915] hover:brightness-105 transition-[filter]"
+                              >
+                                <span>{lnk.label}</span>
+                                <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
+                              </a>
+                            );
+                          }
                           if (isExternal) {
                             return (
                               <a

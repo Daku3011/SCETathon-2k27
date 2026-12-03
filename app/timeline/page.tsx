@@ -60,7 +60,7 @@ const stages: StageItem[] = [
     title: "Register your team",
     description: (
       <>
-        Registration closes on 26 December 2026. Form a team of 3–5 members, choose a problem statement from the published list, and register on{" "}
+        <strong className="text-lime">Registration is free</strong> (a fee of ₹750 per team is payable only by finalist teams after Round 2). Registration closes on 26 December 2026. Form a team of 3–5 members, choose a problem statement from the published list, and register on{" "}
         {portalUrl ? (
           <a
             href={portalUrl}
@@ -76,8 +76,8 @@ const stages: StageItem[] = [
         . Teams can include students from different colleges, branches, and specializations. Register early so you have time to prepare your Round 1 video.
       </>
     ),
-    badge: "REGISTRATION",
-    badgeColor: "text-coral border-coral bg-coral/10",
+    badge: "REGISTRATION IS FREE",
+    badgeColor: "text-[#171915] border-lime bg-lime",
     actions: (
       <div className="pt-1">
         {portalUrl ? (
@@ -104,6 +104,18 @@ const stages: StageItem[] = [
       "Prepare your idea using the official template, and record a video of up to 5 minutes that covers every point in it. Put the video link and save the file as a PDF, and upload only the PDF on the portal by 11.59PM on 1 January 2027. Shortlisted teams will be informed by email.",
     badge: "PDF UPLOAD ONLY",
     badgeColor: "text-lime border-lime bg-lime/10",
+    actions: (
+      <div className="pt-1">
+        <a
+          href={event.round1Template}
+          download={event.round1TemplateFilename}
+          className="inline-flex items-center gap-2 bg-lime text-[#171915] font-mono text-[11px] font-bold uppercase tracking-wider py-2.5 px-4 hover:brightness-105 transition-[filter]"
+        >
+          <span>Download Official PPT Template (.pptx)</span>
+          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+        </a>
+      </div>
+    ),
   },
   {
     phase: "ROUND 2 · PRESENTATION",

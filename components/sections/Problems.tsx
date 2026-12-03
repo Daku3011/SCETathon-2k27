@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { event } from "@/data/event";
 import { problems, themes } from "@/data/problems";
 import { RegistrationStatus } from "@/components/registration/RegistrationStatus";
 import {
   ArrowRight,
+  ArrowUpRight,
   SmartCampusIcon,
   HumanityIcon,
   IndustryIcon,
@@ -367,8 +369,18 @@ function ProblemDetailBody({ problem }: { problem: Problem }) {
         </div>
       </div>
 
-      <div className="pt-4 flex items-center justify-between border-t border-line">
-        <RegistrationStatus label="PROTOTYPE FOR THIS TRACK" variant="primary" />
+      <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-line">
+        <div className="flex flex-wrap items-center gap-4">
+          <RegistrationStatus label="PROTOTYPE FOR THIS TRACK" variant="primary" />
+          <a
+            href={event.round1Template}
+            download={event.round1TemplateFilename}
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-lime underline underline-offset-4 hover:text-paper transition-colors"
+          >
+            <span>Round 1 PPT Template (.pptx)</span>
+            <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+          </a>
+        </div>
         <span className="font-mono text-xs text-muted uppercase">
           Teams: 3–5 innovators
         </span>
