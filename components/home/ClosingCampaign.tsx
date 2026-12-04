@@ -1,5 +1,6 @@
 import React from "react";
 import { RegistrationStatus } from "@/components/registration/RegistrationStatus";
+import { ClosingWinterGate } from "@/components/seasonal/SeasonalGatedSlots";
 
 export function ClosingCampaign() {
   return (
@@ -60,6 +61,9 @@ export function ClosingCampaign() {
       >
         SCETATHON
       </div>
+
+      {/* Homepage-only Winter Workshop scene */}
+      <ClosingWinterGate />
     </section>
   );
 }

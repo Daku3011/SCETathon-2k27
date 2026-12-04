@@ -105,6 +105,28 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   var themeColor = document.querySelector('meta[name="theme-color"]');
                   if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#111210' : '#f4f1e7');
                 } catch (e) {}
+                try {
+                  var disableWinter = ${process.env.NEXT_PUBLIC_DISABLE_WINTER_SIGNAL === "1" ? "true" : "false"};
+                  if (!disableWinter) {
+                    var parts = new Intl.DateTimeFormat('en-US', {
+                      timeZone: 'Asia/Kolkata',
+                      month: 'numeric',
+                      day: 'numeric'
+                    }).formatToParts(new Date());
+                    var m = 0, d = 0;
+                    for (var i = 0; i < parts.length; i++) {
+                      if (parts[i].type === 'month') m = parseInt(parts[i].value, 10);
+                      if (parts[i].type === 'day') d = parseInt(parts[i].value, 10);
+                    }
+                    if (m === 12 && d >= 1 && d <= 26) {
+                      document.documentElement.setAttribute('data-season', 'winter');
+                    } else {
+                      document.documentElement.removeAttribute('data-season');
+                    }
+                  } else {
+                    document.documentElement.removeAttribute('data-season');
+                  }
+                } catch (e) {}
               })();
             `,
           }}

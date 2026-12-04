@@ -1,9 +1,14 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { SignalWheel } from "@/components/identity/SignalWheel";
 import { RegistrationStatus } from "@/components/registration/RegistrationStatus";
 import { ArrowDown } from "@/components/ui/Icons";
+import { useSeasonal } from "@/components/seasonal/SeasonalProvider";
+import {
+  HeroWinterGate,
+  WheelWinterGate,
+} from "@/components/seasonal/SeasonalGatedSlots";
 
 const typewriterPhrases = [
   "WHERE CODE MEETS REAL-WORLD ATOMS",
@@ -21,6 +26,17 @@ const typewriterPhrases = [
 ];
 
 export function Hero() {
+  const { active: winterActive } = useSeasonal();
+
+  const phrases = useMemo(() => {
+    if (!winterActive) return typewriterPhrases;
+    return [
+      typewriterPhrases[0],
+      "WINTER_SIGNAL: ACTIVE",
+      ...typewriterPhrases.slice(1),
+    ];
+  }, [winterActive]);
+
   // Typewriter ticker state (start with full first phrase for immediate SSR/FCP)
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [currentText, setCurrentText] = useState(typewriterPhrases[0]);
@@ -35,7 +51,7 @@ export function Hero() {
     }
 
     let timeout: ReturnType<typeof setTimeout>;
-    const currentPhrase = typewriterPhrases[phraseIdx];
+    const currentPhrase = phrases[phraseIdx % phrases.length];
 
     if (!isDeleting && currentText === currentPhrase) {
       // Pause at full phrase
@@ -43,7 +59,7 @@ export function Hero() {
     } else if (isDeleting && currentText === "") {
       // Switch to next phrase
       setIsDeleting(false);
-      setPhraseIdx((prev) => (prev + 1) % typewriterPhrases.length);
+      setPhraseIdx((prev) => (prev + 1) % phrases.length);
     } else {
       // Typing or deleting speed
       const speed = isDeleting ? 30 : 65;
@@ -57,7 +73,7 @@ export function Hero() {
     }
 
     return () => clearTimeout(timeout);
-  }, [currentText, isDeleting, phraseIdx]);
+  }, [currentText, isDeleting, phraseIdx, phrases]);
 
   return (
     <section
@@ -65,6 +81,9 @@ export function Hero() {
       className="relative overflow-hidden border-b border-line bg-ink"
       aria-labelledby="hero-title"
     >
+      {/* Seasonal Winter Signal layer (snowfall, sleigh, edition label) */}
+      <HeroWinterGate />
+
       {/* Subtle coordinate grid overlay */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -169,6 +188,7 @@ export function Hero() {
           className="relative lg:absolute lg:right-[-8%] lg:top-[4%] lg:h-[89%] lg:w-[58%] flex items-center justify-center mt-8 lg:mt-0 pointer-events-auto z-0"
           aria-hidden="true"
         >
+          <WheelWinterGate />
           <SignalWheel />
         </div>
 

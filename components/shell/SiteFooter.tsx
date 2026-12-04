@@ -6,6 +6,7 @@ import Image from "next/image";
 import { event } from "@/data/event";
 import { ArrowUpRight, ArrowUp } from "@/components/ui/Icons";
 import { usePageTransition } from "@/components/transitions/PageTransitionContext";
+import { FooterWinterGate } from "@/components/seasonal/SeasonalGatedSlots";
 
 export function SiteFooter() {
   const { triggerTransition } = usePageTransition();
@@ -21,8 +22,9 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="bg-ink text-paper border-t border-line py-10 md:py-12">
-      <div className="w-[min(100%-34px,1400px)] md:w-[min(100%-80px,1400px)] mx-auto">
+    <footer className="relative bg-ink text-paper border-t border-line py-10 md:py-12">
+      <FooterWinterGate />
+      <div className="w-[min(100%-34px,1400px)] md:w-[min(100%-80px,1400px)] mx-auto relative z-10">
         {/* Top footer row: Host identity + Quick Links */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-line">
           <div>

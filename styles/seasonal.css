@@ -1,0 +1,139 @@
+/* ─── Winter Signal Seasonal Layer (01–26 Dec · Asia/Kolkata) ─── */
+/* Scoped strictly under html[data-season="winter"] so removing this file restores baseline styling. */
+
+html[data-season="winter"],
+html.dark[data-season="winter"] {
+  --frost-white: #e7eef1;
+  --ice-blue: #a9d5e8;
+  --winter-lilac: #dcd9ff;
+  --muted-pine: #344b40;
+  --frost-line: rgba(169, 213, 232, 0.24);
+  --frost-glow: rgba(169, 213, 232, 0.07);
+  --snow-particle: rgba(231, 238, 241, 0.78);
+  --snow-outline: rgba(169, 213, 232, 0.35);
+  --sleigh-ink: rgba(220, 217, 255, 0.34);
+  --sleigh-trail: rgba(169, 213, 232, 0.24);
+  --footer-snow: #e7eef1;
+  --footer-snow-edge: rgba(169, 213, 232, 0.45);
+  --workshop-body: #e7eef1;
+  --workshop-stroke: rgba(169, 213, 232, 0.65);
+  --workshop-pine: #344b40;
+  --workshop-tech: #a9d5e8;
+}
+
+html.light[data-season="winter"] {
+  --frost-white: #4d6475;
+  --ice-blue: #2f6583;
+  --winter-lilac: #554ca0;
+  --muted-pine: #2a4a3c;
+  --frost-line: rgba(47, 101, 131, 0.24);
+  --frost-glow: rgba(85, 76, 160, 0.05);
+  --snow-particle: rgba(77, 100, 117, 0.34);
+  --snow-outline: rgba(47, 101, 131, 0.42);
+  --sleigh-ink: rgba(85, 76, 160, 0.36);
+  --sleigh-trail: rgba(47, 101, 131, 0.3);
+  --footer-snow: #e4ebf0;
+  --footer-snow-edge: rgba(47, 101, 131, 0.38);
+  --workshop-body: #fcfbf7;
+  --workshop-stroke: #3b5568;
+  --workshop-pine: #2a4a3c;
+  --workshop-tech: #2f6583;
+}
+
+/* Subtle masthead & footer frost hairline accents */
+html[data-season="winter"] header {
+  border-bottom-color: var(--frost-line);
+}
+
+html[data-season="winter"] footer {
+  border-top-color: var(--frost-line);
+}
+
+html[data-season="winter"] #top {
+  background-image: radial-gradient(
+    circle at 80% 18%,
+    var(--frost-glow) 0%,
+    transparent 55%
+  );
+}
+
+/* ─── Santa's Signal Flight (single-pass arc entrance) ─── */
+@keyframes santaFlight {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 18px, 0) scale(0.95);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.santa-flight-animate {
+  animation: santaFlight 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ─── Atmospheric Snowfall (4.6s entrance drift settling to quiet static) ─── */
+@keyframes snowSettle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0);
+  }
+  20% {
+    opacity: var(--flake-opacity, 0.3);
+  }
+  65% {
+    transform: translate3d(var(--flake-sway, 8px), 10px, 0);
+  }
+  100% {
+    opacity: var(--flake-opacity, 0.28);
+    transform: translate3d(0, 20px, 0);
+  }
+}
+
+.winter-flake {
+  background-color: var(--snow-particle);
+  box-shadow: 0 0 0 0.5px var(--snow-outline);
+  opacity: var(--flake-opacity, 0.28);
+  will-change: transform, opacity;
+}
+
+.winter-flake-animate {
+  animation: snowSettle var(--flake-duration, 4.4s)
+    cubic-bezier(0.22, 1, 0.36, 1) var(--flake-delay, 0s) 1 both;
+}
+
+.winter-flake-paused {
+  animation: none !important;
+  opacity: 0.22;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ─── Seasonal Label Entrance ─── */
+@keyframes seasonalLabelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.seasonal-label-enter {
+  animation: seasonalLabelIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-flight-animate,
+  .winter-flake-animate,
+  .seasonal-label-enter {
+    animation: none !important;
+    opacity: var(--flake-opacity, 1);
+    transform: none !important;
+  }
+}

@@ -8,6 +8,7 @@ import {
   PageTransitionProvider,
   usePageTransition,
 } from "@/components/transitions/PageTransitionContext";
+import { SeasonalProvider } from "@/components/seasonal/SeasonalProvider";
 
 const SplashOverlay = dynamic(() => import("@/components/ui/SplashOverlay"), {
   ssr: false,
@@ -34,35 +35,37 @@ function TransitionOverlayGate() {
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <PageTransitionProvider>
-      <div className="min-h-screen flex flex-col bg-ink text-paper antialiased">
-        {/* Promotional Splash (shown once per session) */}
-        <SplashOverlay />
+    <SeasonalProvider>
+      <PageTransitionProvider>
+        <div className="min-h-screen flex flex-col bg-ink text-paper antialiased">
+          {/* Promotional Splash (shown once per session) */}
+          <SplashOverlay />
 
-        {/* Netflix-style Cinematic Navigation Transition (loaded on demand) */}
-        <TransitionOverlayGate />
+          {/* Netflix-style Cinematic Navigation Transition (loaded on demand) */}
+          <TransitionOverlayGate />
 
-        <a
-          className="fixed left-3 -top-24 z-50 px-5 py-3 bg-lime text-[#171915] font-mono text-xs font-bold uppercase tracking-wider focus:top-3 transition-all outline-none focus:ring-4 focus:ring-coral"
-          href="#main"
-        >
-          Skip to content
-        </a>
+          <a
+            className="fixed left-3 -top-24 z-50 px-5 py-3 bg-lime text-[#171915] font-mono text-xs font-bold uppercase tracking-wider focus:top-3 transition-all outline-none focus:ring-4 focus:ring-coral"
+            href="#main"
+          >
+            Skip to content
+          </a>
 
-        {/* Main Masthead Header */}
-        <SiteHeader />
+          {/* Main Masthead Header */}
+          <SiteHeader />
 
-        {/* Page Content */}
-        <main id="main" className="flex-1 w-full">
-          {children}
-        </main>
+          {/* Page Content */}
+          <main id="main" className="flex-1 w-full">
+            {children}
+          </main>
 
-        {/* Site Footer */}
-        <SiteFooter />
+          {/* Site Footer */}
+          <SiteFooter />
 
-        {/* Event-Only Site Helper Chatbot */}
-        <EventChatbot />
-      </div>
-    </PageTransitionProvider>
+          {/* Event-Only Site Helper Chatbot */}
+          <EventChatbot />
+        </div>
+      </PageTransitionProvider>
+    </SeasonalProvider>
   );
 }
