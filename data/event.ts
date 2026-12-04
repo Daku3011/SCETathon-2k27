@@ -12,7 +12,7 @@ export const event = {
     { label: "LinkedIn", url: "https://www.linkedin.com/school/sarvajanik-college-of-engineering-&-technology" },
   ] as { label: string; url: string }[],
   site: "https://scetathon.com",
-  form: "https://unstop.com/p/scetathon-20-hackathon-2027-sarvajanik-college-of-engineering-and-technology-scet-surat-1838870",
+  form: "https://unstop.com/p/scetathon-20-sarvajanik-college-of-engineering-and-technology-scet-surat-1843198",
   round1: "",
   registrationStart: "2026-12-01",
   registrationStartFormatted: "1 December 2026",
