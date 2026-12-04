@@ -1,3 +1,5 @@
+import { registrationOpen, registrationUrl } from "./registration";
+
 export const event = {
   name: "SCETATHON 2.0",
   tagline: "Ideas · Innovation · Impact",
@@ -12,7 +14,7 @@ export const event = {
     { label: "LinkedIn", url: "https://www.linkedin.com/school/sarvajanik-college-of-engineering-&-technology" },
   ] as { label: string; url: string }[],
   site: "https://scetathon.com",
-  form: "https://unstop.com/p/scetathon-20-sarvajanik-college-of-engineering-and-technology-scet-surat-1843198",
+  form: registrationUrl,
   round1: "",
   registrationStart: "2026-12-01",
   registrationStartFormatted: "1 December 2026",
@@ -48,7 +50,7 @@ export const event = {
   showWinners: false,
   resultsOpen: false,
   winnersOpen: false,
-  registrationOpen: true,
+  registrationOpen,
   nationalBadge: "24-HOUR NATIONAL-LEVEL HACKATHON",
   // departments: [
   //   {
@@ -72,7 +74,8 @@ export const event = {
   factsLine: "24 hours · teams of 3–5 · Three Themes",
   prizesNotice:
     "Three prizes in each of the three themes: First prize ₹15,000, Second prize ₹10,000, and Third prize ₹5,000. Participation certificates for all teams completing the 24-hour event.",
-  sponsorsNotice: "Official community and industry partners for the 2027 edition will be published here upon confirmation.",
+  sponsorsNotice:
+    "",
   colophon: {
     title: "Colophon & Artistic Influences",
     text: "Art directed as a campus poster unfolding into an event programme. Linework draws inspiration from the Mandana tradition of geometric floor and wall art (doubled contours, comb strokes and chalk diamonds on earth ground). Hosted at Sarvajanik College of Engineering & Technology (SCET), Surat.",
@@ -89,6 +92,26 @@ export const event = {
     { place: "2nd Place", amount: 10000, title: "Second Prize (Per Theme)", tba: false },
     { place: "3rd Place", amount: 5000, title: "Third Prize (Per Theme)", tba: false },
   ] as { place: string; amount: number | null; title?: string; tba?: boolean }[],
+  confirmedSponsors: [
+    {
+      name: "Super Sandwich Co.",
+      tier: "Food Partner",
+      logo: "/sponsors/SuperSandwich.jpeg",
+      bg: "#2b6e35",
+    },
+    {
+      name: "Coffee King",
+      tier: "Food Partner",
+      logo: "/sponsors/CoffeeKing.jpeg",
+      bg: "#ffffff",
+    },
+  ] as {
+    name: string;
+    tier: string;
+    logo: string;
+    bg?: string;
+    website?: string;
+  }[],
   sponsors: [
     ["Title", "To be announced"],
     ["Co-Sponsor", "To be announced"],
@@ -402,7 +425,27 @@ export const event = {
       { label: "Engineering Tracks", value: "3 Branches" },
       { label: "Podium Teams", value: "7 Winners" },
     ],
-    sponsors: [
+    confirmedSponsors: [
+    {
+      name: "Super Sandwich Co.",
+      tier: "Food Partner",
+      logo: "/sponsors/SuperSandwich.jpeg",
+      bg: "#2b6e35",
+    },
+    {
+      name: "Coffee King",
+      tier: "Food Partner",
+      logo: "/sponsors/CoffeeKing.jpeg",
+      bg: "#ffffff",
+    },
+  ] as {
+    name: string;
+    tier: string;
+    logo: string;
+    bg?: string;
+    website?: string;
+  }[],
+  sponsors: [
       {
         name: "AM/NS India",
         tier: "Platinum / Co-Sponsor (2026)",

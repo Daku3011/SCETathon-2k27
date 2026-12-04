@@ -42,6 +42,7 @@ export function Venue() {
         {/* Right: Graphic Jaali Geometry Art */}
         <div
           className="relative min-h-[380px] md:min-h-[460px] bg-lilac flex items-center justify-center overflow-hidden"
+          role="img"
           aria-label="Graphic illustration inspired by the geometry of Indian jaali architecture"
         >
           {/* Repeating concentric radial jaali rings */}

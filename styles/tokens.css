@@ -29,9 +29,9 @@
   --lilac-rgb: 201 197 253;
 
   /* Type */
-  --font-d: 'Archivo Black', 'Arial Black', Impact, sans-serif;
-  --font-b: 'DM Sans', Arial, sans-serif;
-  --font-m: 'Space Mono', monospace;
+  --font-d: var(--font-archivo-black), 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-b: var(--font-dm-sans), 'DM Sans', Arial, sans-serif;
+  --font-m: var(--font-space-mono), 'Space Mono', monospace;
 
   scroll-behavior: smooth;
 }
@@ -66,7 +66,7 @@
   --lilac-rgb: 85 76 160;
 
   /* Type */
-  --font-d: 'Archivo Black', 'Arial Black', Impact, sans-serif;
-  --font-b: 'DM Sans', Arial, sans-serif;
-  --font-m: 'Space Mono', monospace;
+  --font-d: var(--font-archivo-black), 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-b: var(--font-dm-sans), 'DM Sans', Arial, sans-serif;
+  --font-m: var(--font-space-mono), 'Space Mono', monospace;
 }

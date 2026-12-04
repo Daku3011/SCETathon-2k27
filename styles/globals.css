@@ -158,6 +158,22 @@ button:hover .line-icon {
   animation: terminalBlink 0.9s infinite;
 }
 
+@keyframes terminalCursor {
+  0%, 100% {
+    border-right-color: var(--lime);
+  }
+  50% {
+    border-right-color: transparent;
+  }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  padding-right: 0.35rem;
+  border-right: 0.5rem solid var(--lime);
+  animation: terminalCursor 0.9s infinite;
+}
+
 /* Text outline smooth transitions */
 .stroke-reveal {
   -webkit-text-stroke: 1.5px var(--paper);
@@ -179,10 +195,8 @@ button:hover .line-icon {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   cursor: pointer;
+  background: rgba(17, 18, 16, 0.94);
 }
 
 /* Entrance */
@@ -269,12 +283,10 @@ button:hover .line-icon {
   height: 44px;
   border: 1.5px solid rgba(242, 240, 232, 0.25);
   border-radius: 50%;
-  background: rgba(17, 18, 16, 0.6);
+  background: rgba(17, 18, 16, 0.85);
   color: var(--paper);
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .splash-close:hover {
@@ -370,7 +382,8 @@ button:hover .line-icon {
   .wheel-stripe,
   .wheel-text-clockwise,
   .wheel-text-counter,
-  .animate-signal-pulse {
+  .animate-signal-pulse,
+  .terminal-cursor {
     animation: none !important;
   }
 }

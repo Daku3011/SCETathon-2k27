@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { SignalWheel } from "@/components/identity/SignalWheel";
 import { RegistrationStatus } from "@/components/registration/RegistrationStatus";
 import { ArrowDown } from "@/components/ui/Icons";
@@ -23,15 +21,20 @@ const typewriterPhrases = [
 ];
 
 export function Hero() {
-  const shouldReduceMotion = useReducedMotion();
-
-  // Typewriter ticker state
+  // Typewriter ticker state (start with full first phrase for immediate SSR/FCP)
   const [phraseIdx, setPhraseIdx] = useState(0);
-  const [currentText, setCurrentText] = useState("");
+  const [currentText, setCurrentText] = useState(typewriterPhrases[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let timeout: ReturnType<typeof setTimeout>;
     const currentPhrase = typewriterPhrases[phraseIdx];
 
     if (!isDeleting && currentText === currentPhrase) {
@@ -93,8 +96,7 @@ export function Hero() {
           {/* Interactive Live Typewriter Signal Ticker */}
           <div className="flex items-center gap-2 mb-6 font-mono text-[11px] text-muted uppercase tracking-wider h-5 select-none">
             <span className="text-coral font-bold">&gt;</span>
-            <span className="text-paper/90 font-semibold">{currentText}</span>
-            <span className="inline-block w-2 h-3.5 bg-lime animate-terminal-blink" aria-hidden="true" />
+            <span className="text-paper/90 font-semibold terminal-cursor">{currentText}</span>
           </div>
 
           {/* Main 3-Row Headline with Interactive Hover & Kinetic Stagger */}
@@ -103,42 +105,27 @@ export function Hero() {
             className="font-display text-[clamp(65px,11.5vw,167px)] tracking-[-0.105em] leading-[0.82] uppercase m-0 max-w-[1000px] select-none"
           >
             {/* Row 1: MAKE */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="group/make cursor-pointer flex items-baseline flex-wrap"
-            >
+            <div className="group/make cursor-pointer flex items-baseline flex-wrap">
               <span className="inline-block text-paper transition-all duration-300 group-hover/make:text-lilac group-hover/make:tracking-[-0.08em] group-hover/make:translate-x-1">
                 MAKE
               </span>
               <span className="hidden md:inline-block opacity-0 group-hover/make:opacity-100 font-mono text-[11px] text-lilac uppercase tracking-[0.15em] font-bold transition-opacity duration-300 ml-4 pb-2">
                 [01 // INVENT]
               </span>
-            </motion.div>
+            </div>
 
             {/* Row 2: WHAT'S */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group/whats cursor-pointer flex items-baseline flex-wrap my-1"
-            >
+            <div className="group/whats cursor-pointer flex items-baseline flex-wrap my-1">
               <span className="inline-block stroke-reveal transition-all duration-300 group-hover/whats:translate-x-3">
                 WHAT'S
               </span>
               <span className="hidden md:inline-block opacity-0 group-hover/whats:opacity-100 font-mono text-[11px] text-coral uppercase tracking-[0.15em] font-bold transition-opacity duration-300 ml-4 pb-2">
                 [02 // QUESTION]
               </span>
-            </motion.div>
+            </div>
 
             {/* Row 3: NEXT. */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="group/next cursor-pointer flex items-baseline flex-wrap"
-            >
+            <div className="group/next cursor-pointer flex items-baseline flex-wrap">
               <span className="inline-block text-lime transition-all duration-300 group-hover/next:drop-shadow-[0_0_40px_rgba(216,255,80,0.65)] group-hover/next:translate-x-1">
                 NEXT
                 <span className="inline-block text-coral transition-transform duration-300 group-hover/next:scale-130 group-hover/next:rotate-45 group-hover/next:text-paper ml-0.5">
@@ -148,7 +135,7 @@ export function Hero() {
               <span className="hidden md:inline-block opacity-0 group-hover/next:opacity-100 font-mono text-[11px] text-lime uppercase tracking-[0.15em] font-bold transition-opacity duration-300 ml-4 pb-2">
                 [03 // BUILD]
               </span>
-            </motion.div>
+            </div>
           </h1>
 
           <p className="max-w-[430px] my-7 md:my-8 text-[clamp(15px,1.45vw,18px)] text-muted leading-relaxed">

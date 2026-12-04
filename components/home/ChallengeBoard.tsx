@@ -129,9 +129,8 @@ export function ChallengeBoard() {
           </Link>
         </div>
 
-        <div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line"
-          role="list"
+        <ul
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line list-none p-0 m-0"
           aria-label="Challenge statements across three official themes"
         >
           {problems.map((problem) => {
@@ -144,12 +143,11 @@ export function ChallengeBoard() {
               : "text-lilac border-lilac/40";
 
             return (
-              <Link
-                key={problem.id}
-                href={`/problems`}
-                role="listitem"
-                className="bg-surface hover:bg-surface2 p-5 sm:p-6 flex flex-col justify-between transition-colors relative overflow-hidden group focus-visible:outline focus-visible:outline-2 focus-visible:outline-coral"
-              >
+              <li key={problem.id} className="flex">
+                <Link
+                  href={`/problems`}
+                  className="w-full bg-surface hover:bg-surface2 p-5 sm:p-6 flex flex-col justify-between transition-colors relative overflow-hidden group focus-visible:outline focus-visible:outline-2 focus-visible:outline-coral"
+                >
                 {/* Top metadata */}
                 <div>
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] mb-3">
@@ -179,10 +177,11 @@ export function ChallengeBoard() {
                     <ArrowUpRight className="w-3 h-3" strokeWidth={2.4} />
                   </span>
                 </div>
-              </Link>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

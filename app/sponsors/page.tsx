@@ -90,7 +90,7 @@ export default function SponsorsPage() {
       />
 
       {/* Event Snapshot Metrics */}
-      <section
+      {/* <section
         aria-label="Event reach and sponsorship highlights"
         className="grid grid-cols-1 md:grid-cols-3 border border-line bg-surface"
       >
@@ -114,7 +114,7 @@ export default function SponsorsPage() {
             </p>
           </div>
         ))}
-      </section>
+      </section> */}
 
       {/* Why Partner With SCETATHON 2.0 */}
       <section aria-labelledby="why-sponsor-heading" className="space-y-6">
@@ -160,9 +160,6 @@ export default function SponsorsPage() {
               Ways Your Organization Can Participate
             </h2>
           </div>
-          <span className="font-mono text-[10px] text-muted uppercase tracking-wider">
-            29–30 JAN 2027 · SCET SURAT
-          </span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {engagementModes.map((mode) => (
@@ -190,12 +187,51 @@ export default function SponsorsPage() {
               id="roster-heading"
               className="font-display text-2xl sm:text-3xl text-paper uppercase tracking-tight"
             >
-              Confirmed Partners
+              Committed sponsors
             </h2>
           </div>
           <p className="text-xs font-mono text-muted max-w-md">
             {event.sponsorsNotice}
           </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {event.confirmedSponsors.map((sp) => (
+            <div
+              key={sp.name}
+              className="p-6 sm:p-7 bg-surface border border-line flex flex-col sm:flex-row items-center gap-6 justify-between"
+            >
+              <div
+                className="w-28 h-28 shrink-0 border border-line overflow-hidden flex items-center justify-center"
+                style={{ backgroundColor: sp.bg || "#ffffff" }}
+              >
+                <Image
+                  src={sp.logo}
+                  alt={`${sp.name} logo`}
+                  width={128}
+                  height={128}
+                  sizes="112px"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="flex-1 text-center sm:text-left space-y-2">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <span className="font-mono text-[10px] text-lime font-bold uppercase tracking-wider">
+                    {sp.tier}
+                  </span>
+                  {/* <span className="font-mono text-[9px] px-2 py-0.5 border border-lime/40 text-lime uppercase tracking-wider">
+                    Confirmed · 2027
+                  </span> */}
+                </div>
+                <h3 className="font-display text-2xl text-paper uppercase tracking-tight">
+                  {sp.name}
+                </h3>
+                <p className="text-xs text-muted leading-relaxed">
+                  Official hospitality &amp; refreshment partner fueling student squads during the 24-hour build at SCET, Surat.
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -235,9 +271,9 @@ export default function SponsorsPage() {
               Past Edition Sponsors (SCETATHON 1.0)
             </h2>
           </div>
-          <p className="text-xs font-mono text-muted max-w-md">
+          {/* <p className="text-xs font-mono text-muted max-w-md">
             Industry partners who supported student innovators during SCETATHON 2026 at SCET, Surat.
-          </p>
+          </p> */}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

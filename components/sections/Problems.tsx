@@ -222,9 +222,8 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
         /* Split Master-Detail Layout */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Index Column */}
-          <div
-            className="lg:col-span-5 space-y-2"
-            role="list"
+          <ul
+            className="lg:col-span-5 space-y-2 list-none p-0 m-0"
             aria-label="Challenge statements index"
           >
             {matchingProblems.map((problem) => {
@@ -235,10 +234,9 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
               const trackTag = isTrackA ? "TRK-01" : isTrackB ? "TRK-02" : "TRK-03";
 
               return (
-                <div key={problem.slug} className="border border-line bg-surface overflow-hidden">
+                <li key={problem.slug} className="border border-line bg-surface overflow-hidden">
                   <button
                     type="button"
-                    role="listitem"
                     aria-expanded={isCurrent}
                     aria-controls={`detail-${problem.slug}`}
                     onClick={() => setSelectedSlug(problem.slug)}
@@ -283,10 +281,10 @@ export default function Problems({ preview = false }: { preview?: boolean }) {
                       <ProblemDetailBody problem={problem} />
                     </div>
                   )}
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
 
           {/* Desktop Detail Column */}
           <div className="hidden lg:block lg:col-span-7 sticky top-28">

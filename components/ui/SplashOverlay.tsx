@@ -114,8 +114,8 @@ export default function SplashOverlay() {
           alt="SCETATHON 2.0 — 24 Hour National Hackathon, 29–30 January 2027 at SCET Surat"
           width={1254}
           height={1254}
-          quality={90}
-          priority
+          sizes="(max-width: 640px) 88vw, 520px"
+          quality={75}
           className="splash-image"
         />
       </div>
