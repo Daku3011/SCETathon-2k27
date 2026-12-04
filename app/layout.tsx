@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo_Black, DM_Sans, Space_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Shell from "@/components/Shell";
 import { event } from "@/data/event";
 import "@/styles/globals.css";
@@ -112,6 +113,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body className="bg-ink text-paper font-body antialiased selection:bg-lime selection:text-[#171915]">
         <Shell>{children}</Shell>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
